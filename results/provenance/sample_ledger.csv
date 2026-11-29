@@ -1,0 +1,244 @@
+cohort,sample_id,file_sha256_prefix,species_fasta,biological_material,biological_unit_id,donor_or_source_id,condition,pairing_id,excluded_in_primary,exclusion_rationale,retained_features
+PXD071837,253J_EV_0,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,253J,253J,EV,253J,False,,1462
+PXD071837,253J_EV_1,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,253J,253J,EV,253J,False,,1588
+PXD071837,253J_EV_2,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,253J,253J,EV,253J,False,,1597
+PXD071837,J82_EV_3,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,J82,J82,EV,J82,False,,1379
+PXD071837,J82_EV_4,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,J82,J82,EV,J82,False,,1246
+PXD071837,J82_EV_5,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,J82,J82,EV,J82,False,,1267
+PXD071837,RT112_EV_6,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,RT112,RT112,EV,RT112,False,,1510
+PXD071837,RT112_EV_7,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,RT112,RT112,EV,RT112,False,,1813
+PXD071837,RT112_EV_8,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,RT112,RT112,EV,RT112,False,,1857
+PXD071837,SW780_EV_9,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,SW780,SW780,EV,SW780,False,,2224
+PXD071837,SW780_EV_10,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,SW780,SW780,EV,SW780,False,,1825
+PXD071837,SW780_EV_11,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,SW780,SW780,EV,SW780,False,,2209
+PXD071837,T24_EV_12,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,T24,T24,EV,T24,False,,1631
+PXD071837,T24_EV_13,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,T24,T24,EV,T24,False,,1539
+PXD071837,T24_EV_14,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,T24,T24,EV,T24,False,,1491
+PXD071837,UMUC3_EV_15,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,UMUC3,UMUC3,EV,UMUC3,False,,1771
+PXD071837,UMUC3_EV_16,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,UMUC3,UMUC3,EV,UMUC3,False,,1954
+PXD071837,UMUC3_EV_17,028785c731ce3508,Homo sapiens (UniProt reviewed),EV_dUC,UMUC3,UMUC3,EV,UMUC3,False,,1622
+PXD071837,253J_cell_18,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,253J,253J,cell,253J,False,,4874
+PXD071837,253J_cell_19,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,253J,253J,cell,253J,False,,4785
+PXD071837,253J_cell_20,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,253J,253J,cell,253J,False,,4786
+PXD071837,J82_cell_21,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,J82,J82,cell,J82,False,,4739
+PXD071837,J82_cell_22,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,J82,J82,cell,J82,False,,4660
+PXD071837,J82_cell_23,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,J82,J82,cell,J82,False,,4655
+PXD071837,RT112_cell_24,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,RT112,RT112,cell,RT112,False,,4517
+PXD071837,RT112_cell_25,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,RT112,RT112,cell,RT112,False,,4378
+PXD071837,RT112_cell_26,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,RT112,RT112,cell,RT112,False,,4480
+PXD071837,SW780_cell_27,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,SW780,SW780,cell,SW780,False,,4592
+PXD071837,SW780_cell_28,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,SW780,SW780,cell,SW780,False,,4754
+PXD071837,SW780_cell_29,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,SW780,SW780,cell,SW780,False,,4632
+PXD071837,T24_cell_30,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,T24,T24,cell,T24,False,,4820
+PXD071837,T24_cell_31,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,T24,T24,cell,T24,False,,4816
+PXD071837,T24_cell_32,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,T24,T24,cell,T24,False,,4780
+PXD071837,UMUC3_cell_33,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,UMUC3,UMUC3,cell,UMUC3,False,,4785
+PXD071837,UMUC3_cell_34,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,UMUC3,UMUC3,cell,UMUC3,False,,4758
+PXD071837,UMUC3_cell_35,028785c731ce3508,Homo sapiens (UniProt reviewed),whole_cell_lysate,UMUC3,UMUC3,cell,UMUC3,False,,4838
+PXD037651,HCT116_R1_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,HCT116,HCT116,cell,HCT116,False,,3878
+PXD037651,HCT116_R2_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,HCT116,HCT116,cell,HCT116,False,,3915
+PXD037651,HCT116_R3_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,HCT116,HCT116,cell,HCT116,False,,3919
+PXD037651,HT29_R1_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,HT29,HT29,cell,HT29,False,,3872
+PXD037651,HT29_R2_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,HT29,HT29,cell,HT29,False,,3841
+PXD037651,HT29_R3_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,HT29,HT29,cell,HT29,False,,3902
+PXD037651,SW620_R1_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,SW620,SW620,cell,SW620,False,,3879
+PXD037651,SW620_R2_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,SW620,SW620,cell,SW620,False,,3837
+PXD037651,SW620_R3_cell,3754646fac5223e8,Homo sapiens (HGNC),whole_cell_lysate,SW620,SW620,cell,SW620,False,,3869
+PXD037651,HCT116_R1_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,HCT116,HCT116,EV,HCT116,False,,1908
+PXD037651,HCT116_R2_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,HCT116,HCT116,EV,HCT116,False,,1815
+PXD037651,HCT116_R3_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,HCT116,HCT116,EV,HCT116,False,,1843
+PXD037651,HT29_R1_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,HT29,HT29,EV,HT29,False,,2211
+PXD037651,HT29_R2_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,HT29,HT29,EV,HT29,False,,2210
+PXD037651,HT29_R3_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,HT29,HT29,EV,HT29,False,,2058
+PXD037651,SW620_R1_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,SW620,SW620,EV,SW620,False,,1943
+PXD037651,SW620_R2_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,SW620,SW620,EV,SW620,False,,2102
+PXD037651,SW620_R3_EV,b5559a76faf8f1b2,Homo sapiens (HGNC),EV_dUC,SW620,SW620,EV,SW620,False,,2063
+PXD061404,G1_CM_1,980174617e0f9fba,Homo sapiens (_HUMAN),conditioned_medium,MOLM14_rep1,MOLM-14,CM,rep_1,False,,1656
+PXD061404,G1_CM_2,980174617e0f9fba,Homo sapiens (_HUMAN),conditioned_medium,MOLM14_rep2,MOLM-14,CM,rep_2,False,,1656
+PXD061404,G1_CM_3,980174617e0f9fba,Homo sapiens (_HUMAN),conditioned_medium,MOLM14_rep3,MOLM-14,CM,rep_3,False,,1656
+PXD061404,G2_Cells_1,980174617e0f9fba,Homo sapiens (_HUMAN),whole_cell_lysate,MOLM14_rep1,MOLM-14,cell,rep_1,False,,1656
+PXD061404,G2_Cells_2,980174617e0f9fba,Homo sapiens (_HUMAN),whole_cell_lysate,MOLM14_rep2,MOLM-14,cell,rep_2,False,,1656
+PXD061404,G2_Cells_3,980174617e0f9fba,Homo sapiens (_HUMAN),whole_cell_lysate,MOLM14_rep3,MOLM-14,cell,rep_3,False,,1656
+PXD061404,G3_EV_1,980174617e0f9fba,Homo sapiens (_HUMAN),EV_SEC,MOLM14_rep1,MOLM-14,EV,rep_1,False,,1656
+PXD061404,G3_EV_2,980174617e0f9fba,Homo sapiens (_HUMAN),EV_SEC,MOLM14_rep2,MOLM-14,EV,rep_2,False,,1656
+PXD061404,G3_EV_3,980174617e0f9fba,Homo sapiens (_HUMAN),EV_SEC,MOLM14_rep3,MOLM-14,EV,rep_3,False,,1656
+PXD015210,1833_bone_tropic_1,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,1833_bone_tropic,MDA-MB-231_parental_lineage,bone,1833_bone_tropic,False,,748
+PXD015210,1833_bone_tropic_2,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,1833_bone_tropic,MDA-MB-231_parental_lineage,bone,1833_bone_tropic,False,,737
+PXD015210,1833_bone_tropic_3,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,1833_bone_tropic,MDA-MB-231_parental_lineage,bone,1833_bone_tropic,False,,746
+PXD015210,4173_lung_tropic_1,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,4173_lung_tropic,MDA-MB-231_parental_lineage,lung,4173_lung_tropic,False,,744
+PXD015210,4173_lung_tropic_2,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,4173_lung_tropic,MDA-MB-231_parental_lineage,lung,4173_lung_tropic,False,,735
+PXD015210,4173_lung_tropic_3,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,4173_lung_tropic,MDA-MB-231_parental_lineage,lung,4173_lung_tropic,False,,740
+PXD015210,4175_lung_tropic_1,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,4175_lung_tropic,MDA-MB-231_parental_lineage,lung,4175_lung_tropic,False,,683
+PXD015210,4175_lung_tropic_2,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,4175_lung_tropic,MDA-MB-231_parental_lineage,lung,4175_lung_tropic,False,,687
+PXD015210,4175_lung_tropic_3,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,4175_lung_tropic,MDA-MB-231_parental_lineage,lung,4175_lung_tropic,False,,682
+PXD015210,831_brain_tropic_1,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,831_brain_tropic,MDA-MB-231_parental_lineage,brain,831_brain_tropic,False,,561
+PXD015210,831_brain_tropic_2,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,831_brain_tropic,MDA-MB-231_parental_lineage,brain,831_brain_tropic,False,,546
+PXD015210,831_brain_tropic_3,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,831_brain_tropic,MDA-MB-231_parental_lineage,brain,831_brain_tropic,False,,556
+PXD015210,MDA_parental_1,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,MDA_parental,MDA-MB-231_parental_lineage,parental,MDA_parental,False,,566
+PXD015210,MDA_parental_2,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,MDA_parental,MDA-MB-231_parental_lineage,parental,MDA_parental,False,,537
+PXD015210,MDA_parental_3,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,MDA_parental,MDA-MB-231_parental_lineage,parental,MDA_parental,False,,562
+PXD015210,Yoneda_brain_tropic_1,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,Yoneda_brain_tropic,MDA-MB-231_parental_lineage,brain,Yoneda_brain_tropic,False,,566
+PXD015210,Yoneda_brain_tropic_2,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,Yoneda_brain_tropic,MDA-MB-231_parental_lineage,brain,Yoneda_brain_tropic,False,,552
+PXD015210,Yoneda_brain_tropic_3,59ae1b0f8b8e7b5e,Homo sapiens (MaxQuant LFQ),EV_dUC,Yoneda_brain_tropic,MDA-MB-231_parental_lineage,brain,Yoneda_brain_tropic,False,,544
+PXD018301_lines,097,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1576
+PXD018301_lines,1118,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,1118A,1118A,tumor,,False,,1646
+PXD018301_lines,122L,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1574
+PXD018301_lines,124,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1633
+PXD018301_lines,143B,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,143B,143B,tumor,,False,,952
+PXD018301_lines,160,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1380
+PXD018301_lines,168R,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1709
+PXD018301_lines,173P,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1571
+PXD018301_lines,173T,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1587
+PXD018301_lines,1788,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human breast,primary human breast,unknown,,False,,2027
+PXD018301_lines,1806,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human breast,primary human breast,unknown,,False,,1714
+PXD018301_lines,1833_bone_tropic,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-1833,MDA-MB-1833,tumor,,False,,1776
+PXD018301_lines,200Pa,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,2043
+PXD018301_lines,240L,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1816
+PXD018301_lines,356E,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1508
+PXD018301_lines,4173,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-4173,MDA-MB-4173,tumor,,False,,1192
+PXD018301_lines,4175_lung_tropic,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-4175,MDA-MB-4175,tumor,,False,,1359
+PXD018301_lines,4180,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-4180,MDA-MB-4180,tumor,,False,,1111
+PXD018301_lines,5B2_brain,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,131/4-5B2,131/4-5B2,tumor,,False,,850
+PXD018301_lines,64L_parental,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,131 parental series,131 parental series,tumor,,False,,1139
+PXD018301_lines,805P,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,817
+PXD018301_lines,82L1_lung,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,131/8-2L,131/8-2L,tumor,,False,,966
+PXD018301_lines,9609,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,924
+PXD018301_lines,A459,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,A549,A549,tumor,,False,,770
+PXD018301_lines,AsPc1,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,AsPC-1,AsPC-1,tumor,,False,,569
+PXD018301_lines,BXPC3pacreatic,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,BxPC-3,BxPC-3,tumor,,False,,1605
+PXD018301_lines,C42B,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,C4-2B,C4-2B,tumor,,False,,998
+PXD018301_lines,CCG9911_Wilms_tumor,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,CCG9911,CCG9911,tumor,,False,,1351
+PXD018301_lines,DU145,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,DU 145,DU 145,tumor,,False,,989
+PXD018301_lines,H1650,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NCI-H1650,NCI-H1650,tumor,,False,,1404
+PXD018301_lines,H1975,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NCI-H1975,NCI-H1975,tumor,,False,,1375
+PXD018301_lines,H2228,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NCI-H2228,NCI-H2228,tumor,,False,,1522
+PXD018301_lines,H292,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NCI-H292,NCI-H292,tumor,,False,,1656
+PXD018301_lines,H358,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NCI-H358,NCI-H358,tumor,,False,,1847
+PXD018301_lines,HCT116_liver_tropic,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,HCT116 liver-tropic,HCT116 liver-tropic,tumor,,False,,1464
+PXD018301_lines,HEK_WT,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,HEK293,HEK293,non-tumor,,False,,1129
+PXD018301_lines,HGC27,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,HGC27,HGC27,tumor,,False,,1611
+PXD018301_lines,HLIEC,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,HIEC-6 (probable),HIEC-6 (probable),non-tumor,,False,,773
+PXD018301_lines,HMeso,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,H-MESO-1,H-MESO-1,tumor,,False,,1067
+PXD018301_lines,HPAF2pacreatic,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,HPAF-II,HPAF-II,tumor,,False,,1359
+PXD018301_lines,HT29,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,HT-29,HT-29,tumor,,False,,1030
+PXD018301_lines,HepD_liver,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,hepatic line (unspecified),hepatic line (unspecified),unknown,,False,,1022
+PXD018301_lines,IMR5,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,IMR5,IMR5,tumor,,False,,1409
+PXD018301_lines,JS0018,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human breast,primary human breast,unknown,,False,,1470
+PXD018301_lines,K562,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,K-562,K-562,tumor,,False,,1061
+PXD018301_lines,Kasumi-1,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,Kasumi-1,Kasumi-1,tumor,,False,,1175
+PXD018301_lines,LC_bone_met_17,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,patient lung cancer bone metastasis,patient lung cancer bone metastasis,patient tumor,,False,,1971
+PXD018301_lines,LEP,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary luminal epithelial,primary luminal epithelial,non-tumor,,False,,1101
+PXD018301_lines,LNCap,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,LNCaP,LNCaP,tumor,,False,,1088
+PXD018301_lines,LP9,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,LP-9,LP-9,non-tumor,,False,,1253
+PXD018301_lines,M2,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,2165
+PXD018301_lines,M9,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,1935
+PXD018301_lines,MCF7_bone,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MCF-7 bone derivative,MCF-7 bone derivative,tumor,,False,,712
+PXD018301_lines,MCF_10CA_1D,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MCF10CA1d,MCF10CA1d,transformed non-tumor,,False,,1673
+PXD018301_lines,MDA-231-BR_YONEDA,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-231BR,MDA-MB-231BR,tumor,,False,,1247
+PXD018301_lines,MDA-MB-468,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-468,MDA-MB-468,tumor,,False,,2365
+PXD018301_lines,MDA_MB_468,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-468,MDA-MB-468,tumor,,False,,1255
+PXD018301_lines,MDA_WT,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-231,MDA-MB-231,tumor,,False,,1265
+PXD018301_lines,MDA_parental,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-231,MDA-MB-231,tumor,,False,,1133
+PXD018301_lines,MEL1A,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,melanoma MEL1A,melanoma MEL1A,tumor,,False,,1245
+PXD018301_lines,MEL1B,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,melanoma MEL1B,melanoma MEL1B,tumor,,False,,1233
+PXD018301_lines,MEL2,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,melanoma MEL2,melanoma MEL2,tumor,,False,,1157
+PXD018301_lines,MEL3,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,melanoma MEL3,melanoma MEL3,tumor,,False,,1252
+PXD018301_lines,MOCK4,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,1109
+PXD018301_lines,MPNST,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MPNST,MPNST,tumor,,False,,1079
+PXD018301_lines,MiaPaca2,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MIA PaCa-2,MIA PaCa-2,tumor,,False,,1153
+PXD018301_lines,N253_LEP,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary luminal epithelial,N253,non-tumor,,False,,1580
+PXD018301_lines,N253_MEP,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary myoepithelial,N253,non-tumor,,False,,1333
+PXD018301_lines,N253_fibroblast,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary mammary fibroblast,N253,non-tumor,,False,,599
+PXD018301_lines,N255_MEP,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary myoepithelial,N255,non-tumor,,False,,1300
+PXD018301_lines,N274_MEP,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary myoepithelial,N274,non-tumor,,False,,1415
+PXD018301_lines,N274_fibroblast,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary mammary fibroblast,N274,non-tumor,,False,,1027
+PXD018301_lines,NAMALWA,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NAMALWA,NAMALWA,tumor,,False,,1134
+PXD018301_lines,OCI-AML3,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,OCI-AML3,OCI-AML3,tumor,,False,,972
+PXD018301_lines,ORT,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,ORT,ORT,tumor,,False,,964
+PXD018301_lines,OSA,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,osteosarcoma (unspecified),osteosarcoma (unspecified),tumor,,False,,1811
+PXD018301_lines,PANC1,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,PANC-1,PANC-1,tumor,,False,,600
+PXD018301_lines,PC3,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,PC-3,PC-3,tumor,,False,,961
+PXD018301_lines,Pc9,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,PC-9,PC-9,tumor,,False,,1025
+PXD018301_lines,RM,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,primary human cell,primary human cell,unknown,,False,,1897
+PXD018301_lines,Renal_bone_met,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,patient renal cancer bone metastasis,patient renal cancer bone metastasis,patient tumor,,False,,1914
+PXD018301_lines,Rhabdomysarcoma_CT10,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,CT-10,CT-10,tumor,,False,,1460
+PXD018301_lines,Rhabdomysarcoma_RD,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,RD,RD,tumor,,False,,1307
+PXD018301_lines,SAOS,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,Saos-2,Saos-2,tumor,,False,,817
+PXD018301_lines,SAOS-LM7,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,Saos-2 LM7,Saos-2 LM7,tumor,,False,,1056
+PXD018301_lines,SKBr-3,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-BR-3,SK-BR-3,tumor,,False,,1289
+PXD018301_lines,SKES1,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-ES-1,SK-ES-1,tumor,,False,,858
+PXD018301_lines,SKNBe2,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-N-BE(2),SK-N-BE(2),tumor,,False,,1246
+PXD018301_lines,SKNHM,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-N-HM,SK-N-HM,tumor,,False,,1426
+PXD018301_lines,SKNHM-BT1,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-N-HM BT1,SK-N-HM BT1,tumor,,False,,1371
+PXD018301_lines,SKNHM-BT2,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-N-HM BT2,SK-N-HM BT2,tumor,,False,,843
+PXD018301_lines,SKNJC2,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-N-JC2,SK-N-JC2,tumor,,False,,1856
+PXD018301_lines,SNPNDW,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SK-NP-DW,SK-NP-DW,tumor,,False,,663
+PXD018301_lines,SNU16gastric,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SNU-16,SNU-16,tumor,,False,,884
+PXD018301_lines,SNU1gastric,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SNU-1,SNU-1,tumor,,False,,1475
+PXD018301_lines,SW620,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,SW620,SW620,tumor,,False,,1922
+PXD018301_lines,TS_MD,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,2181
+PXD018301_lines,TS_diff,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,2033
+PXD018301_lines,U2OS,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,U-2 OS,U-2 OS,tumor,,False,,1079
+PXD018301_lines,UVEALmelanoma,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,uveal melanoma,uveal melanoma,tumor,,False,,1860
+PXD018301_lines,VCAP,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,VCaP,VCaP,tumor,,False,,1296
+PXD018301_lines,WERI,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,WERI-Rb-1,WERI-Rb-1,tumor,,False,,1505
+PXD018301_lines,WI38,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,WI38,WI38,non-tumor,,False,,744
+PXD018301_lines,Wilms_tumor_CLS1,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,CLS1,CLS1,tumor,,False,,1448
+PXD018301_lines,Y79,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,Y79,Y79,tumor,,False,,1364
+PXD018301_lines,Yoneda_brain_tropic,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,MDA-MB-231BR,MDA-MB-231BR,tumor,,False,,1135
+PXD018301_lines,h2373,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,NCI-H2373,NCI-H2373,tumor,,False,,927
+PXD018301_lines,parental,080d01fc0990cd12,Homo sapiens (GN=),EV_dUC,unidentified,unidentified,unknown,,False,,1409
+PXD018301_explants,LuCa_53_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_53,LuCa_53,LUAD_tumor_explant,LuCa_53,False,,2301
+PXD018301_explants,LuCa_53_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_53,LuCa_53,adjacent_normal_lung_explant,LuCa_53,False,,1493
+PXD018301_explants,LuCa_55_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_55,LuCa_55,LUAD_tumor_explant,LuCa_55,False,,2029
+PXD018301_explants,LuCa_55_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_55,LuCa_55,adjacent_normal_lung_explant,LuCa_55,False,,2174
+PXD018301_explants,LuCa_57_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_57,LuCa_57,LUAD_tumor_explant,LuCa_57,False,,2121
+PXD018301_explants,LuCa_57_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_57,LuCa_57,adjacent_normal_lung_explant,LuCa_57,False,,1990
+PXD018301_explants,LuCa_58_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_58,LuCa_58,LUAD_tumor_explant,LuCa_58,False,,1695
+PXD018301_explants,LuCa_58_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_58,LuCa_58,adjacent_normal_lung_explant,LuCa_58,False,,1690
+PXD018301_explants,LuCa_60_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_60,LuCa_60,LUAD_tumor_explant,LuCa_60,False,,2355
+PXD018301_explants,LuCa_60_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_60,LuCa_60,adjacent_normal_lung_explant,LuCa_60,False,,1955
+PXD018301_explants,LuCa_62_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_62,LuCa_62,LUAD_tumor_explant,LuCa_62,False,,2169
+PXD018301_explants,LuCa_62_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_62,LuCa_62,adjacent_normal_lung_explant,LuCa_62,False,,2102
+PXD018301_explants,LuCa_127_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_127,LuCa_127,LUAD_tumor_explant,LuCa_127,False,,1803
+PXD018301_explants,LuCa_127_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_127,LuCa_127,adjacent_normal_lung_explant,LuCa_127,False,,1431
+PXD018301_explants,LuCa_128_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_128,LuCa_128,LUAD_tumor_explant,LuCa_128,False,,1563
+PXD018301_explants,LuCa_128_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_128,LuCa_128,adjacent_normal_lung_explant,LuCa_128,False,,1600
+PXD018301_explants,LuCa_130_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_130,LuCa_130,LUAD_tumor_explant,LuCa_130,False,,1060
+PXD018301_explants,LuCa_130_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_130,LuCa_130,adjacent_normal_lung_explant,LuCa_130,False,,1637
+PXD018301_explants,LuCa_131_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_131,LuCa_131,LUAD_tumor_explant,LuCa_131,False,,1589
+PXD018301_explants,LuCa_131_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_131,LuCa_131,adjacent_normal_lung_explant,LuCa_131,False,,1479
+PXD018301_explants,LuCa_135_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_135,LuCa_135,LUAD_tumor_explant,LuCa_135,False,,1733
+PXD018301_explants,LuCa_135_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_135,LuCa_135,adjacent_normal_lung_explant,LuCa_135,False,,1826
+PXD018301_explants,LuCa_137_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_137,LuCa_137,LUAD_tumor_explant,LuCa_137,False,,1674
+PXD018301_explants,LuCa_137_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_137,LuCa_137,adjacent_normal_lung_explant,LuCa_137,False,,1720
+PXD018301_explants,LuCa_141_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_141,LuCa_141,LUAD_tumor_explant,LuCa_141,False,,1732
+PXD018301_explants,LuCa_141_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_141,LuCa_141,adjacent_normal_lung_explant,LuCa_141,False,,1662
+PXD018301_explants,LuCa_142_T,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_142,LuCa_142,LUAD_tumor_explant,LuCa_142,False,,1818
+PXD018301_explants,LuCa_142_AN,080d01fc0990cd12,Homo sapiens (serum-free RPMI explant),EV_dUC_tissue_explant,LuCa_142,LuCa_142,adjacent_normal_lung_explant,LuCa_142,False,,1712
+PXD018301_plasma,P1_control,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P1,P1,healthy control,,False,,509
+PXD018301_plasma,P10_epithelioid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P10,P10,epithelioid,,False,,580
+PXD018301_plasma,P11_epithelioid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P11,P11,epithelioid,,False,,497
+PXD018301_plasma,P12_biphasic,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P12,P12,biphasic,,False,,533
+PXD018301_plasma,P13_biphasic,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P13,P13,biphasic,,False,,363
+PXD018301_plasma,P14_biphasic,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P14,P14,biphasic,,False,,292
+PXD018301_plasma,P15_biphasic,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P15,P15,biphasic,,False,,280
+PXD018301_plasma,P16_biphasic,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P16,P16,biphasic,,False,,330
+PXD018301_plasma,P19_Asb_noMM,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P19,P19,"asbestos, no mesothelioma",,True,Not in mesothelioma-vs-healthy-control two-group test,275
+PXD018301_plasma,P2_control,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P2,P2,healthy control,,False,,490
+PXD018301_plasma,P20_Asb_noMM,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P20,P20,"asbestos, no mesothelioma",,True,Not in mesothelioma-vs-healthy-control two-group test,315
+PXD018301_plasma,P3_control,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P3,P3,healthy control,,False,,504
+PXD018301_plasma,P4_sarcomatoid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P4,P4,sarcomatoid,,False,,327
+PXD018301_plasma,P5_sarcomatoid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P5,P5,sarcomatoid,,False,,233
+PXD018301_plasma,P6_sarcomatoid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P6,P6,sarcomatoid,,False,,268
+PXD018301_plasma,P7_epithelioid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P7,P7,epithelioid,,False,,247
+PXD018301_plasma,P8_epithelioid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P8,P8,epithelioid,,False,,264
+PXD018301_plasma,P9_epithelioid,080d01fc0990cd12,Homo sapiens (plasma EV),EV_dUC_plasma,P9,P9,epithelioid,,False,,663
+PXD075986,hATexo1,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hATexo1,unpaired_run_hATexo1,anti_CD3_CD28_IL2_activated,,True,0/9 preset T-cell/core-EV markers detected (249 human genes); retained in all-8-run sensitivity,249
+PXD075986,hATexo2,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hATexo2,unpaired_run_hATexo2,anti_CD3_CD28_IL2_activated,,False,9/9 preset markers detected,833
+PXD075986,hATexo3,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hATexo3,unpaired_run_hATexo3,anti_CD3_CD28_IL2_activated,,False,9/9 preset markers detected,898
+PXD075986,hATexo4,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hATexo4,unpaired_run_hATexo4,anti_CD3_CD28_IL2_activated,,False,9/9 preset markers detected,1154
+PXD075986,hNTexo1,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hNTexo1,unpaired_run_hNTexo1,non_activated,,False,9/9 preset markers detected,727
+PXD075986,hNTexo2,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hNTexo2,unpaired_run_hNTexo2,non_activated,,False,3/9 preset markers detected,286
+PXD075986,hNTexo3,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hNTexo3,unpaired_run_hNTexo3,non_activated,,False,4/9 preset markers detected,285
+PXD075986,hNTexo4,8763e32f24e30b5f,Homo sapiens (HUMAN_062722.fasta),EV_dUC_primary_human_T_cell,hNTexo4,unpaired_run_hNTexo4,non_activated,,False,8/9 preset markers detected,590

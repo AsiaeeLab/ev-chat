@@ -1,0 +1,5 @@
+restriction,ev_side_molecule,mode,interactions,categories_bh5,median_abs_delta
+None,Ligand,signal,455,478,4.829533230792897
+None,Receptor,dock,390,0,2.1481378441767323
+Membrane-anchored,Ligand,signal,144,308,3.505063216757823
+Membrane-anchored,Receptor,dock,377,0,2.262647063420611

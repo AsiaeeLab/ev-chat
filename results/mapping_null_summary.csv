@@ -1,0 +1,17 @@
+analysis,null,metric,observed,null_median,null_q025,null_q975,upper_tail,n_draws,n_interactions
+bladder_own_interactions,unrestricted,n_significant_BH,478.0,53.0,0.0,278.1,0.002,499,455
+bladder_own_interactions,within_class,n_significant_BH,478.0,309.0,0.0,469.55,0.016,499,455
+bladder_own_interactions,unrestricted,median_abs_effect,4.829533230792897,1.6850713580805354,1.17173959095078,2.5999841356797417,0.002,499,455
+bladder_own_interactions,within_class,median_abs_effect,4.829533230792897,3.464067752057631,2.3963847021185103,4.765000370975064,0.02,499,455
+bladder_own_interactions,unrestricted,same_direction_all_lines,420.0,160.0,76.0,282.55,0.002,499,455
+bladder_own_interactions,within_class,same_direction_all_lines,420.0,273.0,139.0,402.55,0.016,499,455
+common_interactions,unrestricted,effect_rho,0.8295409390358673,0.43400058150952736,0.0350237726025697,0.737839917398442,0.004,499,168
+common_interactions,within_class,effect_rho,0.8295409390358673,0.6231619750580022,0.14825189862010513,0.8101010670359763,0.008,499,168
+common_interactions,unrestricted,raw_change_rho,0.8655434776140086,0.43407692588899116,0.03050170074533539,0.7466413233932613,0.004,499,168
+common_interactions,within_class,raw_change_rho,0.8655434776140086,0.6574741827623233,0.133787945834598,0.8487812125663869,0.014,499,168
+common_interactions,unrestricted,same_sign,0.9512195121951219,0.6524390243902439,0.4868140243902439,0.8003048780487805,0.002,499,168
+common_interactions,within_class,same_sign,0.9512195121951219,0.7530487804878049,0.5137195121951219,0.8917682926829268,0.002,499,168
+common_interactions,unrestricted,bladder_sig,557.0,94.0,0.0,323.15000000000015,0.002,499,168
+common_interactions,within_class,bladder_sig,557.0,421.0,212.9,521.1,0.002,499,168
+common_interactions,unrestricted,colorectal_sig,6.0,0.0,0.0,17.0,0.078,499,168
+common_interactions,within_class,colorectal_sig,6.0,0.0,0.0,7.0,0.038,499,168

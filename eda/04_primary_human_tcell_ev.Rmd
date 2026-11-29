@@ -1,0 +1,334 @@
+---
+title: "04. Primary Human T-Cell EVs: QC Filtering, Receptor-Docking vs. Ligand-Signaling & TCR Activation"
+subtitle: "Hu 2026 Cohort (PXD075986), Fixed-7 / Refit-7 / 8-Run Calibrations, Dendritic Cell Convergence, Figure 6 & Final Verification"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+Sys.setenv(OMP_NUM_THREADS = "1", MKL_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1")
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  py_bin <- Sys.which("python3")
+  if (nzchar(py_bin)) Sys.setenv(RETICULATE_PYTHON = unname(py_bin))
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.4,
+  fig.height = 5.4,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(forcats)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.2),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+EDA_DIR     <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(EDA_DIR, ".."), mustWork = TRUE)
+DATA_DIR    <- Sys.getenv("EV_DATA_DIR", Sys.getenv("DATA_CACHE", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+DERIVED_DIR <- file.path(RESULTS_DIR, "derived")
+EDA_FIG_DIR <- file.path(DERIVED_DIR, "eda_figures")
+dir.create(DERIVED_DIR, recursive = TRUE, showWarnings = FALSE)
+dir.create(EDA_FIG_DIR, recursive = TRUE, showWarnings = FALSE)
+```
+
+> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | [01. Data Download & QC](01_data_download_and_qc.html) | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | [03. Tumor TME & Explants](03_tumor_tme_and_explants.html) | **04. Primary Human T-Cell EVs**
+
+# Hu 2026 Primary Human T-Cell EV QC Filtering (`PXD075986`)
+
+### Rationale
+
+In Reports `02` and `03`, all senders were carcinoma or solid-tumor EVs (plus AML cell-line EVs). Here we test primary human T-cell EVs from Hu et al. (`PXD075986`, *Cancer Cell* 2026): `4` anti-CD3/CD28 + IL-2 activated runs (`hATexo1`–`hATexo4`) and `4` non-activated runs (`hNTexo1`–`hNTexo4`).
+
+Before scoring compatibility, we inspect the per-run QC ledger (`provenance/sample_ledger.csv`) and raw search provenance:
+
+1. Checking embedded Proteome Discoverer search parameters confirms a human UniProt FASTA (`HUMAN_062722.fasta`, `OS=Homo sapiens`), yielding `1,314` human gene symbols with `# Unique Peptides >= 2` and non-contaminant status.
+2. Checking individual run depth and canonical EV markers (`CD81`, `SDCBP`, `PDCD6IP`) reveals that `hATexo1` is an extreme low-depth / marker-dropout outlier compared to `hATexo2–4` and `hNTexo1–4`. We therefore evaluate **all three specifications** transparently:
+   - **Fixed-7 calibration** (`116`-profile combined Hoshino + Hu standardization, evaluating the `7` marker-positive runs `hATexo2–4` + `hNTexo1–4`).
+   - **Complete-refit-7 calibration** (`115`-profile panel excluding `hATexo1` *before* interaction eligibility and standardization).
+   - **All-8-run sensitivity** (retaining `hATexo1`).
+
+```{python hu-tcell-qc-and-modes}
+import json
+import os
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+CODE_ROOT = Path(r.PACKAGE_DIR).resolve()
+DATA_DIR = Path(r.DATA_DIR)
+RESULTS_DIR = Path(r.RESULTS_DIR)
+DERIVED_DIR = Path(r.DERIVED_DIR)
+EDA_FIG_DIR = Path(r.EDA_FIG_DIR)
+
+sys.path.insert(0, str(CODE_ROOT))
+from src.paths import ProjectPaths
+from src import evtropism as et
+from src import figures_results as fr
+from src.report_utils import positive_ratio, tcell_conditions
+import matplotlib.pyplot as plt
+
+paths = ProjectPaths.from_env(data_dir=DATA_DIR, results_dir=RESULTS_DIR, figures_dir=EDA_FIG_DIR)
+HAS_FULL_RAW = paths.hu_tcell_xlsx().exists() and paths.census_ref_matrix().exists()
+
+# Verify chained Stage-01 and Stage-03 files
+_ = pd.read_csv(DERIVED_DIR / "step01_filter_ledger.csv")
+_ = pd.read_csv(DERIVED_DIR / "step03_hoshino_56vs11.csv")
+
+sample_ledger = pd.read_csv(RESULTS_DIR / "provenance" / "sample_ledger.csv")
+hu_ledger = sample_ledger[sample_ledger["cohort"] == "PXD075986"].copy()
+
+if HAS_FULL_RAW:
+    qt8, tcell_info = et.load_hu_tcell_ev(paths)
+    cols8, cols7 = tcell_info["cols8"], tcell_info["cols7"]
+    at4, nt4 = tcell_conditions(cols8, expected_at=4, expected_nt=4)
+    at3, nt4_7 = tcell_conditions(cols7, expected_at=3, expected_nt=4)
+    assert "hATexo1" not in cols7
+
+ds9 = pd.read_csv(RESULTS_DIR / "DataS9_primary_human_tcell_ev.csv")
+cargo_df = pd.read_csv(RESULTS_DIR / "pxd075986_tcell_ev_cargo_ranks.csv")
+drv_dock = pd.read_csv(RESULTS_DIR / "pxd075986_drivers_dock.csv")
+drv_sig = pd.read_csv(RESULTS_DIR / "pxd075986_drivers_signal.csv")
+```
+
+```{r show-hu-qc-ledger}
+show_tbl(py$hu_ledger |> select(sample_id, condition, species_fasta, excluded_in_primary, exclusion_rationale, retained_features),
+         caption = "Table 4.1: Sample-level QC ledger for Hu 2026 primary human T-cell EV runs (PXD075986).")
+```
+
+**What do we see?**
+
+`Table 4.1` confirms that all `8` runs (`4` activated, `4` non-activated) map to `Homo sapiens` (`HUMAN_062722.fasta`). However, `hATexo1` drops out in primary core-EV marker QC (`excluded_in_primary = True`), leaving `3` marker-positive activated runs (`hATexo2`, `hATexo3`, `hATexo4`) and `4` non-activated runs (`hNTexo1`–`hNTexo4`).
+
+---
+
+# `receptor-docking` vs. `ligand-signaling` Convergence on Dendritic Cells & TCR Activation Boost
+
+### Rationale
+
+Why run **both** `ligand-signaling` (`signal`) and `receptor-docking` (`dock`) modes for T-cell EVs?
+
+- In `ligand-signaling` mode, EVs supply soluble/surface ligands (`ICAM1`, `MIF`, `XCL1`, `CCL5`) binding recipient receptors (`ITGAX+ITGB2`, `CD74+CD44`, `XCR1`) on antigen-presenting cells.
+- In `receptor-docking` mode, EVs display T-cell surface receptors and integrins (`CD4`, `ITGAL+ITGB2`, `CD2`, `CD28`, `ICOS`) that **dock onto** MHC-II, `ICAM1`, `CD58`, and costimulatory ligands (`CD86`, `ICOSLG`) presented by professional antigen-presenting cells (APCs: conventional dendritic cells, macrophages, B cells).
+
+Let's compare `dock` and `signal` side by side across `fixed-7`, `refit-7`, and `all-8` calibrations, inspect the TCR activation boost (`hATexo` vs `hNTexo`), and trace the exact cargo ranks and LR drivers.
+
+```{python tcell-dock-vs-signal}
+focus_cats = [
+    "conventional dendritic cell", "dendritic cell", "plasmacytoid dendritic cell",
+    "B cell", "macrophage", "classical monocyte",
+    "natural killer cell", "CD8-positive, alpha-beta T cell",
+    "endothelial cell of lymphatic vessel", "fibroblast",
+]
+
+sub_ds9 = ds9[ds9["cell_type"].isin(focus_cats)].copy()
+sub_ds9["Tcell_vs_SolidTum_dZ7"] = sub_ds9["TcellEV7_Z"] - sub_ds9["SolidTumEV52_Z"]
+sub_ds9["AT_minus_NT_Z7"] = sub_ds9["AT_Z_markerpos3"] - sub_ds9["NT_Z_4"]
+sub_ds9["AT_minus_NT_Z7_refit"] = sub_ds9["AT_Z_refit3"] - sub_ds9["NT_Z_refit4"]
+sub_ds9["AT_minus_NT_Z8"] = sub_ds9["AT_Z_all4"] - sub_ds9["NT_Z_4"]
+sub_ds9["A_Fold_7"] = [positive_ratio(r["AT_A_markerpos3"], r["NT_A_4"], r["cell_type"]) for _, r in sub_ds9.iterrows()]
+sub_ds9["A_Fold_8"] = [positive_ratio(r["AT_A_all4"], r["NT_A_4"], r["cell_type"]) for _, r in sub_ds9.iterrows()]
+
+# Verify convergence between dock and signal across all 656 categories
+dock_all = ds9[ds9["mode"] == "dock"].set_index("cell_type")
+sig_all = ds9[ds9["mode"] == "signal"].set_index("cell_type")
+rho_dock_vs_sig_diff = float(stats.spearmanr(
+    dock_all["TcellEV7_Z"] - dock_all["SolidTumEV52_Z"],
+    sig_all["TcellEV7_Z"] - sig_all["SolidTumEV52_Z"],
+).statistic)
+rho_fixed_vs_refit_dock = float(stats.spearmanr(dock_all["TcellEV7_Z"], dock_all["TcellEV7_refit_Z"]).statistic)
+
+# Assert key manuscript cDC docking & signaling numbers
+cdc_d = dock_all.loc["conventional dendritic cell"]
+cdc_s = sig_all.loc["conventional dendritic cell"]
+assert round(float(cdc_d["TcellEV7_Z"]), 2) == 6.60
+assert round(float(cdc_d["TcellEV7_refit_Z"]), 2) == 6.60
+assert round(float(cdc_d["TcellEV8_Z"]), 2) == 5.95
+assert round(float(cdc_d["AT_Z_markerpos3"] - cdc_d["NT_Z_4"]), 2) == 7.21
+assert round(float(cdc_d["AT_A_markerpos3"] / cdc_d["NT_A_4"]), 2) == 3.69
+assert round(float(cdc_s["TcellEV7_Z"]), 2) == 2.05
+
+# Save chained Stage-04 artifacts
+sub_ds9.to_csv(DERIVED_DIR / "step04_tcell_ev_dock_vs_signal.csv", index=False)
+pd.concat([
+    drv_dock.head(10).assign(mode="dock"),
+    drv_sig.head(10).assign(mode="signal"),
+], ignore_index=True).to_csv(DERIVED_DIR / "step04_tcell_drivers.csv", index=False)
+
+# Reproduce Figure 6 directly via src/figures_results.py
+with plt.rc_context(fr.RC_STYLE):
+    fr._make_fig6(RESULTS_DIR, EDA_FIG_DIR)
+
+print(f"Fixed-7 vs Refit-7 dock rho = {rho_fixed_vs_refit_dock:.5f}; Dock vs Signal T-cell shift rho = {rho_dock_vs_sig_diff:.3f}")
+```
+
+```{r show-tcell-tables}
+show_tbl(py$sub_ds9 |> filter(mode == "dock") |>
+           select(cell_type, TcellEV7_Z, TcellEV7_refit_Z, TcellEV8_Z, SolidTumEV52_Z, p_Z7_vs_tum52, AT_Z_markerpos3, NT_Z_4, AT_minus_NT_Z7, p_AT_vs_NT_7, A_Fold_7, p_A_AT_vs_NT_7),
+         caption = "Table 4.2: Receptor-docking compatibility across fixed-7, refit-7, and 8-run analyses (DataS9 / Table S16).")
+show_tbl(py$sub_ds9 |> filter(mode == "signal") |>
+           select(cell_type, TcellEV7_Z, TcellEV7_refit_Z, TcellEV8_Z, SolidTumEV52_Z, p_Z7_vs_tum52, AT_Z_markerpos3, NT_Z_4, AT_minus_NT_Z7, p_AT_vs_NT_7, A_Fold_7, p_A_AT_vs_NT_7),
+         caption = "Table 4.3: Ligand-signaling compatibility across fixed-7, refit-7, and 8-run analyses (DataS9 / Table S16).")
+show_tbl(py$cargo_df |> filter(gene %in% c("GZMB", "CD2", "ITGAL", "ITGB2", "ICAM1", "B2M", "CD3E", "HLA-A", "MIF", "ADAM10", "LGALS1")),
+         caption = "Table 4.4: Activated (marker-positive 3 vs all 4) vs non-activated (4) T-cell EV cargo percentile ranks.")
+```
+
+### Exploratory Comparison & Reproducing Publication Figure 6 (`fig6_primary_human_tcell_ev.png`)
+
+```{r eda-dock-vs-signal-plot, fig.width=9.2, fig.height=4.3}
+comp_df <- bind_rows(
+  py$dock_all |> mutate(cell_type = rownames(py$dock_all), mode = "Receptor-docking") |> select(cell_type, mode, TcellEV7_Z, SolidTumEV52_Z),
+  py$sig_all |> mutate(cell_type = rownames(py$sig_all), mode = "Ligand-signaling") |> select(cell_type, mode, TcellEV7_Z, SolidTumEV52_Z)
+) |>
+  mutate(shift = TcellEV7_Z - SolidTumEV52_Z) |>
+  select(cell_type, mode, shift) |>
+  pivot_wider(names_from = mode, values_from = shift) |>
+  mutate(Highlight = ifelse(cell_type %in% c("conventional dendritic cell", "dendritic cell", "macrophage", "B cell"), "Professional APC", "Other cell type"))
+
+ggplot(comp_df, aes(x = `Ligand-signaling`, y = `Receptor-docking`, color = Highlight)) +
+  geom_hline(yintercept = 0, linetype = "dotted", color = GRAY) +
+  geom_vline(xintercept = 0, linetype = "dotted", color = GRAY) +
+  geom_point(size = 2.0, alpha = 0.75) +
+  scale_color_manual(values = c("Professional APC" = PURPLE, "Other cell type" = NAVY)) +
+  labs(title = sprintf("T-cell EV minus solid-tumor EV shift: receptor-docking vs ligand-signaling (rho = +%.3f)", py$rho_dock_vs_sig_diff),
+       x = "Ligand-signaling shift (delta Z)", y = "Receptor-docking shift (delta Z)") +
+  theme_report()
+```
+
+```{r embed-fig6, out.width="92%", fig.cap="Figure 6 reproduced directly via src/figures_results.py: bipartite shift comparing primary human T-cell EVs vs 52 solid-tumor EV lines with overlaid activated T-cell EV triangles (A), cargo percentile ranks (B), and leading signaling/docking LR pairs (C)."}
+fig6_png <- file.path(EDA_FIG_DIR, "png", "fig6_primary_human_tcell_ev.png")
+stopifnot(file.exists(fig6_png))
+knitr::include_graphics(fig6_png)
+```
+
+**What do we see?**
+
+1. **Identical fixed-7 and complete-refit-7 calibrations (`750` docking pairs, `819` signaling pairs):** Dropping shallow `hATexo1` before standardization (`115`-profile refit) preserves the exact same `750` docking and `819` signaling pairs as the `116`-profile calibration ($\rho = 0.99999$).
+2. **APC convergence across both modes (`Figure 6A`):** Primary human T-cell EVs invert the solid-tumor pattern toward professional antigen-presenting cells: on `conventional dendritic cell` (`cDC`), `receptor-docking` reaches **$Z = +6.60$** in both fixed-7 and refit-7 calibrations (`+5.95` across all `8` runs) versus `-0.14` across `52` solid-tumor EV lines (Welch $p = 0.014$), and `ligand-signaling` converges cleanly (`+2.05` vs `+0.37`, $p = 7.0 \times 10^{-4}$; global mode concordance $\rho = +0.58$ across `656` categories).
+3. **TCR activation boost & molecular drivers (`Figure 6B–C`):** TCR stimulation (`hATexo` vs `hNTexo`) lifts cDC docking by **`+7.21` $Z$ units** (`+10.72` activated vs `+3.51` non-activated, Welch $p = 0.049$) and **`3.69`-fold** uncentered docking availability $A$ ($p = 0.037$) across the `7` marker-positive runs (`+4.88` $Z$ units, $p = 0.20$ across all `8` runs). Activated T-cell EVs elevate cytolytic and immunological-synapse proteins (`GZMB`: `0.937` vs `0.231`, `CD2`: `0.890` vs `0.317`, `ITGAL`: `0.855` vs `0.361`, `ITGB2`: `0.895` vs `0.510`, `ICAM1`), driving top signaling (`ICAM1 -> ITGAX+ITGB2`, `MIF -> CD44+CD74`, `XCL1 -> XCR1`) and docking (`CD4 -> MHC-II`, `ITGAL+ITGB2 -> ICAM1/2/3`, `CD2 -> CD58`) interactions toward APCs.
+
+---
+
+# End-to-End Quantitative Verification Ledger
+
+### Rationale
+
+As our final step across the four-report EDA chain (`01` $\to$ `04`), we execute programmatic assertions confirming that every headline number and every reproduced publication figure (`fig2`–`fig6` plus `figS_cross_cohort_replication`) matches the manuscript specifications cleanly.
+
+```{python final-verification-assertions}
+summ = json.loads((RESULTS_DIR / "wave1_verified_summary.json").read_text())
+bl_z = pd.read_csv(RESULTS_DIR / "bladder_exact_z_categories.csv")
+t3 = pd.read_csv(RESULTS_DIR / "Table3_mapping_null.csv")
+t2 = pd.read_csv(RESULTS_DIR / "Table2_cross_cohort_concordance.csv")
+rod = pd.read_csv(RESULTS_DIR / "rodrigues_organotropism_checks.csv")
+
+checks = [
+    ("Bladder EV-vs-cell BH5 discoveries (Z)", int((bl_z["p_adjusted"] < 0.05).sum()), 478),
+    ("Colorectal cross-cohort Spearman rho (Z)", round(float(t2.loc[(t2["Score"] == "Standardized Z") & (t2["Ligand_set"] == "Bovine-reference exclusion"), "Spearman_rho"].iloc[0]), 3), 0.769),
+    ("Blochl AML SEC EV-vs-Cell BH5 discoveries (Z)", int(summ["blochl_sec_ev_vs_cell_Z_bh"]), 506),
+    ("Mapping null observed vs median (within_class BH5)", int(t3.loc[t3["metric"] == "n_significant_BH", "observed"].iloc[0]), 478),
+    ("Rodrigues PC1 variance (%)", round(float(summ["pxd015210_pc1_var_pct"]), 1), 42.0),
+    ("Rodrigues brain-tropic DE collapse (raw18 -> adj18 -> sub6)", f"{summ['pxd015210_brain_de_raw18']}->{summ['pxd015210_brain_de_joint18']}->{summ['pxd015210_brain_de_subline6']}", "81->8->0"),
+    ("LUAD TME unadj vs core-adj rho (47 categories)", round(float(summ["luad_tme_unadj_vs_adj_rho"]), 3), 0.953),
+    ("Primary T-cell EV cDC docking Z (fixed-7 & refit-7)", round(float(cdc_d["TcellEV7_Z"]), 2), 6.60),
+    ("Primary T-cell EV TCR activation boost on cDC (delta Z, 7 runs)", round(float(cdc_d["AT_Z_markerpos3"] - cdc_d["NT_Z_4"]), 2), 7.21),
+    ("Frozen-reference single-sample invariance max diff", f"{summ['frozen_ref_single_sample_max_diff']:.2e}", "< 1e-14"),
+]
+
+verif_df = pd.DataFrame([
+    {
+        "Manuscript_Claim": name,
+        "Observed": str(obs),
+        "Expected": str(exp),
+        "Status": "PASS" if (str(obs) == str(exp) or (name.startswith("Frozen") and float(summ["frozen_ref_single_sample_max_diff"]) < 1e-14)) else "CHECK",
+    }
+    for name, obs, exp in checks
+])
+assert (verif_df["Status"] == "PASS").all(), f"Verification failures: {verif_df}"
+
+# Verify all regenerated EDA figure PNGs exist
+expected_figs = [
+    "fig2_paired_divergence.png",
+    "fig3_depth_and_topology.png",
+    "fig4_two_confounders.png",
+    "fig5_tumor_myeloid_tme.png",
+    "fig6_primary_human_tcell_ev.png",
+    "figS_cross_cohort_replication.png",
+]
+for fn in expected_figs:
+    p = EDA_FIG_DIR / "png" / fn
+    assert p.exists() and p.stat().st_size > 10000, f"Missing or empty reproduced figure: {p}"
+
+verif_df.to_csv(DERIVED_DIR / "step04_final_assertions.csv", index=False)
+print("All 10 headline verification checks and 6 reproduced publication figures PASSED.")
+```
+
+```{r show-final-assertions}
+show_tbl(py$verif_df, caption = "Table 4.5: Final programmatic verification ledger across the four-report EDA chain.")
+```

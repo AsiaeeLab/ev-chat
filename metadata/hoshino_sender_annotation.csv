@@ -1,0 +1,118 @@
+deposit_label,cell_line,tumor_type,tissue_of_origin,class,tropism_label,confidence,source
+MDA_parental,MDA-MB-231,breast carcinoma,breast,tumor,parental,high,KRT (Massague; Minn 2005)
+MDA_WT,MDA-MB-231,breast carcinoma,breast,tumor,parental,high,KRT (Massague; Minn 2005)
+1833_bone_tropic,MDA-MB-1833,breast carcinoma,breast,tumor,bone,high,KRT (Massague; Kang 2003)
+4175_lung_tropic,MDA-MB-4175,breast carcinoma,breast,tumor,lung,high,KRT (Massague; Minn 2005)
+4173,MDA-MB-4173,breast carcinoma,breast,tumor,lung series,medium,KRT (Minn; Minn 2005)
+4180,MDA-MB-4180,breast carcinoma,breast,tumor,lung series,medium,KRT (Minn; Minn 2005)
+831brain,MDA-MB-831,breast carcinoma,breast,tumor,brain,high,KRT (Massague; Bos 2009)
+Yoneda_brain_tropic,MDA-MB-231BR,breast carcinoma,breast,tumor,brain,high,KRT (Steeg; Yoneda 2001)
+MDA-231-BR_YONEDA,MDA-MB-231BR,breast carcinoma,breast,tumor,brain,high,KRT (Steeg; Yoneda 2001)
+MDA-MB-468,MDA-MB-468,breast carcinoma,breast,tumor,,high,KRT (ATCC HTB-132)
+MDA_MB_468,MDA-MB-468,breast carcinoma,breast,tumor,,high,KRT (ATCC HTB-132)
+SKBr-3,SK-BR-3,breast carcinoma,breast,tumor,,high,KRT (ATCC HTB-30)
+MCF7_bone,MCF-7 bone derivative,breast carcinoma,breast,tumor,bone,low,"MCF-7 in KRT; the bone derivative is not listed, label is name-derived"
+MCF_10CA_1D,MCF10CA1d,breast (transformed MCF10A series),breast,transformed non-tumor,,medium,MCF10A in KRT (ATCC CRL-10317); subline name-derived
+T4,T4-2,breast (malignant Bissell model),breast,tumor,,high,KRT (Bissell; Weaver 2002)
+T4-3D,T4-2 in 3D culture,breast (malignant Bissell model),breast,tumor,,high,KRT (Bissell; Weaver 2002)
+T4-AIIB2,T4-2 plus AIIB2 beta1-integrin antibody,breast (reverted Bissell model),breast,tumor treated,,medium,"KRT T4-2; AIIB2 is the beta1 blocking antibody in Weaver 2002"
+T4-PD,T4-2 reverted,breast (Bissell model),breast,tumor treated,,low,KRT T4-2; suffix not defined in the paper
+S1-3D,S1 (MCF10A-derived) in 3D,breast (non-malignant Bissell model),breast,non-tumor,,high,KRT (Bissell; Weaver 2002)
+N253_LEP,primary luminal epithelial,normal breast,breast,non-tumor,,medium,"KRT lists human mammary epithelial cells (City of Hope) and epithelial plus fibroblasts (Bissell); donor code name-derived"
+N253_MEP,primary myoepithelial,normal breast,breast,non-tumor,,medium,as above
+N255_MEP,primary myoepithelial,normal breast,breast,non-tumor,,medium,as above
+N274_MEP,primary myoepithelial,normal breast,breast,non-tumor,,medium,as above
+N253_fibroblast,primary mammary fibroblast,normal breast,breast,non-tumor,,medium,as above
+N274_fibroblast,primary mammary fibroblast,normal breast,breast,non-tumor,,medium,as above
+H1650,NCI-H1650,lung adenocarcinoma,lung,tumor,,high,KRT (ATCC CRL-5883)
+H1975,NCI-H1975,lung adenocarcinoma,lung,tumor,,high,KRT (ATCC CRL-5908)
+H292,NCI-H292,lung mucoepidermoid carcinoma,lung,tumor,,high,KRT (ATCC CRL-1848)
+H358,NCI-H358,lung bronchioalveolar carcinoma,lung,tumor,,high,KRT (ATCC CRL-5807)
+H2228,NCI-H2228,lung adenocarcinoma,lung,tumor,,high,KRT (ATCC CRL-5935)
+A459,A549,lung adenocarcinoma,lung,tumor,,high,"KRT lists A549 (ATCC CRM-CCL-185); no A459 line exists, the deposit string is a typo"
+Pc9,PC-9,lung adenocarcinoma,lung,tumor,,high,KRT (Gao and Bromberg)
+1118,1118A,lung (probable),lung,tumor,,low,"KRT (Gao, Bromberg); tumor type not stated, grouped with PC-9 and ET2B"
+ET2B,ET2B,lung (probable),lung,tumor,,low,"KRT (Gao, Bromberg); tumor type not stated"
+BXPC3pacreatic,BxPC-3,pancreatic adenocarcinoma,pancreas,tumor,,high,KRT (ATCC CRL-1687)
+HPAF2pacreatic,HPAF-II,pancreatic adenocarcinoma,pancreas,tumor,,high,KRT (ATCC CRL-1997)
+AsPc1,AsPC-1,pancreatic adenocarcinoma,pancreas,tumor,,high,KRT (ATCC CRL-1682)
+MiaPaca2,MIA PaCa-2,pancreatic adenocarcinoma,pancreas,tumor,,high,KRT (ATCC CRM-CRL-1420)
+PANC1,PANC-1,pancreatic adenocarcinoma,pancreas,tumor,,high,KRT (ATCC CRL-1469)
+HT29,HT-29,colorectal carcinoma,colon,tumor,,high,KRT (ATCC HTB-38)
+SW620,SW620,colorectal carcinoma,colon,tumor,,high,KRT (ATCC CCL-227)
+HCT116_liver_tropic,HCT116 liver-tropic,colorectal carcinoma,colon,tumor,liver,medium,"HCT116 in KRT (ATCC CCL-247); the liver-tropic derivative is not listed, label is name-derived"
+PC3,PC-3,prostate carcinoma,prostate,tumor,,high,KRT (ATCC CRL-1435)
+DU145,DU 145,prostate carcinoma,prostate,tumor,,high,KRT (ATCC HTB-81)
+LNCap,LNCaP,prostate carcinoma,prostate,tumor,,high,KRT (ATCC CRL-1740)
+VCAP,VCaP,prostate carcinoma,prostate,tumor,,high,KRT (ATCC CRL-2876)
+C42B,C4-2B,prostate carcinoma (bone-derived),prostate,tumor,bone,high,KRT (ATCC CRL-3315)
+MEL1A,melanoma MEL1A,melanoma,skin,tumor,,low,"melanoma lines in KRT are SK-Mel03, A375M, A375P; the MEL codes are not mapped"
+MEL1B,melanoma MEL1B,melanoma,skin,tumor,,low,as above
+MEL2,melanoma MEL2,melanoma,skin,tumor,,low,as above
+MEL3,melanoma MEL3,melanoma,skin,tumor,,low,as above
+Mel01,melanoma Mel01,melanoma,skin,tumor,,low,as above
+UVEALmelanoma,uveal melanoma,uveal melanoma,eye,tumor,,high,KRT (Rajasekhar)
+5B2_brain,131/4-5B2,melanoma,skin,tumor,brain,high,KRT (Gladdy; Cruz-Munoz 2008)
+82L1_lung,131/8-2L,melanoma,skin,tumor,lung,high,KRT (Gladdy; Cruz-Munoz 2008)
+64L_parental,131 parental series,melanoma,skin,tumor,parental,medium,"KRT lists 131/4-5B2 and 131/8-2L; the parental code is inferred from the series"
+h2373,NCI-H2373,mesothelioma,pleura,tumor,,high,KRT (NCI-H2373)
+HMeso,H-MESO-1,mesothelioma,pleura,tumor,,high,KRT (NCI-DCTD)
+ORT,ORT,mesothelioma-related,pleura,tumor,,medium,KRT (Shukla; CVCL_N815)
+LP9,LP-9,normal mesothelial,peritoneum,non-tumor,,high,KRT (Shukla; CVCL_E109)
+HGC27,HGC27,gastric carcinoma,stomach,tumor,,high,KRT (Shukla; CVCL_1279)
+SNU1gastric,SNU-1,gastric carcinoma,stomach,tumor,,high,KRT (ATCC CRL-5971)
+SNU16gastric,SNU-16,gastric carcinoma,stomach,tumor,,high,KRT (ATCC CRL-5974)
+143B,143B,osteosarcoma,bone,tumor,,high,KRT (ATCC CRL-8308)
+SAOS,Saos-2,osteosarcoma,bone,tumor,,high,KRT (ATCC HTB-85)
+SAOS-LM7,Saos-2 LM7,osteosarcoma,bone,tumor,lung,medium,"Saos-2 in KRT; LM7 is the published lung-metastatic variant, label is name-derived"
+U2OS,U-2 OS,osteosarcoma,bone,tumor,,high,KRT (ATCC HTB-96)
+SKES1,SK-ES-1,Ewing sarcoma,bone,tumor,,high,KRT (ATCC HTB-86)
+OSA,osteosarcoma (unspecified),osteosarcoma,bone,tumor,,low,not matched to a KRT entry
+IMR5,IMR5,neuroblastoma,adrenal or sympathetic,tumor,,high,KRT (Narendran)
+SKNBe2,SK-N-BE(2),neuroblastoma,adrenal or sympathetic,tumor,,high,KRT (ATCC CRL-2271)
+SNPNDW,SK-NP-DW,pediatric solid tumor,unknown,tumor,,low,KRT (Narendran); tumor type not stated
+SKNHM,SK-N-HM,neuroblastoma (probable),adrenal or sympathetic,tumor,,low,not in KRT; SK-N prefix suggests neuroblastoma
+SKNHM-BT1,SK-N-HM BT1,neuroblastoma (probable),adrenal or sympathetic,tumor,,low,as above
+SKNHM-BT2,SK-N-HM BT2,neuroblastoma (probable),adrenal or sympathetic,tumor,,low,as above
+SKNJC2,SK-N-JC2,neuroblastoma (probable),adrenal or sympathetic,tumor,,low,as above
+CCG9911_Wilms_tumor,CCG9911,Wilms tumor,kidney,tumor,,high,KRT (Kentis)
+Wilms_tumor_CLS1,CLS1,Wilms tumor,kidney,tumor,,high,KRT (Kentis)
+Rhabdomysarcoma_CT10,CT-10,rhabdomyosarcoma,muscle,tumor,,high,KRT (Gladdy)
+Rhabdomysarcoma_RD,RD,rhabdomyosarcoma,muscle,tumor,,high,KRT (Gladdy)
+MPNST,MPNST,malignant peripheral nerve sheath tumor,peripheral nerve,tumor,,medium,name-derived; not matched to a KRT entry
+WERI,WERI-Rb-1,retinoblastoma,eye,tumor,,high,KRT (ATCC HTB-169)
+Y79,Y79,retinoblastoma,eye,tumor,,high,KRT (ATCC HTB-18)
+K562,K-562,chronic myeloid leukemia,blood,tumor,,high,KRT (DSMZ ACC10)
+Kasumi-1,Kasumi-1,acute myeloid leukemia,blood,tumor,,high,KRT (ATCC CRL-2724)
+OCI-AML3,OCI-AML3,acute myeloid leukemia,blood,tumor,,medium,not in KRT; standard AML line
+Nalm6,Nalm6,B-cell acute lymphoblastic leukemia,blood,tumor,,high,KRT (ATCC CRL-3273)
+NAMALWA,NAMALWA,Burkitt lymphoma,blood,tumor,,high,KRT (ATCC CRL-1432)
+HEK_WT,HEK293,embryonic kidney (immortalized),kidney,non-tumor,,high,KRT (ATCC CRL-1573)
+WI38,WI38,normal lung fibroblast,lung,non-tumor,,high,KRT (ATCC CCL-75)
+HLIEC,HIEC-6 (probable),normal intestinal epithelial,intestine,non-tumor,,low,"KRT lists HIEC-6 (ATCC CRL-3266); the deposit string does not match exactly"
+HepD_liver,hepatic line (unspecified),liver,liver,unknown,,low,"KRT lists HepG2 (Schwartz); the deposit string does not match"
+LC_bone_met_17,patient lung cancer bone metastasis,lung carcinoma,bone metastasis,patient tumor,bone,medium,name-derived; patient sample
+Renal_bone_met,patient renal cancer bone metastasis,renal carcinoma,bone metastasis,patient tumor,bone,medium,name-derived; patient sample
+9609,unidentified,unknown,unknown,unknown,,low,not matched
+M2,unidentified,unknown,unknown,unknown,,low,not matched
+M9,unidentified,unknown,unknown,unknown,,low,not matched
+MOCK4,unidentified,unknown,unknown,unknown,,low,not matched
+TS_diff,unidentified,unknown,unknown,unknown,,low,not matched
+TS_MD,unidentified,unknown,unknown,unknown,,low,not matched
+parental,unidentified,unknown,unknown,unknown,,low,not matched
+097,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+122L,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+124,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+160,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+168R,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+173P,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+173T,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+1788,primary human breast,normal breast (probable),breast,unknown,,low,"deposit string says human breast; not matched to KRT"
+1806,primary human breast,normal breast (probable),breast,unknown,,low,as above
+200Pa,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+240L,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+356E,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+805P,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched
+JS0018,primary human breast,normal breast (probable),breast,unknown,,low,"deposit string says human breast; not matched to KRT"
+LEP,primary luminal epithelial,normal breast (probable),breast,non-tumor,,low,"abbreviation matches the N253 and N274 LEP samples"
+RM,primary human cell,unknown,unknown,unknown,,low,patient or donor code; not matched

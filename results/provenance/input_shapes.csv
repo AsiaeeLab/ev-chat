@@ -1,0 +1,20 @@
+item,value
+Census genes retained,1594
+Census total groups,6066
+Census healthy groups,2113
+Census healthy cell types,656
+Census healthy tissues,30
+Census LUAD lung TME groups,47
+CellChatDB protein-mediated pairs,2239
+CellChatDB membrane-anchored pairs,574
+Morales-Sanfrutos bovine symbols,642
+"Lourenco bladder genes (source rule, non-bovine)",6177
+Lourenco bladder low-evidence MS1 entries zeroed,66718
+Lourenco bladder unfiltered sensitivity genes,6444
+Heck colorectal genes (non-bovine),5282
+Blochl AML SEC genes (non-bovine),1656
+Rodrigues MDA-MB-231 human genes,878
+Hoshino cell-line EV profiles (>=500 genes),108
+Hoshino paired surgical LUAD explants,14
+Hoshino plasma EV batch samples,18
+Hu primary human T-cell EV human genes,1314

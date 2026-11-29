@@ -1,0 +1,10 @@
+outcome,contrast,unit,n_units,n_features_or_categories,bh5_discoveries,min_bh_q
+Gene_rank_differential_abundance,"Brain-tropic (831, 231BR) vs other sublines",run_level_unadjusted,18,878,81,
+Gene_rank_differential_abundance,"Brain-tropic (831, 231BR) vs other sublines",run_level_core_EV_adjusted_OLS,18,878,8,
+Gene_rank_differential_abundance,"Brain-tropic (831, 231BR) vs other sublines",subline_means_t_test,6,878,0,
+EVChat_Z_compatibility (P=151),"Brain-tropic (831, 231BR) vs other sublines",run_level_unadjusted,18,656,0,0.10526011424782486
+EVChat_Z_compatibility (P=151),"Brain-tropic (831, 231BR) vs other sublines",run_level_core_EV_adjusted_OLS,18,656,0,0.9959108071926663
+EVChat_Z_compatibility (P=151),"Brain-tropic (831, 231BR) vs other sublines",subline_means_t_test,6,656,0,0.9758474750077246
+EVChat_Z_compatibility (P=151),"Lung-tropic (4173, 4175) vs other sublines",run_level_unadjusted,18,656,352,2.8859888893481693e-06
+EVChat_Z_compatibility (P=151),"Lung-tropic (4173, 4175) vs other sublines",run_level_core_EV_adjusted_OLS,18,656,331,1.115028130526573e-05
+EVChat_Z_compatibility (P=151),"Lung-tropic (4173, 4175) vs other sublines",subline_means_t_test,6,656,5,0.013388533508036073

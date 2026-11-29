@@ -1,0 +1,290 @@
+---
+title: "05. Bovine-Serum Homolog Exclusion, Core-EV Marker Enrichment & Subline Audits"
+subtitle: "Morales-Sanfrutos Serum-Homolog Mask, Serum-Free Surgical Explants, Plasma Sensitivity, and Rodrigues Run-vs-Subline Checks"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  Sys.setenv(RETICULATE_PYTHON = "/usr/bin/python3")
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.4,
+  fig.height = 5.0,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(forcats)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.5),
+      plot.subtitle    = element_text(color = "#4A5A64", size = base_size - 0.5),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+REPORTS_DIR <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(REPORTS_DIR, ".."), mustWork = TRUE)
+DATA_CACHE  <- Sys.getenv("DATA_CACHE", Sys.getenv("EV_DATA_DIR", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+CODE_ROOT   <- normalizePath(Sys.getenv("EV_CODE_ROOT", PACKAGE_DIR), mustWork = FALSE)
+
+find_fig <- function(fname, required = TRUE) {
+  cands <- c(
+    file.path(FIGURES_DIR, "wave1", "png", fname),
+    file.path(FIGURES_DIR, "wave1", fname),
+    file.path(FIGURES_DIR, "png", fname),
+    file.path(FIGURES_DIR, fname)
+  )
+  hit <- cands[file.exists(cands)][1]
+  if (is.na(hit) || !nzchar(hit)) {
+    msg <- paste("Figure is not available:", fname, "under", FIGURES_DIR)
+    if (required) stop(msg) else warning(msg)
+    return(NULL)
+  }
+  normalizePath(hit, mustWork = TRUE)
+}
+```
+
+> **Report Series Navigation:** [00. Index](00_index.html) | [01. Data Loading & QC](01_data_loading_and_qc.html) | [02. Paired Divergence](02_paired_compartment_divergence.html) | [03. Tumor Myeloid & T-Cell EVs](03_tme_macrophages_and_tcell_evs.html) | [04. Depth, Topology & Nulls](04_depth_topology_and_nulls.html) | **05. Serum & Core-EV Confounders**
+
+# Bovine-Serum Homolog Exclusion Across FBS-Cultured EVs, Serum-Free Explants & Human Plasma
+
+### Rationale
+
+We track overlap between detected `CellChatDB` ligands and the `642`-symbol bovine-serum homolog list from Morales-Sanfrutos et al. (`DataS3_bovine_serum_homolog_mask_642.tsv`, `Table S6`). Because gene-symbol exclusion removes shared human/bovine homologs without assigning individual peptide species of origin, we examine both FBS-cultured Lourenço bladder EVs vs. whole cells, paired serum-free human lung tumor vs. adjacent-normal surgical explants (`n = 14` patients, `PXD018301`), and feature-mask sensitivity in single-batch human plasma EVs (`13` mesothelioma vs. `3` healthy controls, preserving undefined tests in the `656`-category BH denominator).
+
+```{python bovine-serum-audit}
+import os
+import sys
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+sys.path.insert(0, os.path.abspath(r.CODE_ROOT))
+from src.report_utils import bh_preserve_family, configure_code_root
+import warnings
+warnings.filterwarnings("ignore")
+_ = configure_code_root(r.CODE_ROOT)
+from src import evtropism as et
+from src import controls as ctl
+from src.paths import ProjectPaths
+
+paths = ProjectPaths.from_env(
+    data_dir=r.DATA_CACHE,
+    results_dir=r.RESULTS_DIR,
+    figures_dir=r.FIGURES_DIR,
+)
+
+ref_h, gm_h = et.reference(paths, healthy=True)
+lr_all = et.load_pairs(paths, "all")
+bovine = et.bovine_set(paths)
+
+qb_allp, mb, _ = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=False)
+qh_exp_all, exp_meta = et.load_hoshino_explants(paths, exclude_bovine=False)
+q_pla, pla_meta = et.load_hoshino_plasma(paths)
+
+lig_syms = sorted({s for col in lr_all["ligand_symbols"].astype(str) for s in col.split(";")})
+ev_cols_b = [c for c in qb_allp.columns if mb.loc[c, "compartment"] == "EV"]
+ce_cols_b = [c for c in qb_allp.columns if mb.loc[c, "compartment"] == "cell"]
+det_lig = [g for g in lig_syms if g in qb_allp.index and (qb_allp.loc[g] > 0).any()]
+
+lig_df = pd.DataFrame({
+    "Gene": det_lig,
+    "Serum_Homolog_List": [g in bovine for g in det_lig],
+    "Bladder_EV_Rank": qb_allp.loc[det_lig, ev_cols_b].mean(axis=1).values,
+    "Bladder_Cell_Rank": qb_allp.loc[det_lig, ce_cols_b].mean(axis=1).values,
+})
+bov_only = lig_df[lig_df["Serum_Homolog_List"]].sort_values("Bladder_EV_Rank", ascending=False)
+hum_only = lig_df[~lig_df["Serum_Homolog_List"]]
+
+ex_tum_cols = [f"{p}_T" for p in exp_meta["patient"]]
+ex_an_cols = [f"{p}_AN" for p in exp_meta["patient"]]
+det_bov_exp = [g for g in bov_only["Gene"] if g in qh_exp_all.index and (qh_exp_all.loc[g] > 0).any()]
+exp_bov_df = pd.DataFrame({
+    "Gene": det_bov_exp,
+    "Bladder_EV_Rank": [float(bov_only.set_index("Gene").loc[g, "Bladder_EV_Rank"]) for g in det_bov_exp],
+    "Explant_Tumor_Rank": qh_exp_all.loc[det_bov_exp, ex_tum_cols].mean(axis=1).values,
+    "Explant_AN_Rank": qh_exp_all.loc[det_bov_exp, ex_an_cols].mean(axis=1).values,
+}).sort_values("Bladder_EV_Rank", ascending=False)
+
+pla_rows = []
+for lab, drop_set in [("All detected proteins", set()), ("Bovine-serum homolog exclusion (642)", bovine)]:
+    ep = q_pla.drop(index=[g for g in drop_set if g in q_pla.index])
+    zp, _ = et.score_groups(ep, ref_h, lr_all, "Z")
+    bcp = et.to_categories(zp, gm_h)
+    cases = bcp.index[pla_meta.loc[bcp.index, "group"].isin(["epithelioid", "biphasic", "sarcomatoid"])]
+    ctrls = bcp.index[pla_meta.loc[bcp.index, "group"] == "healthy control"]
+    sub = []
+    for c in bcp.columns:
+        _, pv = stats.ttest_ind(bcp.loc[cases, c], bcp.loc[ctrls, c])
+        sub.append({"cell_type": c, "diff": float(bcp.loc[cases, c].mean() - bcp.loc[ctrls, c].mean()), "p": float(pv)})
+    sp = pd.DataFrame(sub)
+    sp["Test_Status"] = np.where(np.isfinite(sp["p"]), "estimated", "undefined")
+    sp["p_bh"] = bh_preserve_family(sp["p"].values)
+    pla_rows.append({
+        "Filter": lab,
+        "Genes_Scored": int(len(ep)),
+        "Tested_Samples": f"{len(cases)} MM vs {len(ctrls)} Ctrl",
+        "Recipient_Family_Size": int(len(sp)),
+        "Undefined_Tests": int((~np.isfinite(sp["p"])).sum()),
+        "BH5_Discoveries": int((sp["p_bh"] < 0.05).sum()),
+        "Min_BH_q": round(float(np.nanmin(sp["p_bh"])), 4),
+    })
+pla_flip_df = pd.DataFrame(pla_rows)
+```
+
+```{r show-bovine-tables}
+show_tbl(py$bov_only |> head(15), caption = "Table 5.1: Top 15 serum-homolog CellChatDB ligands in Lourenco bladder EVs vs whole cells (matches Table S6).")
+show_tbl(py$exp_bov_df |> head(12), caption = "Table 5.2: Within-sample ranks of the 32 detected endogenous orthologs in paired serum-free lung surgical explants (PXD018301).")
+show_tbl(py$pla_flip_df, caption = "Table 5.3: Hoshino plasma EV mesothelioma vs control sensitivity before and after 642-symbol serum-homolog exclusion.")
+```
+
+**What do we see?**
+
+In FBS-cultured Lourenço bladder preparations (`100,000 x g` EV-depleted FBS), `37` of `149` detected `CellChatDB` ligands overlap the `642`-symbol bovine-serum homolog list (`Table 5.1`), averaging within-sample rank `0.66` in EV preparations versus `0.20` in whole cells (`33/37` higher in EVs, led by `THBS1` `0.993`, `C3` `0.992`, `FN1` `0.992`, and `VTN` `0.989`), whereas the `112` ligands outside the list average `0.24` vs. `0.20`. In paired serum-free human lung tumor vs. adjacent-normal surgical explants (`n = 14` patients; `Table 5.2`), `32` endogenous human orthologs (such as `FN1` and `VTN`) remain detected, while the tumor-versus-normal `THBS1`/`COMP` enrichment inflation disappears (overall mean rank `0.39` in tumor explants vs. `0.49` in adjacent-normal explants; `THBS1` `0.325` vs. `0.188`, `COMP` `0.264` vs. `0.489`). In shallow human plasma EVs (`13` mesothelioma vs. `3` controls; `Table 5.3`), excluding the `642` homologous plasma/serum symbols shifts nominal 5% BH calls from `9` to `0` (`min q = 0.038 -> 0.610`).
+
+---
+
+# Core-EV Marker Enrichment, Non-Marker PCA & Subline-vs-Run Checks (`PXD015210` & `PXD018301`)
+
+### Rationale
+
+Across organotropic MDA-MB-231 breast cancer EV sublines (`PXD015210`: `18` runs spanning `6` sublines), we evaluate core-EV marker enrichment (`16` represented canonical markers) against proteome `PC1` both including and **excluding** the `16` marker genes from the SVD matrix (testing whether the association reflects shared-feature circularity), and report **subline-level (`n = 6` sublines) alongside run-level (`n = 18` runs)** checks for both differential gene abundance and EVChat `Z` compatibility (`151` pairs; `rodrigues_organotropism_checks.csv`).
+
+```{python rodrigues-pc1-and-depth}
+rq, rsub = et.load_rodrigues_sublines(paths, resid=False)
+pc1_df, pc1_stats = ctl.compute_rodrigues_pc1_diagnostic(rq, rsub)
+
+subline_tbl = (
+    pc1_df.groupby(["subline", "tropism_group"], as_index=False)
+    .agg(
+        Mean_PC1=("pc1_score", "mean"),
+        Mean_NonMarker_PC1=("pc1_nonmarker_score", "mean"),
+        Core_EV_Marker_Rank=("core_ev_marker_mean_rank", "mean"),
+        Mean_Detected_Genes=("detected_proteins", "mean"),
+    )
+    .sort_values("Mean_PC1", ascending=False)
+)
+
+h108_df = pd.read_csv(os.path.join(r.RESULTS_DIR, "hoshino_108_core_depth.csv"))
+r_h108, p_h108 = stats.pearsonr(h108_df["core_ev_mean_rank"], h108_df["median_depth"])
+rod_checks_df = pd.read_csv(os.path.join(r.RESULTS_DIR, "rodrigues_organotropism_checks.csv"))
+
+print(f"PXD015210 full PC1 var={pc1_stats['pc1_var_pct']:.1f}%, r_runs={pc1_stats['r_pc1_core']:.3f}; "
+      f"non-marker PC1 var={pc1_stats['pc1_nonmarker_var_pct']:.1f}%, r_nonmarker={pc1_stats['r_pc1_nonmarker_core']:.3f} (p={pc1_stats['p_pc1_nonmarker_core']:.2e})")
+```
+
+```{r plot-confounders-live, fig.width=10.0, fig.height=4.7}
+pc1_r <- py$pc1_df |>
+  mutate(Tropism = recode(tropism_group, "parental" = "Parental", "bone" = "Bone-tropic", "lung" = "Lung-tropic", "brain" = "Brain-tropic"))
+
+p_pc1 <- ggplot(pc1_r, aes(x = core_ev_marker_mean_rank, y = pc1_score, color = Tropism)) +
+  geom_smooth(method = "lm", se = FALSE, color = GRAY, linetype = "dashed", aes(group = 1)) +
+  geom_point(size = 2.8, alpha = 0.9) +
+  scale_color_manual(values = c("Parental" = GRAY, "Bone-tropic" = LBLUE, "Lung-tropic" = TEAL, "Brain-tropic" = ORANGE)) +
+  labs(title = sprintf("A. Rodrigues PC1 (%.1f%% var) vs core-EV marker enrichment", py$pc1_stats$pc1_var_pct),
+       subtitle = sprintf("Full r = +%.2f; non-marker PCA r = +%.2f (n = 18); sublines r = +%.2f (n = 6)",
+                          py$pc1_stats$r_pc1_core, py$pc1_stats$r_pc1_nonmarker_core, py$pc1_stats$r_pc1_subline),
+       x = "Core-EV marker enrichment rank (16 markers)", y = "Proteome PC1 score", color = "Subline") +
+  theme_report()
+
+h108 <- py$h108_df
+p_h <- ggplot(h108, aes(x = core_ev_mean_rank, y = median_depth)) +
+  geom_point(color = NAVY, alpha = 0.72, size = 2.1) +
+  geom_smooth(method = "lm", se = FALSE, color = ORANGE, linewidth = 0.9) +
+  labs(title = "B. Hoshino 108 EV profiles: core-EV rank vs depth",
+       subtitle = sprintf("Pearson r = +%.2f (p = %.2e)", py$r_h108, py$p_h108),
+       x = "Core-EV marker enrichment rank", y = "Median detected proteins") +
+  theme_report()
+
+p_pc1 + p_h
+```
+
+```{r show-pc1-tables}
+show_tbl(py$subline_tbl, caption = "Table 5.4: Rodrigues organotropic MDA-MB-231 subline PC1 scores (full and non-marker), core-EV marker enrichment ranks, and protein counts (matches Table S14 bottom).")
+show_tbl(py$rod_checks_df, caption = "Table 5.5: Run-level (n = 18), core-EV-marker-adjusted run-level (n = 18), and subline-level (n = 6 sublines) differential gene and EVChat Z organotropism checks.")
+```
+
+---
+
+# Manuscript Figure 4 & Study Synthesis
+
+```{r embed-fig4, out.width="92%", fig.cap="Publication Figure 4: Bovine-serum homolog exclusion and core-EV marker enrichment PC1."}
+f4 <- find_fig("fig4_two_confounders.png")
+if (!is.null(f4) && file.exists(f4)) knitr::include_graphics(f4)
+```
+
+**What do we see?**
+
+Across the `18` Rodrigues MDA-MB-231 EV runs (`6` sublines; Table 5.4), proteome `PC1` explains `42.0%` of centered rank variance and correlates with core-EV marker enrichment across runs ($r = +0.900$, $p = 3.69 \times 10^{-7}$) and subline means ($r = +0.906$, $p = 0.0128$); recomputing `PC1` strictly on the `862` non-marker genes explains `41.5%` of variance and retains $r = +0.888$ ($p = 8.62 \times 10^{-7}$), confirming a proteome-wide compositional axis rather than shared-feature circularity. Table 5.5 reports run-level (`n = 18`) alongside subline-level (`n = 6`) checks: brain-tropic gene-rank BH calls move from `81` (`18`-run) to `8` (`18`-run + core-EV marker OLS) to `0` (`6`-subline means), while brain-tropic EVChat `Z` (`151` pairs) yields `0/656` BH calls under all three specifications and lung-tropic EVChat `Z` moves from `352/656` (`18`-run) and `331/656` (`18`-run + core-EV OLS) to `5/656` (`6`-subline means, minimum BH $q = 0.013$).
+
+# Study Conclusions Across the Six-Report Series
+
+1. **Measured EV proteomes diverge systematically from parent-cell proxies:** Replacing whole-cell lysates with paired EV preparations shifts compatibility across `478` of `656` healthy cell types in bladder carcinoma (`4.83` within-line pooled replicate SDs), replicates in colorectal carcinoma ($\rho = +0.769$, `88.3%` sign agreement), and generalizes out-of-cohort under frozen-reference single-sample scoring ($\rho = +0.940$; Report `02`) and depth/randomization controls (Report `04`).
+2. **Explicit comparator transitions separate compartment shifts from EV-versus-EV biology:** Switching from EV-versus-cell comparisons to tumor-versus-non-tumor EV comparisons reverses endothelial polarity toward macrophage enrichment (`56` tumor vs. `11` non-tumor profiles / `8` sources, plus aligned LUAD TME models), while primary human T-cell EVs shift compatibility toward antigen-presenting cells across fixed-calibration `7`-run, complete-refit `7`-run, and `8`-run analyses (`+7.21` $Z$ units activation contrast across `7` runs; Report `03`).
+3. **Preparation-aware sensitivity controls sharpen candidate prioritization:** Bovine-serum homolog exclusion (`642` symbols) and core-EV marker enrichment modeling (alongside `6`-subline vs. `18`-run unit checks) separate preparation-sensitive candidates from reproducible vesicular compatibility shifts (Report `05`).
+
+Return to [00_index.html](00_index.html) for the complete cohort ledger and manuscript crosswalk.

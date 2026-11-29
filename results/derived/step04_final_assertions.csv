@@ -1,0 +1,11 @@
+Manuscript_Claim,Observed,Expected,Status
+Bladder EV-vs-cell BH5 discoveries (Z),478,478,PASS
+Colorectal cross-cohort Spearman rho (Z),0.769,0.769,PASS
+Blochl AML SEC EV-vs-Cell BH5 discoveries (Z),506,506,PASS
+Mapping null observed vs median (within_class BH5),478,478,PASS
+Rodrigues PC1 variance (%),42.0,42.0,PASS
+Rodrigues brain-tropic DE collapse (raw18 -> adj18 -> sub6),81->8->0,81->8->0,PASS
+LUAD TME unadj vs core-adj rho (47 categories),0.953,0.953,PASS
+Primary T-cell EV cDC docking Z (fixed-7 & refit-7),6.6,6.6,PASS
+"Primary T-cell EV TCR activation boost on cDC (delta Z, 7 runs)",7.21,7.21,PASS
+Frozen-reference single-sample invariance max diff,6.66e-15,< 1e-14,PASS

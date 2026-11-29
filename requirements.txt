@@ -1,0 +1,9 @@
+numpy>=1.26.4,<2.0
+pandas>=1.5.3,<2.3
+scipy>=1.11.0
+matplotlib>=3.8.0
+openpyxl>=3.1.2
+requests>=2.31.0
+anndata>=0.10.0
+cellxgene-census>=1.15.0
+tqdm>=4.66.0

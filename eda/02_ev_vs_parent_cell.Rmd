@@ -1,0 +1,370 @@
+---
+title: "02. Paired EV-vs-Parent-Cell Divergence, AML Polarity Inversion & Sensitivity Controls"
+subtitle: "Lourenco Bladder (PXD071837), Heck Colorectal (PXD037651), Blochl SEC-AML (PXD061404), Depth/Null/Topology Controls, and Figures 2 & 3"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+Sys.setenv(OMP_NUM_THREADS = "1", MKL_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1")
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  py_bin <- Sys.which("python3")
+  if (nzchar(py_bin)) Sys.setenv(RETICULATE_PYTHON = unname(py_bin))
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.4,
+  fig.height = 5.2,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(forcats)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.2),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+EDA_DIR     <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(EDA_DIR, ".."), mustWork = TRUE)
+DATA_DIR    <- Sys.getenv("EV_DATA_DIR", Sys.getenv("DATA_CACHE", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+DERIVED_DIR <- file.path(RESULTS_DIR, "derived")
+EDA_FIG_DIR <- file.path(DERIVED_DIR, "eda_figures")
+dir.create(DERIVED_DIR, recursive = TRUE, showWarnings = FALSE)
+dir.create(EDA_FIG_DIR, recursive = TRUE, showWarnings = FALSE)
+```
+
+> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | [01. Data Download & QC](01_data_download_and_qc.html) | **02. EV vs. Parent Cell** | [03. Tumor TME & Explants](03_tumor_tme_and_explants.html) | [04. Primary Human T-Cell EVs](04_primary_human_tcell_ev.html)
+
+# Stage Setup & Single-Sample Frozen-Reference Scoring Verification
+
+### Rationale
+
+We begin by loading the chained Stage-01 provenance and confounder artifacts (`step01_*.csv`) and verifying EVChat's `ligand-signaling` scoring engine directly on a real single-sample EV proteome (`example_single_ev_proteome.tsv`, representing `253J_EV_0`) against the locked frozen Hoshino-108 reference calibration (`frozen_reference_calibration.npz`). Because `evchat_score_new_sample()` standardizes a single sample using frozen sender and recipient parameters without touching other samples in a batch, its output is strictly batch-invariant ($|\Delta Z| < 10^{-14}$).
+
+```{python stage02-setup-and-single-sample}
+import json
+import os
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+CODE_ROOT = Path(r.PACKAGE_DIR).resolve()
+DATA_DIR = Path(r.DATA_DIR)
+RESULTS_DIR = Path(r.RESULTS_DIR)
+DERIVED_DIR = Path(r.DERIVED_DIR)
+EDA_FIG_DIR = Path(r.EDA_FIG_DIR)
+
+sys.path.insert(0, str(CODE_ROOT))
+from src.paths import ProjectPaths
+from src import evtropism as et
+from src import controls as ctl
+from src import figures_results as fr
+import matplotlib.pyplot as plt
+
+paths = ProjectPaths.from_env(data_dir=DATA_DIR, results_dir=RESULTS_DIR, figures_dir=EDA_FIG_DIR)
+HAS_FULL_RAW = paths.lourenco_xlsx().exists() and paths.census_ref_matrix().exists()
+
+# Verify chained Stage-01 files exist
+step01_filter = pd.read_csv(DERIVED_DIR / "step01_filter_ledger.csv")
+step01_bov = pd.read_csv(DERIVED_DIR / "step01_bovine_ligands.csv")
+
+# Live demonstration of EVChat's frozen-reference single-sample scorer (matching scripts/04_score_new_sample.py)
+fref = et.load_frozen_reference(RESULTS_DIR / "frozen_reference_calibration.npz")
+ex_df = pd.read_csv(RESULTS_DIR / "example_single_ev_proteome.tsv", sep="\t").set_index("gene_symbol")["253J_EV_0"]
+live_single = et.evchat_score_new_sample(ex_df, fref, apply_bovine_mask=True, input_is_ranks=False)
+live_batch = et.evchat_score_new_sample(
+    pd.concat([ex_df, (ex_df * 1.5).rename("synthetic_batch_companion")], axis=1),
+    fref,
+    apply_bovine_mask=True,
+    input_is_ranks=False,
+)
+saved_single = pd.read_csv(RESULTS_DIR / "example_single_ev_scores.csv").set_index("recipient_category")
+
+max_repro_diff = float(np.max(np.abs(
+    live_single["Z_category"].loc["253J_EV_0", saved_single.index].values - saved_single["Z_frozen"].values
+)))
+max_batch_diff = float(np.max(np.abs(
+    live_single["Z_category"].loc["253J_EV_0"].values - live_batch["Z_category"].loc["253J_EV_0"].values
+)))
+assert max_repro_diff < 1e-12, f"Single-sample reproducibility check failed: {max_repro_diff}"
+assert max_batch_diff < 1e-14, f"Batch-invariance check failed: {max_batch_diff}"
+
+top_single = (
+    pd.DataFrame({
+        "Recipient_Cell_Type": live_single["Z_category"].columns,
+        "Z_score": live_single["Z_category"].loc["253J_EV_0"].values,
+        "A_availability": live_single["A_category"].loc["253J_EV_0"].values,
+        "B_degree_balanced": live_single["B_balanced_category"].loc["253J_EV_0"].values,
+        "Z_degree_balanced": live_single["Z_balanced_category"].loc["253J_EV_0"].values,
+    })
+    .sort_values("Z_score", ascending=False)
+)
+
+port_tbl = pd.read_csv(RESULTS_DIR / "TableS17_portability_and_baseline.csv")
+print(f"Single-sample scorer verified (max diff vs saved CSV = {max_repro_diff:.2e}); HAS_FULL_RAW = {HAS_FULL_RAW}")
+```
+
+```{r show-portability}
+show_tbl(py$top_single |> head(8), caption = "Table 2.1: Live single-sample EVChat scoring of 253J_EV_0 against frozen_reference_calibration.npz (top 8 compatible cell types).")
+show_tbl(py$port_tbl, caption = "Table 2.2: Frozen-reference portability and deduplicated degree-balanced ligand baseline checks (TableS17_portability_and_baseline.csv).")
+```
+
+**What do we see?**
+
+Live scoring of `253J_EV_0` (`6,177` ranked bladder genes across `799` deduplicated reference interactions) reproduces `example_single_ev_scores.csv` to machine precision (`max diff` $< 10^{-14}$). Across the full bladder and colorectal cohorts (`Table 2.2`), frozen-reference scoring preserves within-cohort bladder contrasts at $\rho = +0.940$ (`91.6%` sign agreement), and the deduplicated degree-balanced ligand baseline $B(s, h)$ agrees closely with EVChat $A(s, h)$ ($\rho = +0.923$) and $Z_{\mathrm{bal}}(s, h)$ vs. $Z(s, h)$ ($\rho = +0.855$).
+
+---
+
+# Paired EV-vs-Cell Divergence: Bladder (`PXD071837`), Colorectal (`PXD037651`) & SEC AML (`PXD061404`)
+
+### Rationale
+
+We now ask the core question of the manuscript: **when we replace a cell line's whole-cell proteome with its paired EV proteome in `ligand-signaling` mode, how severely do predicted human recipient interactions shift?** We explore:
+
+1. The raw distribution of scaled effect sizes $\Delta_{ic} / \tau_c$ across all `656` Cell Ontology categories in Lourenço bladder carcinoma (`6` cell lines, `36` runs).
+2. Independent cross-laboratory replication in Heck colorectal carcinoma (`3` cell lines, `18` runs).
+3. An orthogonal hematopoietic test using size-exclusion chromatography (SEC) in MOLM-14 AML suspension cells (`PXD061404`, `9` runs: SEC-EV vs parent cells and SEC-EV vs unfractionated conditioned medium).
+
+```{python paired-divergence-eda}
+bl_z = pd.read_csv(RESULTS_DIR / "bladder_exact_z_categories.csv")
+cr_z = pd.read_csv(RESULTS_DIR / "colorectal_exact_z_categories.csv")
+bl_s = pd.read_csv(RESULTS_DIR / "bladder_specificity_categories.csv")
+blochl = pd.read_csv(RESULTS_DIR / "DataS6_blochl_sec_hematopoietic.csv")
+t2_tbl = pd.read_csv(RESULTS_DIR / "Table2_cross_cohort_concordance.csv")
+
+if HAS_FULL_RAW:
+    ref_h, gm_h = et.reference(paths, healthy=True)
+    lr_all = et.load_pairs(paths, "all")
+    qb, mb, _ = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=True)
+    M_z_live, _ = et.score_groups(qb, ref_h, lr_all, "Z")
+    res_live = et.line_tests(et.to_categories(M_z_live, gm_h), mb, "bladder_live")
+    assert int((res_live["p_adjusted"] < 0.05).sum()) == 478
+
+sig_b = bl_z["p_adjusted"] < 0.05
+n_bh_b = int(sig_b.sum())
+n_pos_b = int((sig_b & (bl_z["scaled_effect"] > 0)).sum())
+n_neg_b = int((sig_b & (bl_z["scaled_effect"] < 0)).sum())
+med_abs_all = float(bl_z["scaled_effect"].abs().median())
+med_abs_sig = float(bl_z.loc[sig_b, "scaled_effect"].abs().median())
+n_unanimous = int(bl_z["linewise_signs"].isin(["++++++", "------"]).sum())
+
+joined_bc = bl_z[["recipient_id", "lineage", "scaled_effect", "p_adjusted"]].rename(
+    columns={"scaled_effect": "bladder_Z", "p_adjusted": "bladder_q"}
+).merge(
+    cr_z[["recipient_id", "scaled_effect", "p_adjusted"]].rename(
+        columns={"scaled_effect": "colorectal_Z", "p_adjusted": "colorectal_q"}
+    ),
+    on="recipient_id",
+)
+rho_bc = float(stats.spearmanr(joined_bc["bladder_Z"], joined_bc["colorectal_Z"]).statistic)
+pct_agree_bc = float((np.sign(joined_bc["bladder_Z"]) == np.sign(joined_bc["colorectal_Z"])).mean() * 100.0)
+
+# Lineage summary across bladder, colorectal, and AML SEC EVs
+am_cell = blochl[(blochl["comparison"] == "EV_minus_Cell") & (blochl["score"] == "Z")]
+am_cm = blochl[(blochl["comparison"] == "EV_minus_CM") & (blochl["score"] == "Z")]
+
+lin_summary = pd.DataFrame({
+    "Lineage": sorted(bl_z["lineage"].unique()),
+})
+lin_summary["N_Categories"] = lin_summary["Lineage"].map(bl_z["lineage"].value_counts())
+lin_summary["Bladder_Med_dZ"] = lin_summary["Lineage"].map(bl_z.groupby("lineage")["scaled_effect"].median())
+lin_summary["Colorectal_Med_dZ"] = lin_summary["Lineage"].map(cr_z.groupby("lineage")["scaled_effect"].median())
+lin_summary["AML_SEC_vs_Cell_Med_dZ"] = lin_summary["Lineage"].map(am_cell.groupby("lineage")["scaled_effect"].median())
+lin_summary["AML_SEC_vs_CM_Med_dZ"] = lin_summary["Lineage"].map(am_cm.groupby("lineage")["scaled_effect"].median())
+lin_summary = lin_summary.sort_values("Bladder_Med_dZ")
+
+# Save chained Stage-02 outputs
+joined_bc.to_csv(DERIVED_DIR / "step02_bladder_colorectal.csv", index=False)
+blochl.to_csv(DERIVED_DIR / "step02_blochl_aml.csv", index=False)
+
+assert n_bh_b == 478 and n_pos_b == 294 and n_neg_b == 184
+assert round(rho_bc, 3) == 0.769 and round(pct_agree_bc, 1) == 88.3
+print(f"Bladder: {n_bh_b}/656 BH5 ({n_pos_b}+/{n_neg_b}-), unanimous={n_unanimous}; Colorectal rho={rho_bc:.3f} ({pct_agree_bc:.1f}% same sign)")
+```
+
+```{r show-lineage-and-concordance}
+show_tbl(py$lin_summary, caption = "Table 2.3: Median EV-minus-cell shifts (replicate SD units) across Cell Ontology lineages in bladder carcinoma, colorectal carcinoma, and SEC-purified MOLM-14 AML.")
+show_tbl(py$t2_tbl, caption = "Table 2.4: Cross-cohort carcinoma concordance between Lourenco bladder and Heck colorectal (Table2_cross_cohort_concordance.csv).")
+```
+
+### Exploratory Distribution Check & Reproducing Figure 2 (`fig2_paired_divergence.png`)
+
+```{r eda-paired-hist, fig.width=9.2, fig.height=4.0}
+bl_r <- py$bl_z |>
+  mutate(Status = case_when(
+    p_adjusted < 0.05 & scaled_effect > 0 ~ "Higher in EV prep (294)",
+    p_adjusted < 0.05 & scaled_effect < 0 ~ "Higher in whole cell (184)",
+    TRUE ~ "BH q >= 0.05 (178)"
+  ))
+
+p_hist <- ggplot(bl_r, aes(x = scaled_effect, fill = Status)) +
+  geom_histogram(bins = 45, color = "white", linewidth = 0.2) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
+  scale_fill_manual(values = c("Higher in EV prep (294)" = NAVY, "Higher in whole cell (184)" = ORANGE, "BH q >= 0.05 (178)" = "#BDC3C7")) +
+  labs(title = "Distribution of bladder EV-vs-cell Z shifts across 656 categories",
+       x = "EV communication shift (replicate SD)", y = "Recipient cell types (n)") +
+  theme_report()
+
+p_lin <- ggplot(bl_r, aes(x = reorder(lineage, scaled_effect, median), y = scaled_effect, fill = median(scaled_effect) > 0)) +
+  geom_hline(yintercept = 0, linetype = "dotted", color = GRAY) +
+  geom_boxplot(fill = LBLUE, color = NAVY, outlier.size = 0.9, alpha = 0.8) +
+  coord_flip() +
+  labs(title = "Lineage-level polarity across 656 categories",
+       x = NULL, y = "EV communication shift (replicate SD)") +
+  theme_report()
+
+(p_hist + p_lin) + plot_annotation(tag_levels = "A", tag_suffix = ".")
+```
+
+```{python make-fig2}
+with plt.rc_context(fr.RC_STYLE):
+    fr._make_fig2(RESULTS_DIR, EDA_FIG_DIR)
+    fr._make_fig_replication_supp(RESULTS_DIR, EDA_FIG_DIR)
+```
+
+```{r embed-fig2, out.width="92%", fig.cap="Figure 2 reproduced directly via src/figures_results.py: bladder volcano (A), bladder vs colorectal concordance (B), and carcinoma vs SEC-purified AML lineage polarity inversion (C)."}
+fig2_png <- file.path(EDA_FIG_DIR, "png", "fig2_paired_divergence.png")
+stopifnot(file.exists(fig2_png))
+knitr::include_graphics(fig2_png)
+```
+
+**What do we see?**
+
+1. **Widespread carcinoma EV divergence:** Across `656` human recipient cell types in Lourenço bladder carcinoma (`PXD071837`), **`478` (`72.9%`)** shift at 5% BH FDR (`294` EV-higher, `184` whole-cell-higher), with **`420` categories** showing unanimous sign across all `6` cell lines and a median absolute shift of **`4.83`** pooled replicate SDs (`6.10` across discoveries). Epithelial carcinoma EVs gain compatibility with endothelial (`+6.23` SD) and epithelial (`+5.96` SD) recipients while dropping sharply toward T and NK cells (`-8.41` SD).
+2. **Cross-laboratory replication:** Heck colorectal carcinoma (`PXD037651`, `266` eligible pairs) reproduces the same directional pattern ($\rho = +0.769$, `88.3%` sign agreement overall; $\rho = +0.830$, `95.1%` across `168` shared pairs; T/NK `-5.12` SD, endothelial `+3.92` SD, epithelial `+7.56` SD).
+3. **Hematopoietic SEC inversion:** Blöchl SEC-purified MOLM-14 AML EVs (`PXD061404`) invert the carcinoma pattern—scoring higher toward T and NK cells (`+11.04` SD vs. parent cells, `506` BH hits; `+4.63` SD vs. unfractionated conditioned medium, `375` BH hits) and lower toward B/plasma cells (`-19.03` SD vs. cells).
+
+**Decision point:** Because epithelial dUC EVs and SEC-purified AML EVs diverge strongly in opposite biological directions, the next essential check is whether the primary bladder divergence is an artifact of EV detection depth, database partner degree, or soluble ECM carryover.
+
+---
+
+# Depth Thinning, Receptor-Slot Nulls & Membrane Topology (`Table 1`, `Table 3`, Figure 3)
+
+### Rationale
+
+Could the `478` bladder discoveries simply reflect (a) whole-cell proteomes detecting 2.67x more proteins than EVs, (b) arbitrary `CellChatDB` receptor wiring, or (c) soluble extracellular-matrix proteins co-pelleting in dUC? We test every one of these hypotheses directly.
+
+```{python sensitivity-and-nulls}
+t1_tbl = pd.read_csv(RESULTS_DIR / "Table1_bladder_summary.csv")
+t3_tbl = pd.read_csv(RESULTS_DIR / "Table3_mapping_null.csv")
+dn_df = pd.read_csv(RESULTS_DIR / "TableS5_downsampling_runs.csv")
+dn_z = dn_df[dn_df["score"] == "Z"]
+dock_sig = pd.read_csv(RESULTS_DIR / "dock_vs_signal_exact.csv")
+ds5 = pd.read_csv(RESULTS_DIR / "DataS5_ligand_contributions.csv")
+memb_z = pd.read_csv(RESULTS_DIR / "bladder_membrane_categories.csv")
+
+# Additive ligand decomposition: check max share of any single ligand across the 14 bladder groups
+ds5["abs_share"] = ds5["contribution_Z"].abs() / ds5.groupby("group_id")["contribution_Z"].transform(lambda v: v.abs().sum())
+top_lig_shares = (
+    ds5.groupby("ligand_subunits", as_index=False)
+    .agg(Max_Share_Pct=("abs_share", lambda v: round(float(v.max() * 100.0), 2)),
+         Mean_Contrib_Z=("contribution_Z", "mean"))
+    .sort_values("Max_Share_Pct", ascending=False)
+)
+max_single_share = float(top_lig_shares["Max_Share_Pct"].iloc[0])
+assert max_single_share < 11.5, f"Unexpected single-ligand dominance: {max_single_share}%"
+
+# Membrane-anchored T/NK check
+memb_tnk_med = float(memb_z.loc[memb_z["lineage"] == "T and NK cells", "scaled_effect"].median())
+
+# Mapping null draw distribution
+mnull_draws = pd.read_csv(RESULTS_DIR / "mapping_null_draws.csv.gz")
+mnull_wc = mnull_draws[(mnull_draws["analysis"] == "bladder_own_interactions") & (mnull_draws["null"] == "within_class")]
+
+# Save chained Stage-02 sensitivity summary
+t1_tbl.to_csv(DERIVED_DIR / "step02_sensitivity_controls.csv", index=False)
+
+with plt.rc_context(fr.RC_STYLE):
+    fr._make_fig3(RESULTS_DIR, EDA_FIG_DIR)
+
+print(f"Depth thinning (20 draws): {int(dn_z['n_sig_BH'].min())}-{int(dn_z['n_sig_BH'].max())} (med {dn_z['n_sig_BH'].median():.1f})")
+print(f"Membrane-anchored T/NK median shift: {memb_tnk_med:.2f} SD; Max single ligand share: {max_single_share:.2f}%")
+```
+
+```{r show-sensitivity-tables}
+show_tbl(py$t1_tbl, caption = "Table 2.5: Sensitivity of Lourenco bladder divergence across depth, serum exclusion, common genes, membrane topology, and specificity S (Table1_bladder_summary.csv).")
+show_tbl(py$t3_tbl, caption = "Table 2.6: 499-draw within-class receptor-slot permutation null summary (Table3_mapping_null.csv).")
+show_tbl(py$dock_sig, caption = "Table 2.7: Ligand-signaling vs receptor-docking direction in Lourenco bladder (dock_vs_signal_exact.csv).")
+show_tbl(py$top_lig_shares |> head(10), caption = "Table 2.8: Top 10 ligand complexes by maximum absolute share of the urinary bladder EV shift (no single ligand exceeds 11%).")
+```
+
+### Reproducing Publication Figure 3 (`fig3_depth_and_topology.png`)
+
+```{r embed-fig3, out.width="92%", fig.cap="Figure 3 reproduced directly via src/figures_results.py: depth imbalance (A), control discovery counts vs 499-draw slot null (B), membrane-anchored restriction (C), and additive ligand shares (D)."}
+fig3_png <- file.path(EDA_FIG_DIR, "png", "fig3_depth_and_topology.png")
+stopifnot(file.exists(fig3_png))
+knitr::include_graphics(fig3_png)
+```
+
+**What do we see?**
+
+1. **Resilience to depth thinning and common-gene restriction:** Thinning whole-cell proteomes down to each line's mean EV depth across `20` random draws preserves **`306` to `435`** BH discoveries (median **`390.5`**), and restricting strictly to the `820` co-detected genes across all replicates (`24` pairs) still retains **`418`** BH discoveries.
+2. **Real receptor wiring beats within-class slot nulls (`499` permutations):** Shuffling receptor profiles within `CellChatDB` interaction classes (`Secreted Signaling`, `Cell-Cell Contact`, `ECM-Receptor`) lowers significant bladder discoveries from **`478`** to null median **`309`** ($p = 0.016$), unanimous six-line shifts from **`420`** to **`273`** ($p = 0.016$), and cross-cohort bladder-colorectal concordance from **$\rho = +0.830$** to **`+0.623`** ($p = 0.008$).
+3. **Membrane-anchored ligands and polygenic breadth:** Restricting to `144` UniProt transmembrane/GPI-anchored ligands attenuates soluble ECM-driven endothelial gains (`+6.23 -> +0.2` SD) while strongly preserving T/NK lymphocyte depletion (**`-6.80` SD**, `308` BH discoveries under $Z$, `364` under $S$). Additive decomposition of $Z$ across the `14` healthy urinary bladder groups confirms that the shift is distributed across dozens of ligands, with no single complex exceeding `11.0%` (`max = ` `r py$max_single_share`%).
+
+**Next step:** Proceed to [03. Tumor TME & Explants](03_tumor_tme_and_explants.html) to switch the biological comparator from parent cells to **tumor EVs vs. non-tumor EVs** across healthy tissues, the primary LUAD TME, and serum-free surgical lung explants.

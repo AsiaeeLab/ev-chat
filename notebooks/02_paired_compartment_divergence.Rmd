@@ -1,0 +1,418 @@
+---
+title: "02. Paired EV-vs-Cell Divergence, Portability & Degree-Balanced Baseline"
+subtitle: "Closed-Form Compatibility Derivation, Bladder & Colorectal Paired Tests, SEC AML Inversion, and Frozen-Reference Portability"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  Sys.setenv(RETICULATE_PYTHON = "/usr/bin/python3")
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.4,
+  fig.height = 5.2,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(forcats)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.5),
+      plot.subtitle    = element_text(color = "#4A5A64", size = base_size - 0.5),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+REPORTS_DIR <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(REPORTS_DIR, ".."), mustWork = TRUE)
+DATA_CACHE  <- Sys.getenv("DATA_CACHE", Sys.getenv("EV_DATA_DIR", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+CODE_ROOT   <- normalizePath(Sys.getenv("EV_CODE_ROOT", PACKAGE_DIR), mustWork = FALSE)
+
+find_fig <- function(fname, required = TRUE) {
+  cands <- c(
+    file.path(FIGURES_DIR, "wave1", "png", fname),
+    file.path(FIGURES_DIR, "wave1", fname),
+    file.path(FIGURES_DIR, "png", fname),
+    file.path(FIGURES_DIR, fname)
+  )
+  hit <- cands[file.exists(cands)][1]
+  if (is.na(hit) || !nzchar(hit)) {
+    msg <- paste("Figure is not available:", fname, "under", FIGURES_DIR)
+    if (required) stop(msg) else warning(msg)
+    return(NULL)
+  }
+  normalizePath(hit, mustWork = TRUE)
+}
+```
+
+> **Report Series Navigation:** [00. Index](00_index.html) | [01. Data Loading & QC](01_data_loading_and_qc.html) | **02. Paired Divergence** | [03. Tumor Myeloid & T-Cell EVs](03_tme_macrophages_and_tcell_evs.html) | [04. Depth, Topology & Nulls](04_depth_topology_and_nulls.html) | [05. Serum & Core-EV Confounders](05_serum_core_ev_confounders.html)
+
+# Mathematical Derivation and Numerical Verification of Compatibility Scores
+
+### Rationale
+
+We first verify the algebraic properties of the three EVChat scores (`Section S1` and `Section S4.2`): (1) closed-form permutation standardization $Z_{sh} = \sqrt{P-1}\,\operatorname{cor}_p(\alpha_{sp},\beta_{hp})$ matches Monte Carlo slot permutation while eliminating simulation variance, and (2) in a balanced two-compartment panel (`18` EV vs. `18` whole-cell samples), two-way centered log-specificity $S_{sh}$ makes grand compartment means exact algebraic negatives ($r = -1.0000$), whereas uncentered availability $A_{sh}$ preserves shared receptor-breadth ordering.
+
+```{python verify-score-identities}
+import os
+import sys
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+sys.path.insert(0, os.path.abspath(r.CODE_ROOT))
+from src.report_utils import bh_preserve_family, configure_code_root
+import warnings
+warnings.filterwarnings("ignore")
+_ = configure_code_root(r.CODE_ROOT)
+from src import evtropism as et
+from src.paths import ProjectPaths
+
+paths = ProjectPaths.from_env(
+    data_dir=r.DATA_CACHE,
+    results_dir=r.RESULTS_DIR,
+    figures_dir=r.FIGURES_DIR,
+)
+
+ref_h, gm_h = et.reference(paths, healthy=True)
+lr_all = et.load_pairs(paths, "all")
+
+qb, mb, _ = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=True)
+L_b, R_b, pairs_b = et.build(qb, ref_h, lr_all, "signal")
+Lz_b, Rz_b = et.zs(L_b), et.zs(R_b)
+Z_exact_b, _ = et.exact_z(Lz_b, Rz_b)
+_, Z_mc300, _, _ = et.engagement(L_b, R_b, n_perm=300, seed=et.SEED)
+_, Z_mc2000, _, _ = et.engagement(L_b, R_b, n_perm=2000, seed=et.SEED)
+
+r_mc300 = float(np.corrcoef(Z_exact_b.ravel(), Z_mc300.ravel())[0, 1])
+r_mc2000 = float(np.corrcoef(Z_exact_b.ravel(), Z_mc2000.ravel())[0, 1])
+
+M_bl_A, _ = et.score_groups(qb, ref_h, lr_all, "A")
+M_bl_S, _ = et.score_groups(qb, ref_h, lr_all, "S")
+M_bl_Z = pd.DataFrame(Z_exact_b, index=qb.columns, columns=ref_h.columns)
+
+C_bl_A = et.to_categories(M_bl_A, gm_h)
+C_bl_S = et.to_categories(M_bl_S, gm_h)
+C_bl_Z = et.to_categories(M_bl_Z, gm_h)
+
+ev_idx = mb.index[mb["compartment"] == "EV"]
+ce_idx = mb.index[mb["compartment"] == "cell"]
+named_cats = [c for c in C_bl_A.columns if c != "unknown"]
+
+def _med_line_rho(C_cat):
+    out = []
+    for l in sorted(set(mb["line"])):
+        ev_m = C_cat.loc[mb.index[(mb["line"] == l) & (mb["compartment"] == "EV")], named_cats].mean(0)
+        ce_m = C_cat.loc[mb.index[(mb["line"] == l) & (mb["compartment"] == "cell")], named_cats].mean(0)
+        out.append(float(stats.spearmanr(ev_m, ce_m).statistic))
+    return float(np.median(out))
+
+s_ev_mean = M_bl_S.loc[ev_idx].mean(0)
+s_ce_mean = M_bl_S.loc[ce_idx].mean(0)
+r_s_group = float(np.corrcoef(s_ev_mean, s_ce_mean)[0, 1])
+
+identity_tbl = pd.DataFrame([
+    {"Check": "Closed-form Z vs 300-draw MC", "Value": round(r_mc300, 5), "Scale": "36 x 2,113 entries"},
+    {"Check": "Closed-form Z vs 2,000-draw MC", "Value": round(r_mc2000, 5), "Scale": "36 x 2,113 entries"},
+    {"Check": "Uncentered A EV-vs-cell median line rho", "Value": round(_med_line_rho(C_bl_A), 4), "Scale": "655 named cell types"},
+    {"Check": "Standardized Z EV-vs-cell median line rho", "Value": round(_med_line_rho(C_bl_Z), 4), "Scale": "655 named cell types"},
+    {"Check": "Specificity S EV-vs-cell median line rho", "Value": round(_med_line_rho(C_bl_S), 4), "Scale": "655 named cell types"},
+    {"Check": "Specificity S EV-mean vs Cell-mean Pearson r", "Value": round(r_s_group, 6), "Scale": "2,113 tissue groups (algebraic identity)"},
+])
+```
+
+```{r show-identities}
+show_tbl(py$identity_tbl, caption = "Table 2.1: Numerical verification of exact closed-form Z and centered score geometry.")
+```
+
+**What do we see?**
+
+Closed-form permutation standardization agrees with `300`-draw Monte Carlo at $r = 0.99895$ and `2,000`-draw Monte Carlo at $r = 0.99985$ across all `36 x 2,113` score entries (Table 2.1). Uncentered availability $A$ orders the `655` named recipient cell types similarly between EV preparations and whole cells (median per-line Spearman $\rho = +0.937$) because global receptor breadth is shared across compartments, whereas centering isolates relative compartment shifts ($\rho = -0.548$ under $Z$, $-0.242$ under $S$; grand group-mean Pearson $r = -1.000000$ under two-way centered $S$).
+
+---
+
+# Primary Paired Comparison: EV Preparation vs. Parent Whole-Cell Lysate (`PXD071837`)
+
+### Rationale
+
+Here the biological comparator is **EV preparation versus paired parent whole-cell lysate** across six human bladder carcinoma lines (`455` interactions after bovine-serum homolog exclusion, `656` healthy recipient categories). Effect sizes $\widehat{\Delta}_j = \widehat{\theta}_j / \widehat{\tau}_j$ scale each six-line mean EV-minus-cell score difference by the pooled within-line, within-compartment replicate SD $\widehat{\tau}_j$, while $t$-tests evaluate consistency across the $n = 6$ cell lines ($\mathrm{df} = 5$).
+
+```{python bladder-primary}
+res_bl_Z = et.line_tests(C_bl_Z, mb, "bladder_bovine_excluded_Z")
+res_bl_S = et.line_tests(C_bl_S, mb, "bladder_bovine_excluded_S")
+res_bl_A = et.line_tests(C_bl_A, mb, "bladder_bovine_excluded_A")
+
+qb_allp, _, _ = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=False)
+M_allp_Z, pairs_allp = et.score_groups(qb_allp, ref_h, lr_all, "Z")
+res_bl_allp = et.line_tests(et.to_categories(M_allp_Z, gm_h), mb, "bladder_all_proteins_Z")
+
+qb_unfilt, _, _ = et.load_lourenco_bladder(paths, source_rule=False, completeness=False, exclude_bovine=True)
+M_unf_Z, pairs_unf = et.score_groups(qb_unfilt, ref_h, lr_all, "Z")
+res_bl_unf = et.line_tests(et.to_categories(M_unf_Z, gm_h), mb, "bladder_unfiltered_Z")
+
+lines_b = sorted(set(mb["line"]))
+full_signs = np.sign(res_bl_Z.set_index("recipient_id")["mean_EV_minus_cell"])
+lolo_pcts = []
+for drop_l in lines_b:
+    keep_m = mb[mb["line"] != drop_l]
+    res_l = et.line_tests(C_bl_Z.loc[keep_m.index], keep_m, f"drop_{drop_l}")
+    s_l = np.sign(res_l.set_index("recipient_id")["mean_EV_minus_cell"])
+    lolo_pcts.append(float((s_l == full_signs).mean() * 100.0))
+
+n_unanimous = int((res_bl_Z["linewise_signs"].isin(["++++++", "------"])).sum())
+n_pos_sig = int(((res_bl_Z["p_adjusted"] < 0.05) & (res_bl_Z["scaled_effect"] > 0)).sum())
+n_neg_sig = int(((res_bl_Z["p_adjusted"] < 0.05) & (res_bl_Z["scaled_effect"] < 0)).sum())
+
+top_pos = res_bl_Z.sort_values("scaled_effect", ascending=False).head(8)[
+    ["recipient_id", "lineage", "scaled_effect", "mean_EV_minus_cell", "pooled_replicate_SD", "p_adjusted", "linewise_signs"]
+]
+top_neg = res_bl_Z.sort_values("scaled_effect", ascending=True).head(8)[
+    ["recipient_id", "lineage", "scaled_effect", "mean_EV_minus_cell", "pooled_replicate_SD", "p_adjusted", "linewise_signs"]
+]
+
+bl_groups_idx = gm_h.index[gm_h["tissue"] == "urinary bladder"]
+M_bl_only = M_bl_Z[bl_groups_idx].copy()
+M_bl_only.columns = gm_h.loc[bl_groups_idx, "cell_type"].values
+res_bl_tissue = et.line_tests(M_bl_only, mb, "bladder_tissue_only")
+bl_14_df = (
+    res_bl_tissue[["recipient_id", "lineage", "scaled_effect", "p_adjusted", "linewise_signs"]]
+    .rename(columns={"scaled_effect": "Bladder_Group_Delta", "p_adjusted": "Bladder_BH_q"})
+    .merge(
+        res_bl_Z[["recipient_id", "scaled_effect", "p_adjusted"]]
+        .rename(columns={"scaled_effect": "PanTissue_Delta", "p_adjusted": "PanTissue_BH_q"}),
+        on="recipient_id", how="left", validate="one_to_one"
+    )
+    .sort_values("Bladder_Group_Delta", ascending=False)
+)
+
+tau_summary = pd.DataFrame([
+    {"Analysis": "Source-filtered; serum-homolog symbols retained",
+     "EV_SD_Med": round(float(res_bl_allp["within_EV_SD"].median()), 3),
+     "Cell_SD_Med": round(float(res_bl_allp["within_cell_SD"].median()), 3),
+     "Pooled_SD_Med": round(float(res_bl_allp["pooled_replicate_SD"].median()), 3)},
+    {"Analysis": "Source-filtered; bovine-serum homolog exclusion (primary)",
+     "EV_SD_Med": round(float(res_bl_Z["within_EV_SD"].median()), 3),
+     "Cell_SD_Med": round(float(res_bl_Z["within_cell_SD"].median()), 3),
+     "Pooled_SD_Med": round(float(res_bl_Z["pooled_replicate_SD"].median()), 3)},
+])
+```
+
+```{r show-bladder-tables}
+show_tbl(py$top_pos, caption = "Table 2.2: Top positively shifted healthy cell types in Lourenco bladder EV preparations vs whole cells (exact Z).")
+show_tbl(py$top_neg, caption = "Table 2.3: Most negatively shifted healthy cell types in Lourenco bladder EV preparations vs whole cells.")
+show_tbl(py$bl_14_df, caption = "Table 2.4: Paired EV-minus-cell shifts across the 14 single-donor urinary bladder groups alongside pan-tissue category averages.")
+show_tbl(py$tau_summary, caption = "Table 2.5: Median within-compartment and pooled replicate SDs across 656 categories (matches Table S3).")
+```
+
+**What do we see?**
+
+Replacing bladder whole-cell lysates with paired EV preparations shifts `478` of `656` healthy recipient cell types past the nominal 5% BH threshold (`294` higher in EVs, `184` higher in whole cells; median absolute contrast `4.83` within-line pooled replicate SDs overall and `6.10` across discoveries; median pooled $\widehat{\tau}_j = 0.485$, sitting between `0.567` in EVs and `0.377` in whole cells; Table 2.5). `420` categories share unanimous sign across all six lines, and omitting any line preserves sign across `96.6%` to `99.4%` of categories (Tables 2.2--2.3). Endothelial and epithelial categories lead positive shifts (`vasa recta descending limb cell` `+10.95`, `luminal endometrial multiciliated epithelial cell` `+10.48`), whereas T-cell subsets lead negative shifts (`helper T cell` `-14.92`, `CD4-positive, alpha-beta T cell` `-12.02`, pan-tissue `T cell` `-10.25`; Table 2.4).
+
+---
+
+# Colorectal Concordance (`PXD037651`), SEC AML Inversion (`PXD061404`), and Frozen-Reference Portability
+
+### Rationale
+
+Keeping the **EV-versus-parent-cell** comparator, we evaluate cross-cohort concordance in Heck colorectal carcinoma (`3` lines, `266` pairs), test SEC-purified MOLM-14 AML EVs against parent suspension cells and conditioned medium (`PXD061404`, `62` pairs), and verify **single-sample frozen-reference portability (`evchat_score_new_sample`)** alongside the **simple degree-balanced ligand baseline (`B(s,h)`, `Z_bal(s,h)`)** (`Table S17`).
+
+```{python colorectal-blochl-and-portability}
+qh, mh, _ = et.load_heck_colorectal(paths, qc=True, exclude_bovine=True)
+M_hk_Z, pairs_hk = et.score_groups(qh, ref_h, lr_all, "Z")
+C_hk_Z = et.to_categories(M_hk_Z, gm_h)
+res_hk_Z = et.line_tests(C_hk_Z, mh, "colorectal_bovine_excluded_Z")
+
+lr_memb = et.load_pairs(paths, "membrane")
+M_hk_membZ, _ = et.score_groups(qh, ref_h, lr_memb, "Z")
+res_hk_membZ = et.line_tests(et.to_categories(M_hk_membZ, gm_h), mh, "colorectal_membrane_Z")
+
+concord_df = res_bl_Z[["recipient_id", "lineage", "scaled_effect", "p_adjusted", "p_raw"]].merge(
+    res_hk_Z[["recipient_id", "scaled_effect", "p_adjusted", "between_line_contrast_SD"]],
+    on="recipient_id", suffixes=("_bladder", "_colorectal"), validate="one_to_one"
+)
+if len(concord_df) != len(res_bl_Z) or len(concord_df) != len(res_hk_Z):
+    raise ValueError("Incomplete cross-cohort recipient join")
+rho_bc = float(stats.spearmanr(concord_df["scaled_effect_bladder"], concord_df["scaled_effect_colorectal"]).statistic)
+sign_bc = float((np.sign(concord_df["scaled_effect_bladder"]) == np.sign(concord_df["scaled_effect_colorectal"])).mean() * 100.0)
+
+bq, _ = et.load_blochl_aml(paths, exclude_bovine=True)
+Zb_grp, pairs_blochl = et.score_groups(bq, ref_h, lr_all, "Z")
+Sb_grp, _ = et.score_groups(bq, ref_h, lr_all, "S")
+Zb_cat = et.to_categories(Zb_grp, gm_h)
+Sb_cat = et.to_categories(Sb_grp, gm_h)
+
+ev_c = ["G3_EV_1", "G3_EV_2", "G3_EV_3"]
+ce_c = ["G2_Cells_1", "G2_Cells_2", "G2_Cells_3"]
+cm_c = ["G1_CM_1", "G1_CM_2", "G1_CM_3"]
+
+blochl_rows = []
+for sc_lbl, Mcat in [("Z", Zb_cat), ("S", Sb_cat)]:
+    for comp_lbl, ca, cb in [("EV_minus_Cell", ev_c, ce_c), ("EV_minus_CM", ev_c, cm_c)]:
+        sub = []
+        for c in Mcat.columns:
+            va, vb = Mcat.loc[ca, c].values, Mcat.loc[cb, c].values
+            pooled = float(np.sqrt((np.var(va, ddof=1) + np.var(vb, ddof=1)) / 2.0))
+            diff = float(va.mean() - vb.mean())
+            _, pv = stats.ttest_rel(va, vb)
+            sub.append({"Comparison": comp_lbl, "Score": sc_lbl, "cell_type": c,
+                        "lineage": et.lineage(c), "scaled_effect": diff / pooled if pooled > 0 else np.nan, "p_raw": float(pv)})
+        sdf = pd.DataFrame(sub)
+        sdf["p_bh"] = bh_preserve_family(sdf["p_raw"].values)
+        blochl_rows.append(sdf)
+blochl_df = pd.concat(blochl_rows, ignore_index=True)
+
+am_cell_z = blochl_df.query("Comparison=='EV_minus_Cell' and Score=='Z'")
+am_cm_z = blochl_df.query("Comparison=='EV_minus_CM' and Score=='Z'")
+am_cell_s = blochl_df.query("Comparison=='EV_minus_Cell' and Score=='S'")
+am_cm_s = blochl_df.query("Comparison=='EV_minus_CM' and Score=='S'")
+
+lin_rows = []
+for lin in sorted(set(res_bl_Z["lineage"])):
+    lin_rows.append({
+        "Lineage": lin,
+        "Categories": int((res_bl_Z["lineage"] == lin).sum()),
+        "Bladder_EV_Cell_Z": round(float(res_bl_Z.loc[res_bl_Z["lineage"] == lin, "scaled_effect"].median()), 2),
+        "Colorectal_EV_Cell_Z": round(float(res_hk_Z.loc[res_hk_Z["lineage"] == lin, "scaled_effect"].median()), 2),
+        "AML_SEC_EV_Cell_Z": round(float(am_cell_z.loc[am_cell_z["lineage"] == lin, "scaled_effect"].median()), 2),
+        "AML_SEC_EV_CM_Z": round(float(am_cm_z.loc[am_cm_z["lineage"] == lin, "scaled_effect"].median()), 2),
+        "AML_SEC_EV_Cell_S": round(float(am_cell_s.loc[am_cell_s["lineage"] == lin, "scaled_effect"].median()), 2),
+        "AML_SEC_EV_CM_S": round(float(am_cm_s.loc[am_cm_s["lineage"] == lin, "scaled_effect"].median()), 2),
+    })
+lineage_tbl = pd.DataFrame(lin_rows).sort_values("Bladder_EV_Cell_Z", ascending=False)
+
+blochl_counts = (
+    blochl_df.groupby(["Comparison", "Score"], as_index=False)
+    .agg(Pairs=("cell_type", lambda s: len(pairs_blochl)),
+         BH5_Categories=("p_bh", lambda s: int((s < 0.05).sum())),
+         Median_Abs_Delta=("scaled_effect", lambda s: round(float(np.abs(s).median()), 2)))
+)
+
+# Verify frozen-reference portability & ligand-balanced baseline table
+port_path = os.path.join(r.RESULTS_DIR, "TableS17_portability_and_baseline.csv")
+port_df = pd.read_csv(port_path)
+fref = et.load_frozen_reference(os.path.join(r.RESULTS_DIR, "frozen_reference_calibration.npz"))
+one_res = et.evchat_score_new_sample(qb["253J_EV_0"], fref, apply_bovine_mask=False, input_is_ranks=True)
+two_res = et.evchat_score_new_sample(qb[["253J_EV_0", "T24_EV_12"]], fref, apply_bovine_mask=False, input_is_ranks=True)
+live_inv_diff = float(np.max(np.abs(one_res["Z_category"].loc["253J_EV_0"].values - two_res["Z_category"].loc["253J_EV_0"].values)))
+print(f"Live single-sample vs 2-sample frozen-reference max |diff|: {live_inv_diff:.2e}")
+```
+
+```{r plot-volcano-concord-lineage, fig.width=10.2, fig.height=5.0}
+c_df <- py$concord_df |>
+  mutate(sig_cat = case_when(
+    p_adjusted_bladder < 0.05 & scaled_effect_bladder > 0 ~ "Higher in EV (BH < 0.05)",
+    p_adjusted_bladder < 0.05 & scaled_effect_bladder < 0 ~ "Higher in cell (BH < 0.05)",
+    TRUE ~ "BH q >= 0.05"
+  ))
+
+p_vol <- ggplot(c_df, aes(x = scaled_effect_bladder, y = -log10(p_raw), color = sig_cat)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_point(alpha = 0.78, size = 1.7) +
+  scale_color_manual(values = c("Higher in EV (BH < 0.05)" = NAVY, "Higher in cell (BH < 0.05)" = ORANGE, "BH q >= 0.05" = GRAY)) +
+  labs(title = "A. Lourenco bladder EV-vs-cell volcano (455 pairs)",
+       x = "EV minus whole-cell difference (replicate SD)", y = "-log10(p)", color = NULL) +
+  theme_report()
+
+p_conc <- ggplot(c_df, aes(x = scaled_effect_bladder, y = scaled_effect_colorectal, color = lineage)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = GRAY) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = GRAY) +
+  geom_smooth(method = "lm", se = FALSE, color = ORANGE, linewidth = 0.8, aes(group = 1)) +
+  geom_point(alpha = 0.72, size = 1.7) +
+  scale_color_brewer(palette = "Dark2") +
+  labs(title = sprintf("B. Bladder vs colorectal (rho = %.2f, %.1f%% same sign)", py$rho_bc, py$sign_bc),
+       x = "Bladder EV - cell (SD)", y = "Colorectal EV - cell (SD)", color = "Lineage") +
+  theme_report()
+
+p_vol + p_conc + plot_layout(widths = c(1.0, 1.15))
+```
+
+```{r show-concordance-and-blochl}
+t2 <- read.csv(file.path(RESULTS_DIR, "Table2_cross_cohort_concordance.csv"), check.names = FALSE)
+show_tbl(t2, caption = "Table 2.6: Cross-cohort EV-minus-cell concordance across scoring and ligand subsets (matches Manuscript Table 2).")
+show_tbl(py$blochl_counts, caption = "Table 2.7: Blochl SEC-purified AML EV contrasts vs parent suspension cells and conditioned medium.")
+show_tbl(py$lineage_tbl, caption = "Table 2.8: Median compatibility shifts across all 8 recipient lineages (matches Table S8 & Table S14).")
+show_tbl(py$port_df, caption = "Table 2.9: Frozen-reference single-sample portability (evchat_score_new_sample) and degree-balanced ligand baseline concordance (Table S17).")
+```
+
+**What do we see?**
+
+Across `266` serum-masked pairs in Heck colorectal carcinoma (`PXD037651`, Table 2.6), EV-minus-cell contrasts correlate with bladder at $\rho = +0.769$ (`88.3%` same sign), rising to $\rho = +0.830$ (`95.1%` same sign) across `168` shared pairs; note that the `393` BH calls in the `93`-pair colorectal membrane-annotated $Z$ check reflect tight three-line agreement (`0.368` vs. `0.871` between-line SD on $\mathrm{df} = 2$), whereas an exact $2^3$ sign-flip test has minimum $p = 0.25$. In SEC-purified MOLM-14 AML (`PXD061404`, Tables 2.7--2.8), EVs shift positively toward T/NK lymphocytes (`+11.04` replicate SD vs. cells, `+4.63` vs. conditioned medium). Table 2.9 demonstrates that scoring a single new EV proteome via `evchat_score_new_sample` against the frozen `108`-profile Hoshino EV reference is strictly batch-invariant ($\max |\Delta| < 10^{-14}$), reproduces Lourenço bladder EV-minus-cell contrasts out-of-cohort ($\rho = +0.940$, `91.6%` sign agreement), and aligns closely with the deduplicated degree-balanced ligand baseline (`109` unique sender ligands: $B$ vs. $A$ median sample $\rho = +0.923$ and contrast $\rho = +0.889$; $Z_{\mathrm{bal}}$ vs. $Z$ contrast $\rho = +0.855$, `86.1%` sign agreement).
+
+---
+
+# Manuscript Figure 2 & Supplementary Cross-Cohort Replication
+
+```{r embed-fig2, out.width="92%", fig.cap="Publication Figure 2 and Supplementary Cross-Cohort Replication generated from the code-deposit pipeline."}
+f2 <- find_fig("fig2_paired_divergence.png")
+fs <- find_fig("figS_cross_cohort_replication.png", required = FALSE)
+imgs <- c(f2, fs)
+imgs <- imgs[!is.null(imgs) & file.exists(imgs)]
+if (length(imgs) > 0) knitr::include_graphics(imgs)
+```
+
+**Next step:**
+
+Having compared EV preparations against paired parent-cell lysates in Report `02`, Report `03` shifts the biological comparator to **tumor EVs versus non-tumor EVs** (`PXD018301`) and **activated versus non-activated primary human T-cell EVs** (`PXD075986`). Proceed to [03_tme_macrophages_and_tcell_evs.html](03_tme_macrophages_and_tcell_evs.html).

@@ -1,0 +1,7 @@
+check,dataset,features_or_pairs,spearman_rho,same_sign_pct,bh5_discoveries_of_656,max_abs_diff
+Single-sample vs 36-sample batch invariance (evchat_score_new_sample),Lourenco bladder (253J_EV_0),799,1.0,100.0,,6.661338147750939e-15
+Frozen Hoshino-108 EV reference Z vs within-cohort Z (EV - cell contrasts),Lourenco bladder (6 lines),799,0.9404,91.6,392.0,
+Frozen Hoshino-108 EV reference Z vs within-cohort Z (EV - cell contrasts),Heck colorectal (3 lines),799,0.7166,73.3,0.0,
+"Degree-balanced ligand baseline B(s,h) vs EVChat A(s,h) (median per-sample ranking)",Lourenco bladder (36 samples),109,0.9229,,312.0,
+"Degree-balanced ligand baseline B(s,h) vs EVChat A(s,h) (EV - cell contrasts)",Lourenco bladder (6 lines),109,0.8885,93.3,312.0,
+"Standardized degree-balanced Z_bal(s,h) vs EVChat Z(s,h) (EV - cell contrasts)",Lourenco bladder (6 lines),109,0.8545,86.1,439.0,

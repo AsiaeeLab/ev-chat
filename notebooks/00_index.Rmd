@@ -1,0 +1,265 @@
+---
+title: "00. Study Index & Analytical Roadmap: EV Proteomes Reshape Predicted Immune and Stromal Communication"
+subtitle: "Master Navigation Hub, Biological & Mathematical Formulation, Public Cohort Inventory, and Manuscript Crosswalk"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  Sys.setenv(RETICULATE_PYTHON = "/usr/bin/python3")
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.2,
+  fig.height = 5.2,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(dplyr)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+REPORTS_DIR <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(REPORTS_DIR, ".."), mustWork = TRUE)
+DATA_CACHE  <- Sys.getenv("DATA_CACHE", Sys.getenv("EV_DATA_DIR", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+CODE_ROOT   <- normalizePath(Sys.getenv("EV_CODE_ROOT", PACKAGE_DIR), mustWork = FALSE)
+
+find_fig <- function(fname, required = TRUE) {
+  cands <- c(
+    file.path(FIGURES_DIR, "wave1", "png", fname),
+    file.path(FIGURES_DIR, "wave1", fname),
+    file.path(FIGURES_DIR, "png", fname),
+    file.path(FIGURES_DIR, fname)
+  )
+  hit <- cands[file.exists(cands)][1]
+  if (is.na(hit) || !nzchar(hit)) {
+    msg <- paste("Figure is not available:", fname, "under", FIGURES_DIR)
+    if (required) stop(msg) else warning(msg)
+    return(NULL)
+  }
+  normalizePath(hit, mustWork = TRUE)
+}
+```
+
+> **Report Series Navigation:** **00. Index** | [01. Data Loading & QC](01_data_loading_and_qc.html) | [02. Paired Divergence](02_paired_compartment_divergence.html) | [03. Tumor Myeloid & T-Cell EVs](03_tme_macrophages_and_tcell_evs.html) | [04. Depth, Topology & Nulls](04_depth_topology_and_nulls.html) | [05. Serum & Core-EV Confounders](05_serum_core_ev_confounders.html)
+
+# Executive Summary
+
+Across six public proteomic cohorts paired against `2,113` healthy human tissue-cell groups (`656` Cell Ontology labels across `30` tissues) and `47` primary lung-adenocarcinoma tumor-microenvironment (LUAD TME) groups in the `CELLxGENE` Census (`2025-11-08`), EVChat compares measured extracellular vesicle (EV) proteomes against paired parent-cell proteomes and across EV producer states:
+
+- **Paired EV-versus-parent-cell divergence in bladder carcinoma (`PXD071837`):** Replacing whole-cell lysates with paired differential-ultracentrifugation (dUC) EV preparations shifts closed-form standardized compatibility $Z$ across `478` of `656` recipient cell types at 5% Benjamini--Hochberg (BH) threshold (`294` EV-higher, `184` whole-cell-higher; median absolute contrast `4.83` within-line pooled replicate SDs overall and `6.10` across discoveries), with `420` categories showing unanimous sign across all six lines and `96.6%` to `99.4%` leave-one-line-out directional stability (Report `02`).
+- **Cross-cohort carcinoma concordance, SEC AML inversion, and frozen-reference portability:** The bladder EV-minus-cell profile replicates across laboratories in Heck colorectal carcinoma (`PXD037651`: $\rho = +0.769$, `88.3%` sign agreement across `266` interactions; $\rho = +0.830$, `95.1%` across `168` shared pairs), with carcinoma EVs scoring higher toward endothelial (`+6.23` replicate SD bladder, `+3.92` colorectal) and epithelial (`+5.96`, `+7.56`) recipients and lower toward T and NK cells (`-8.41`, `-5.12`), whereas size-exclusion-purified (SEC) MOLM-14 acute myeloid leukemia (AML) EVs (`PXD061404`) invert direction toward T and NK cells (`+11.04` replicate SD vs. parent cells, `+4.63` vs. conditioned medium). Scoring single samples out-of-cohort against the frozen `108`-profile Hoshino EV reference preserves bladder contrasts at $\rho = +0.940$ (`91.6%` sign agreement) with exact single-sample invariance, and agrees closely with a simple degree-balanced ligand baseline ($\rho = +0.923$ for $B$ vs. $A$, $\rho = +0.855$ for $Z_{\mathrm{bal}}$ vs. $Z$; Report `02`).
+- **Resilience to depth thinning, receptor-slot nulls, and membrane annotation:** Bladder contrasts persist across `20` random whole-cell depth-thinning draws (`306` to `435` BH discoveries, median `390.5`), restriction to `820` co-detected genes (`418` discoveries), Benjamini--Yekutieli adjustment (`260`), exact six-line sign-flip tests (`420`, $p_{\min} = 0.03125$), and `499` within-class receptor-slot permutations (`478` vs. null median `309`, $p = 0.016$; cross-cohort $\rho = +0.830$ vs. $+0.623$, $p = 0.008$). Restricting to `144` UniProt transmembrane/GPI-annotated ligands retains negative T/NK contrasts (`-6.8` replicate SD) while attenuating soluble ECM-driven endothelial and epithelial gains (Report `04`).
+- **Bovine-serum homolog exclusion and core-EV marker enrichment controls:** In `100,000 x g` EV-depleted FBS cultures, `37` of `149` detected CellChatDB ligands overlap the `642`-symbol Morales-Sanfrutos bovine-serum homolog list and exhibit elevated EV ranks (mean `0.66` vs. `0.20` in cells); in paired serum-free human lung surgical explants (`n = 14` patients), `32` endogenous human orthologs (`FN1`, `VTN`) remain detected while tumor-versus-normal `THBS1`/`COMP` enrichment inflation disappears (mean rank `0.39` tumor vs. `0.49` adjacent normal). Across Rodrigues MDA-MB-231 EV sublines (`PXD015210`), proteome `PC1` (`42.0%` variance) tracks `16` canonical core-EV markers ($r = +0.900$ overall; $r = +0.888$ when `PC1` is recomputed excluding all marker genes), and brain-tropic differential gene counts move from `81` (`18`-run test) to `8` (core-EV marker enrichment OLS) to `0` (`6`-subline means; Report `05`).
+- **Tumor-versus-non-tumor macrophage enrichment and primary T-cell EV APC docking:** Switching the comparator from parent cells to EV-versus-EV comparisons across `56` Hoshino tumor EV lines vs. `11` non-tumor EV profiles (`PXD018301`, adjusted for core-EV marker enrichment; $\rho = +0.994$ when collapsed to `8` distinct non-tumor sources) reverses endothelial gains (`-2.21` lymphatic endothelium) and enriches tissue-resident macrophages (CNS macrophages `+3.07`, Kupffer `+2.10`, microglia `+2.04`), paralleled across `47` LUAD TME cell types (`7` NSCLC vs. `11` non-tumor EVs: unadjusted vs. core-EV-adjusted $\rho = +0.953$) and directionally in `14` paired serum-free LUAD explants (`elicited macrophage` $d_z = +0.64$, `12/14` patients, exploratory min BH $q = 0.33$). Primary human T-cell EVs (`PXD075986`) shift compatibility toward antigen-presenting cells (`cDC` docking $Z = +6.60$ across `7` marker-positive runs under both fixed calibration and complete `115`-profile refit, `+5.95` across all `8` runs; TCR activation contrast `+7.21` $Z$ units [`+10.72` activated vs. `+3.51` non-activated, $p = 0.049$] and `3.69`-fold availability $A$ [$p = 0.037$] across `7` runs, vs. `+4.88` $Z$ units [$p = 0.20$] and `2.76`-fold $A$ [$p = 0.19$] across all `8` runs; Report `03`).
+
+```{r exec-summary-table}
+t1_path <- file.path(RESULTS_DIR, "Table1_bladder_summary.csv")
+if (!file.exists(t1_path)) stop("Missing derived summary: ", t1_path)
+t1 <- read.csv(t1_path, check.names = FALSE)
+show_tbl(t1, caption = "Table 0.1: Headline summary of Lourenco bladder EV-vs-whole-cell compatibility divergence across sensitivity controls (from Table1_bladder_summary.csv).")
+```
+
+**What do we see?**
+
+Table 0.1 confirms that paired compartment divergence across `656` healthy cell types persists across preparation and depth controls: applying the `642`-symbol bovine-serum homolog exclusion (`638 -> 455` pairs) shifts nominal 5% BH discoveries from `458` to `478` under standardized score $Z$, restricting to `24` co-detected common-gene pairs retains `418` categories, and `20` random depth-thinning draws retain `306` to `435` categories (median `390.5`, displayed as integer `390` in `Table1_bladder_summary.csv` and rounded `391` in manuscript text). Two-way centered log-specificity $S$ retains `447` categories overall and `364` across UniProt membrane-annotated ligands (`308` under $Z$), while enforcing the source `Found in Sample == High` ($\ge 2$ PSMs) and `3/3` replicate-completeness rule removes single-spectrum MS1 peak-transfer inflation (`478` vs. `498` unfiltered).
+
+---
+
+# Biological Question and Mathematical Formulation
+
+## Everyday Biology: Why Vesicles Are Not Miniature Parent Cells
+
+Cells package proteins into lipid-bilayer extracellular vesicles (EVs) and release them into surrounding tissues and fluids. Because profiling purified EV proteomes requires dedicated isolation and mass spectrometry, standard cell--cell communication pipelines routinely substitute parent whole-cell abundances into ligand--receptor atlases as a proxy for EV signaling—implicitly assuming that vesicles sample cellular cargo proportionately.
+
+Biologically, EV preparations concentrate tetraspanins (`CD9`, `CD81`), ESCRT components (`PDCD6IP`, `SDCBP`), integrins, and surface/corona proteins while depleting nuclear and bulk metabolic machinery. At the same time, conditioned-medium EV proteomics exhibits shallower detection depth than whole-cell lysates, potential carryover of fetal bovine serum (FBS) proteins sharing human homolog symbols (`THBS1`, `FN1`, `VTN`, `C3`), and sample-to-sample variation in core-EV marker enrichment along proteome `PC1`. EVChat directly compares measured EV proteomes against paired cellular proteomes and evaluates sensitivity across these preparation axes to prioritize testable candidate recipient interactions.
+
+## Mathematical Formulation
+
+Let $x_{sg} \ge 0$ denote the measured protein abundance of gene $g \in \mathcal{G}$ in proteomic sample $s$, and let $\mathcal{D}_s = \{g : x_{sg} > 0\}$ be the sample's detected proteome after source-level peptide filtering. Sender availability converts each sample's positive abundances to within-sample percentile ranks (average rank on ties):
+
+$$a_{sg} = \frac{\operatorname{rank}_{g' \in \mathcal{D}_s}(x_{sg'})}{|\mathcal{D}_s|} \quad (g \in \mathcal{D}_s), \qquad a_{sg} = 0 \quad (g \notin \mathcal{D}_s).$$
+
+For each tissue-and-cell-type recipient group $h \in \{1,\dots,H\}$ in the `CELLxGENE` Census (`2,113` healthy groups across `656` Cell Ontology labels, plus `47` primary lung-adenocarcinoma lung-tissue TME groups), mean normalized receptor expression $w_{hg}$ is transformed to $b_{hg} = \log(1 + w_{hg})$. For each curated `CellChatDB` interaction $p \in \mathcal{P}_d$ requiring ligand subunits $\Lambda_p$ and receptor subunits $\Gamma_p$, complex availability follows the limiting-subunit minimum:
+
+$$\lambda_{sp} = \min_{g \in \Lambda_p} a_{sg}, \qquad \eta_{hp} = \min_{g \in \Gamma_p} b_{hg}$$
+
+in ligand-signaling mode (and swapped roles in receptor-docking mode). Standardizing $\lambda_{sp}$ across samples (or against a frozen sender reference panel for single-sample portability) and $\eta_{hp}$ across recipient groups and clipping to $[-3, 3]$ yields $\alpha_{sp}, \beta_{hp}$. Referencing the inner product $E_{sh} = P^{-1/2}\sum_{p=1}^P \alpha_{sp}\beta_{hp}$ against uniform permutations $\pi \in \mathfrak{S}_P$ of receptor profiles across interaction slots produces the exact closed-form standardized compatibility score:
+
+$$Z_{sh} = \frac{E_{sh} - \mathbb{E}_\pi[E^\pi_{sh}]}{\sqrt{\operatorname{Var}_\pi(E^\pi_{sh})}} = \sqrt{P - 1}\;\operatorname{cor}_p(\alpha_{sp}, \beta_{hp}).$$
+
+To separate relative reallocation from total ligand breadth and database partner degree, we pair $Z_{sh}$ with uncentered non-negative availability $A_{sh} = P^{-1}\sum_{p=1}^P \lambda_{sp}\eta^+_{hp}$ ($\eta^+_{hp} = \eta_{hp} / \max_{h'}\eta_{h'p}$), two-way centered log-specificity $S_{sh} = \ell_{sh} - \bar\ell_{s\cdot} - \bar\ell_{\cdot h} + \bar\ell_{\cdot\cdot}$ where $\ell_{sh} = \log\{\max(A_{sh}, 10^{-12})\}$, and the degree-balanced ligand baseline $B_{sh} = |\mathcal{L}|^{-1}\sum_{\ell \in \mathcal{L}} a_{s\ell}\bigl(|\mathcal{P}(\ell)|^{-1}\sum_{p \in \mathcal{P}(\ell)} \eta^+_{hp}\bigr)$. Paired cell-line contrasts $\delta_{ic} = \bar Y_{iVc} - \bar Y_{iWc}$ are tested across $n_d$ lines ($t$ test on $n_d-1$ df, BH/BY adjustment, plus exact $2^{n_d}$ sign-flip) and scaled by the within-line, within-compartment pooled replicate standard deviation $\tau_c = \sqrt{(2n_d)^{-1}\sum_i (s^2_{iVc} + s^2_{iWc})}$.
+
+---
+
+# Public Dataset and Reference Atlas Inventory
+
+```{r cohort-inventory}
+cohort_tbl <- data.frame(
+  Cohort_or_Resource = c(
+    "Lourenco bladder carcinoma panel",
+    "Heck colorectal carcinoma panel",
+    "Blochl SEC-purified AML panel",
+    "Rodrigues organotropic MDA-MB-231",
+    "Hoshino multi-tumor & surgical explants",
+    "Hu primary human T-cell EV cohort",
+    "CELLxGENE Census recipient atlas",
+    "CellChatDB v2 interactions",
+    "Morales-Sanfrutos serum catalog",
+    "UniProtKB human topology"
+  ),
+  Accession_or_Version = c(
+    "PXD071837",
+    "PXD037651",
+    "PXD061404",
+    "PXD015210",
+    "PXD018301",
+    "PXD075986",
+    "2025-11-08",
+    "jinworks/CellChat",
+    "PXD062547 (PMC12992123)",
+    "UP000005640 (9606)"
+  ),
+  Biological_System = c(
+    "6 bladder lines (253J, J82, RT112, SW780, T24, UMUC3); 18 EV + 18 whole-cell runs",
+    "3 colorectal lines (HCT116, HT-29, SW620); 9 EV + 9 whole-cell runs",
+    "MOLM-14 suspension cells: 3 SEC-EV + 3 parent cell + 3 unfractionated CM runs",
+    "MDA-MB-231 parental + 5 organotropic sublines (bone, lung, brain); 18 EV runs across 6 sublines",
+    "108 EV profiles (56 tumor lines + 11 non-tumor profiles / 8 sources); 14 paired LUAD/AN explants; 18 plasma EVs",
+    "Primary human anti-CD3/CD28+IL-2 activated vs non-activated T-cell EVs (7 marker-positive / 8 human runs)",
+    "2,113 healthy tissue-cell groups (656 categories, 30 tissues) + 3,953 disease/TME groups (47 LUAD TME)",
+    "2,239 curated human protein-mediated ligand-receptor pairs (3 classes)",
+    "642 bovine-serum homolog gene symbols (from 4,765-row catalog)",
+    "Reviewed human transmembrane span and GPI-anchor annotations"
+  ),
+  Analytical_Role = c(
+    "Primary paired EV-vs-cell test, depth thinning, mapping nulls, ligand decomposition",
+    "Independent cross-cohort replication across laboratories",
+    "Orthogonal SEC isolation and hematopoietic polarity inversion",
+    "Core-EV marker enrichment PC1 and subline-vs-run unit audit",
+    "Tumor vs non-tumor macrophage enrichment, aligned LUAD TME models, serum-free explants, plasma sensitivity",
+    "Lymphoid producer compatibility and TCR-activation APC docking contrast (fixed-7, refit-7, and 8-run)",
+    "Fixed recipient single-cell transcript reference (plus frozen single-sample scorer)",
+    "Interaction universe (signal, receptor-docking, and degree-balanced baseline modes)",
+    "Bovine-serum homolog exclusion sensitivity mask",
+    "Membrane-annotated ligand/receptor restriction"
+  )
+)
+show_tbl(cohort_tbl, caption = "Table 0.2: Complete public dataset and reference resource inventory.")
+```
+
+---
+
+# Series Roadmap and Manuscript Crosswalk
+
+```{r report-roadmap}
+roadmap_tbl <- data.frame(
+  Report = c(
+    "00_index.html",
+    "01_data_loading_and_qc.html",
+    "02_paired_compartment_divergence.html",
+    "03_tme_macrophages_and_tcell_evs.html",
+    "04_depth_topology_and_nulls.html",
+    "05_serum_core_ev_confounders.html"
+  ),
+  Title = c(
+    "Master Study Index & Navigation Hub",
+    "Public Data Provenance, Stepwise Filtering & Quality Control",
+    "Paired EV-vs-Cell Divergence, Portability & Degree-Balanced Baseline",
+    "Tumor vs Non-Tumor EVs, Aligned LUAD TME & Primary T-Cell EVs",
+    "Depth Thinning, Randomization Nulls & Membrane Annotation",
+    "Bovine-Serum Homolog Exclusion, Core-EV Marker Enrichment & Subline Audits"
+  ),
+  Manuscript_Mapping = c(
+    "Abstract, Intro, Table 4, Graphical Abstract, Fig. 1A",
+    "Materials & Methods, Table 4, Sections S2 & S3.2 & S6.3, Tables S2, S3, S7, S10, S13, Data S4",
+    "Results §2.1, Fig. 1B, Fig. 2, Table 1, Table 2, Fig. S_repl, Tables S8, S9, S14 (top), S17, Data S1, Data S6",
+    "Results §2.4–2.5, Fig. 5, Fig. 6, Tables S15, S16, Section S6.3, Data S7, Data S7b, Data S8, Data S9",
+    "Results §2.2, Fig. 3, Table 3, Tables S4, S5, S11, Sections S4.1 & S4.3, Data S2, Data S5",
+    "Results §2.3, Fig. 4, Tables S6, S14 (bottom), Sections S2.2 & S6.2, Data S3"
+  )
+)
+show_tbl(roadmap_tbl, caption = "Table 0.3: Six-report navigation guide and 1-to-1 manuscript figure/table crosswalk.")
+```
+
+### Clickable Report Links
+
+- [01_data_loading_and_qc.html](01_data_loading_and_qc.html) — Input checksum/presence verification, raw structure inspection, stepwise Lourenço filter ledger reconciling `6,629 -> 6,616` genes and `53.7%/20.0%` (`Peak Found`) vs. `54.5%/20.2%` (`non-High`) denominators, embedded `PXD075986` FASTA verification, and `Data S4` single-donor bladder provenance.
+- [02_paired_compartment_divergence.html](02_paired_compartment_divergence.html) — Closed-form $Z$ vs. Monte Carlo consistency, balanced-arm $S$ negation identity, Lourenço bladder paired tests (`Table 1`), Heck colorectal concordance (`Table 2`), Blöchl SEC-purified AML inversion (`Data S6`), frozen-reference single-sample portability (`evchat_score_new_sample`), and degree-balanced ligand baseline (`Table S17`).
+- [03_tme_macrophages_and_tcell_evs.html](03_tme_macrophages_and_tcell_evs.html) — Hoshino `56` tumor vs. `11` non-tumor EVs (`Data S7`, plus `8`-donor collapsed check), aligned unadjusted and core-EV-marker-adjusted `7` NSCLC vs. `11` non-tumor LUAD TME models (`Data S7b`), `14` paired serum-free surgical explants (`Data S8`), and primary human T-cell EVs (`Data S9`: fixed-calibration 7-run, complete 7-run refit, and all-8-run).
+- [04_depth_topology_and_nulls.html](04_depth_topology_and_nulls.html) — `20`-draw whole-cell depth thinning (`Table S5`), `820` co-detected common genes, BY & exact $2^6$ sign-flip tests, `499`-draw within-class receptor-slot permutation nulls (`Table 3`), `144` membrane-annotated ligands (`Table S4`), reverse receptor-supplying direction (`Table S11`), and bladder additive decomposition (`Data S5`).
+- [05_serum_core_ev_confounders.html](05_serum_core_ev_confounders.html) — `37` bovine-serum homologs in FBS-cultured EVs vs. `32` endogenous orthologs in serum-free explants (`Table S6`), Hoshino mesothelioma plasma sensitivity (`9 -> 0`), and Rodrigues `PXD015210` core-EV marker enrichment `PC1` (`42.0%` variance overall, `41.5%` excluding markers) alongside subline (`n = 6`) vs. run (`n = 18`) checks (`Table S14`).
+
+---
+
+# Visual Study Overview (Graphical Abstract & Figure 1)
+
+### Rationale
+
+Before stepping into the raw cohort audits in Report `01`, we display the Graphical Abstract and Figure 1 workflow schematic directly from the generated figure archive so every downstream report anchors visually to the study design.
+
+```{r show-overview-figs, out.width="92%", fig.cap="Graphical Abstract and Figure 1: Multi-cohort study workflow and illustrative paired replicate specificity contrast."}
+ga <- find_fig("graphical_abstract.png")
+f1 <- find_fig("fig1_workflow.png")
+paths_ok <- c(ga, f1)
+paths_ok <- paths_ok[!is.null(paths_ok) & file.exists(paths_ok)]
+if (length(paths_ok) > 0) knitr::include_graphics(paths_ok)
+```
+
+**What do we see?**
+
+Both the Graphical Abstract and Figure 1 workflow schematic render directly from the generated figure pipeline, summarizing the end-to-end architecture from ProteomeXchange matrices (`PXD071837`, `PXD037651`, `PXD061404`, `PXD015210`, `PXD018301`, `PXD075986`) through closed-form exact $Z$ scoring against the `2,113`-group `CELLxGENE` Census reference.
+
+## Series Conclusions & Next Step
+
+Across this six-report suite, every claim in the manuscript and Supporting Information maps directly to executable Python/R computations, stepwise provenance ledgers, and vector figures. Proceed to [01_data_loading_and_qc.html](01_data_loading_and_qc.html) for raw file inspection, stepwise filtering cascades, and `253J` / `hATexo1`--`hATexo2` single-sample contrasts.

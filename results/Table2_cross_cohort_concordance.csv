@@ -1,0 +1,5 @@
+Ligand_set,Score,Spearman_rho,Same_sign_pct
+Bovine-reference exclusion,Standardized Z,0.769,88.3
+Bovine-reference exclusion,Specificity S,0.606,85.2
+Membrane-anchored ligands,Standardized Z,0.569,82.2
+Membrane-anchored ligands,Specificity S,0.314,62.2

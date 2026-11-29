@@ -1,0 +1,13 @@
+{
+  "reference_name": "hoshino108_x_census_healthy_signal",
+  "mode": "signal",
+  "clip_cap": 3.0,
+  "n_sender_reference_profiles": 108,
+  "n_recipient_groups": 2113,
+  "n_recipient_categories": 656,
+  "n_interactions": 799,
+  "n_unique_ligands": 205,
+  "n_bovine_homolog_mask_genes": 642,
+  "npz_archive": "frozen_reference_calibration.npz",
+  "interactions_tsv": "frozen_reference_interactions.tsv"
+}

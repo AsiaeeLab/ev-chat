@@ -1,0 +1,505 @@
+---
+title: "01. Public Data Provenance, Stepwise Filtering & Quality Control"
+subtitle: "Raw File Audits, Stepwise Lourenco Filter Reconciliation, Embedded FASTA Checks, and Donor Provenance"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  Sys.setenv(RETICULATE_PYTHON = "/usr/bin/python3")
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.2,
+  fig.height = 5.2,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.5),
+      plot.subtitle    = element_text(color = "#4A5A64", size = base_size - 0.5),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+REPORTS_DIR <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(REPORTS_DIR, ".."), mustWork = TRUE)
+DATA_CACHE  <- Sys.getenv("DATA_CACHE", Sys.getenv("EV_DATA_DIR", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+CODE_ROOT   <- normalizePath(Sys.getenv("EV_CODE_ROOT", PACKAGE_DIR), mustWork = FALSE)
+```
+
+> **Report Series Navigation:** [00. Index](00_index.html) | **01. Data Loading & QC** | [02. Paired Divergence](02_paired_compartment_divergence.html) | [03. Tumor Myeloid & T-Cell EVs](03_tme_macrophages_and_tcell_evs.html) | [04. Depth, Topology & Nulls](04_depth_topology_and_nulls.html) | [05. Serum & Core-EV Confounders](05_serum_core_ev_confounders.html)
+
+# Scope and Provenance Principles
+
+Before computing any communication score, every public proteomic workbook and reference database must pass explicit structural, identifier, and provenance checks. Deposited Proteome Discoverer workbooks retain chromatographic peak-transfer entries (`Peak Found` or `n/a` in `Found in Sample`, indicating `< 2` peptide-spectrum matches) alongside positive MS1 areas, and community metadata files can misstate search species unless embedded parameter sheets are inspected directly.
+
+---
+
+# File Inventory and Reference Integrity
+
+### Rationale
+
+We resolve all 14 raw and processed input artifacts via `ProjectPaths.from_env()` and verify file presence, byte sizes, zero missingness, and zero duplicate identifiers across the `CELLxGENE` Census matrix, `CellChatDB` interaction table, `UniProt` membrane annotation table, and `Morales-Sanfrutos` serum catalog.
+
+```{python verify-inputs-and-refs}
+import os
+import re
+import sys
+import numpy as np
+import openpyxl
+import pandas as pd
+
+sys.path.insert(0, os.path.abspath(r.CODE_ROOT))
+from src.report_utils import (
+    configure_code_root,
+    positive_ratio,
+    tcell_conditions,
+    validate_numeric_matrix,
+)
+import warnings
+warnings.filterwarnings("ignore")
+_ = configure_code_root(r.CODE_ROOT)
+from src import evtropism as et
+from src.paths import ProjectPaths
+
+paths = ProjectPaths.from_env(
+    data_dir=r.DATA_CACHE,
+    results_dir=r.RESULTS_DIR,
+    figures_dir=r.FIGURES_DIR,
+)
+
+inputs_inventory = [
+    ("CELLxGENE reference matrix", paths.census_ref_matrix()),
+    ("CELLxGENE group metadata", paths.census_ref_groups()),
+    ("CellChatDB interactions", paths.cellchat_lr_csv()),
+    ("UniProt topology table", paths.uniprot_topology_tsv()),
+    ("Morales-Sanfrutos exposure table", paths.morales_csv()),
+    ("Lourenco bladder workbook", paths.lourenco_xlsx()),
+    ("Heck colorectal cell workbook", paths.heck_files()[0]),
+    ("Heck colorectal EV workbook", paths.heck_files()[1]),
+    ("Blochl AML proteinGroups", paths.blochl_files()[0]),
+    ("Blochl AML log2 matrix", paths.blochl_files()[1]),
+    ("Rodrigues MDA-MB-231 workbook", paths.rodrigues_xlsx()),
+    ("Hoshino processed area matrix", paths.hoshino_area_matrix()),
+    ("Hoshino processed sample index", paths.hoshino_sample_index()),
+    ("Hu primary T-cell workbook", paths.hu_tcell_xlsx()),
+]
+
+inv_df = pd.DataFrame([
+    {
+        "Artifact": label,
+        "Filename": p.name,
+        "Exists": bool(p.exists()),
+        "Size_MB": round(p.stat().st_size / (1024 * 1024), 2) if p.exists() else np.nan,
+    }
+    for label, p in inputs_inventory
+])
+assert inv_df["Exists"].all(), f"Missing expected inputs: {inv_df[~inv_df['Exists']]['Filename'].tolist()}"
+
+ref_all, gm_all = et.reference(paths, healthy=False)
+gm_h = gm_all[gm_all["disease"] == "normal"]
+gm_luad = gm_all[(gm_all["disease"] == "lung adenocarcinoma") & (gm_all["tissue"] == "lung")]
+lr_all = et.load_pairs(paths, "all")
+lr_memb = et.load_pairs(paths, "membrane")
+mor = pd.read_csv(paths.morales_csv())
+bovine = et.bovine_set(paths)
+
+ref_summary = pd.DataFrame([
+    {"Table": "CELLxGENE expression matrix (all)", "Rows": int(ref_all.shape[0]), "Cols": int(ref_all.shape[1]),
+     "Duplicate_IDs": int(ref_all.index.duplicated().sum()), "Total_NAs": int(ref_all.isna().sum().sum()),
+     "Zero_Fraction": round(float((ref_all.values == 0).mean()), 4)},
+    {"Table": "CELLxGENE healthy normal groups", "Rows": int(ref_all[gm_h.index].shape[0]), "Cols": int(len(gm_h)),
+     "Duplicate_IDs": int(gm_h.index.duplicated().sum()), "Total_NAs": int(gm_h.isna().sum().sum()),
+     "Zero_Fraction": round(float((ref_all[gm_h.index].values == 0).mean()), 4)},
+    {"Table": "CELLxGENE lung-tissue LUAD TME", "Rows": int(ref_all[gm_luad.index].shape[0]), "Cols": int(len(gm_luad)),
+     "Duplicate_IDs": int(gm_luad.index.duplicated().sum()), "Total_NAs": int(gm_luad.isna().sum().sum()),
+     "Zero_Fraction": round(float((ref_all[gm_luad.index].values == 0).mean()), 4)},
+    {"Table": "CellChatDB protein pairs", "Rows": int(lr_all.shape[0]), "Cols": int(lr_all.shape[1]),
+     "Duplicate_IDs": int(lr_all["interaction_name"].duplicated().sum()),
+     "Total_NAs": int(lr_all[["ligand_symbols", "receptor_symbols"]].isna().sum().sum()), "Zero_Fraction": np.nan},
+    {"Table": "CellChatDB membrane-annotated ligands", "Rows": int(lr_memb.shape[0]), "Cols": int(lr_memb.shape[1]),
+     "Duplicate_IDs": int(lr_memb["interaction_name"].duplicated().sum()),
+     "Total_NAs": int(lr_memb[["ligand_symbols", "receptor_symbols"]].isna().sum().sum()), "Zero_Fraction": np.nan},
+    {"Table": "Morales-Sanfrutos catalog (642 BOVINE)", "Rows": int(mor.shape[0]), "Cols": int(mor.shape[1]),
+     "Duplicate_IDs": int(mor["gene"].duplicated().sum()), "Total_NAs": int(mor["evclass"].isna().sum()), "Zero_Fraction": np.nan},
+])
+```
+
+```{r show-ref-audits}
+show_tbl(py$inv_df, caption = "Table 1.1: Verified input artifacts (relative filenames).")
+show_tbl(py$ref_summary, caption = "Table 1.2: Reference atlas and annotation integrity summary.")
+```
+
+**What do we see?**
+
+Every external and cohort file resolves cleanly (`14/14` artifacts present, `Exists = TRUE`). Inside the `CELLxGENE` Census (`2025-11-08`), the ligand--receptor union matrix covers `1,594` genes across `6,066` tissue-cell groups (`46.3%` zeros, `0` duplicate IDs, `0` missing values), partitioning into `2,113` normal healthy groups (`48.3%` zeros across `656` Cell Ontology labels and `30` tissues) and `47` primary lung-adenocarcinoma lung-tissue TME groups (`49.1%` zeros). `CellChatDB v2` contributes `2,239` protein-mediated interactions (`574` restricted to UniProt transmembrane or GPI-annotated ligands), and the `Morales-Sanfrutos` exposure table (`4,765` rows total, including `1,603` unclassified entries) yields exactly `642` rows explicitly classified as `evclass == "BOVINE"`, exported verbatim in `DataS3_bovine_serum_homolog_mask_642.tsv`.
+
+---
+
+# Stepwise Filtering Ledger & Denominator Reconciliation
+
+### Rationale
+
+We inspect raw dimensions, preserve source run names in raw previews, validate every processed rank matrix on $[0, 1]$, and construct a stepwise filter ledger for Lourenço (`PXD071837`) reconciling both (a) `Peak Found` alone (`53.7%` EV, `20.0%` cell) versus total non-`High` entries (`Peak Found` + `n/a` = `54.5%` EV, `20.2%` cell = `66,718` zeroed positive entries) and (b) `6,629` master protein rows passing `3/3` completeness (`6,613` reported in Lourenço's text) collapsing to `6,616` human gene symbols.
+
+```{python raw-cohorts-and-filtering}
+lou_raw = pd.read_excel(paths.lourenco_xlsx())
+qb_allp, mb, log_lou_bov = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=False)
+qb = qb_allp.drop(index=[g for g in bovine if g in qb_allp.index])
+qb_unfilt, _, log_lou_unfilt = et.load_lourenco_bladder(paths, source_rule=False, completeness=False, exclude_bovine=True)
+
+qh, mh, log_heck = et.load_heck_colorectal(paths, qc=True, exclude_bovine=True)
+bq, bmeta = et.load_blochl_aml(paths, exclude_bovine=True)
+rq, rsub = et.load_rodrigues_sublines(paths, resid=False)
+qh_lines, hosh_meta = et.load_hoshino_cell_lines(paths)
+qh_exp_all, exp_meta = et.load_hoshino_explants(paths, exclude_bovine=False)
+qh_exp = qh_exp_all.drop(index=[g for g in bovine if g in qh_exp_all.index])
+q_pla, pla_meta = et.load_hoshino_plasma(paths)
+qt8, tcell_info = et.load_hu_tcell_ev(paths)
+
+for label, matrix in [
+    ("Bladder primary", qb), ("Bladder sensitivity", qb_unfilt),
+    ("Colorectal", qh), ("AML", bq), ("Rodrigues", rq),
+    ("Hoshino lines", qh_lines), ("Explant", qh_exp),
+    ("Plasma", q_pla), ("T-cell", qt8),
+]:
+    validate_numeric_matrix(matrix, label, ranks=True)
+
+# Preserve actual source run labels in preview
+lou_ab_cols = [c for c in lou_raw.columns if str(c).startswith("Abundances (Normalized)")]
+lou_fis_cols = [c for c in lou_raw.columns if str(c).startswith("Found in Sample")]
+lou_head_cols = ["Accession", "Gene Symbol", "# Unique Peptides", "Contaminant"] + lou_ab_cols[:4]
+lou_head = lou_raw[lou_head_cols].head(6).copy()
+lou_head.columns = ["Accession", "Gene", "UniquePep", "Contam"] + lou_ab_cols[:4]
+
+# Stepwise denominator reconciliation on 6,902 unique-peptide-filtered protein rows
+d_l = lou_raw[~lou_raw["Contaminant"].astype(str).str.lower().isin(["true", "1", "yes"])]
+d_l = d_l[pd.to_numeric(d_l["# Unique Peptides"], errors="coerce").fillna(0) >= 2].copy()
+fis_map = {re.search(r"(F\d+)", str(c)).group(1): c for c in lou_fis_cols}
+x_2p = d_l[lou_ab_cols].apply(pd.to_numeric, errors="coerce").fillna(0.0)
+x_high = x_2p.copy()
+ev_pos_tot = ev_pf = ev_na = ce_pos_tot = ce_pf = ce_na = 0
+for c in lou_ab_cols:
+    f = re.search(r"(F\d+)", str(c)).group(1)
+    vals = (x_2p[c] > 0).values
+    st = d_l[fis_map[f]].astype(str).values
+    non_high = st != "High"
+    pf = st == "Peak Found"
+    na_s = non_high & (~pf)
+    if ", EVs," in c:
+        ev_pos_tot += int(vals.sum())
+        ev_pf += int((vals & pf).sum())
+        ev_na += int((vals & na_s).sum())
+    else:
+        ce_pos_tot += int(vals.sum())
+        ce_pf += int((vals & pf).sum())
+        ce_na += int((vals & na_s).sum())
+    x_high.loc[non_high, c] = 0.0
+
+cmeta = pd.DataFrame({
+    "col": lou_ab_cols,
+    "comp": ["EV" if ", EVs," in c else "cell" for c in lou_ab_cols],
+    "line": [c.split(",")[-1].strip() for c in lou_ab_cols],
+})
+keep_prot = pd.Series(False, index=x_high.index)
+for _, grp in cmeta.groupby(["line", "comp"]):
+    keep_prot |= (x_high[grp["col"].tolist()] > 0).all(axis=1)
+d_prot_comp = d_l[keep_prot]
+g_comp = d_prot_comp["Gene Symbol"].astype(str).str.split(";").str[0]
+valid_g = (g_comp.notna()) & (g_comp != "nan") & (g_comp != "")
+
+lou_cascade = pd.DataFrame([
+    {"Stage": "1. Raw Proteome Discoverer master rows", "Count": int(log_lou_bov["rows_in"]), "Notes": "Raw Results.xlsx rows (1% protein FDR)"},
+    {"Stage": "2. After Contaminant removal", "Count": int(log_lou_bov["after_contaminant"]), "Notes": "Removes 140 Proteome Discoverer Contaminant == True rows"},
+    {"Stage": "3. After # Unique Peptides >= 2", "Count": int(log_lou_bov["after_2peptide"]), "Notes": "Baseline sensitivity stop: collapses to 6,889 genes (6,444 after serum-homolog mask)"},
+    {"Stage": "4a. Positive MS1 entries flagged 'Peak Found'", "Count": int(ev_pf + ce_pf),
+     "Notes": f"EV: {ev_pf:,}/{ev_pos_tot:,} ({100*positive_ratio(ev_pf, ev_pos_tot, 'EV Peak Found'):.1f}%); Cell: {ce_pf:,}/{ce_pos_tot:,} ({100*positive_ratio(ce_pf, ce_pos_tot, 'Cell Peak Found'):.1f}%)"},
+    {"Stage": "4b. Total non-High positive entries zeroed ('Peak Found' + 'n/a')", "Count": int(log_lou_bov["positive_values_zeroed_psm"]),
+     "Notes": f"Adds {ev_na} EV & {ce_na} cell 'n/a' entries -> EV: {100*positive_ratio(ev_pf+ev_na, ev_pos_tot, 'EV non-High'):.1f}%, Cell: {100*positive_ratio(ce_pf+ce_na, ce_pos_tot, 'Cell non-High'):.1f}%"},
+    {"Stage": "5. After 3/3 replicate completeness (protein -> gene)", "Count": int(log_lou_bov["genes_retained"]),
+     "Notes": f"{len(d_prot_comp):,} protein rows ({int((~valid_g).sum())} without HGNC, {int(g_comp[valid_g].duplicated().sum())} shared-symbol isoforms; source text reports 6,613 proteins) -> 6,616 human genes"},
+    {"Stage": "6. Final serum-homolog-excluded human genes", "Count": int(qb.shape[0]), "Notes": "Excludes 439 overlapping symbols from 642-symbol bovine-serum homolog mask -> 6,177 genes"},
+])
+
+heck_cascade = pd.DataFrame([
+    {"Compartment": "Whole cell (Table S1)", "Raw_Rows": log_heck["cell_rows_in"],
+     "High_Confidence": log_heck["cell_after_confidence"], "Non_Contaminant": log_heck["cell_after_contaminant"]},
+    {"Compartment": "Small EV (Table S2)", "Raw_Rows": log_heck["EV_rows_in"],
+     "High_Confidence": log_heck["EV_after_confidence"], "Non_Contaminant": log_heck["EV_after_contaminant"]},
+])
+
+def _cohort_row(name, acc, bio_units, q, comp_desc):
+    depths = (q > 0).sum(axis=0)
+    return {
+        "Cohort": name, "Accession": acc, "Biological_Units": bio_units,
+        "Runs_or_Profiles": int(q.shape[1]), "Final_Genes": int(q.shape[0]),
+        "Compartments": comp_desc,
+        "Duplicate_Genes": int(q.index.duplicated().sum()),
+        "Total_NAs": int(q.isna().sum().sum()),
+        "Zero_Fraction": round(float((q.values == 0).mean()), 4),
+        "Depth_Min": int(depths.min()), "Depth_Median": int(depths.median()), "Depth_Max": int(depths.max()),
+    }
+
+cohort_audit = pd.DataFrame([
+    _cohort_row("Lourenco bladder (primary)", "PXD071837", "6 cell lines", qb, "18 EV + 18 cell"),
+    _cohort_row("Lourenco bladder (unfilt. PSM)", "PXD071837", "6 cell lines", qb_unfilt, "18 EV + 18 cell"),
+    _cohort_row("Heck colorectal (clean)", "PXD037651", "3 cell lines", qh, "9 EV + 9 cell"),
+    _cohort_row("Blochl AML SEC", "PXD061404", "1 line (3 paired preps)", bq, "3 SEC-EV + 3 CM + 3 cell"),
+    _cohort_row("Rodrigues MDA-MB-231", "PXD015210", "6 sublines", rq, "18 EV runs"),
+    _cohort_row("Hoshino cell lines (>=500)", "PXD018301", "108 profiles (56 tum + 8 non-tum sources)", qh_lines, "Cell-line EVs"),
+    _cohort_row("Hoshino LUAD explants", "PXD018301", "14 patients", qh_exp, "14 tumor + 14 adj. normal"),
+    _cohort_row("Hoshino plasma EV batch", "PXD018301", "18 runs", q_pla, "13 MM + 3 ctrl + 2 Asb"),
+    _cohort_row("Hu primary T-cell EVs", "PXD075986", "8 runs (4 AT + 4 NT)", qt8, "8 EV runs (7 marker-pos.)"),
+])
+```
+
+```{r show-raw-qc-tables}
+show_tbl(py$lou_head, caption = "Table 1.3: First six raw rows of Lourenco bladder workbook (preserving source column names).")
+show_tbl(py$lou_cascade, caption = "Table 1.4: Stepwise Lourenco bladder filtering and denominator reconciliation (PXD071837).")
+show_tbl(py$heck_cascade, caption = "Table 1.5: Heck colorectal high-confidence and contaminant filtering counts (PXD037651).")
+show_tbl(py$cohort_audit, caption = "Table 1.6: Cross-cohort matrix integrity audit after isoform max-collapse and serum-homolog masking.")
+```
+
+**What do we see?**
+
+Table 1.4 reconciles every filtering gate and denominator in Lourenço (`PXD071837`): `Results.xlsx` (`7,876` rows) drops to `7,736` after contaminant exclusion and `6,902` at $\ge 2$ unique peptides (`80,245` positive EV entries and `113,507` positive whole-cell entries). On those `6,902` rows, entries explicitly marked `Peak Found` account for `43,106/80,245` (`53.7%`) of positive EV values and `22,736/113,507` (`20.0%`) of positive whole-cell values; adding the `664` EV and `212` cell positive entries marked `n/a` gives the total `Found in Sample != High` zeroed count of `66,718` (`43,770/80,245 = 54.5%` EV and `22,948/113,507 = 20.2%` cell). Applying `3/3` replicate completeness retains `6,629` master protein rows (`10` without an HGNC symbol and `3` sharing an existing gene symbol, compared against `6,613` proteins reported in Lourenço's text), collapsing to `6,616` human gene symbols (`6,177` after the `642`-symbol bovine-serum homolog mask). Across all nine matrices in Table 1.6, duplicate symbols and `NA` values are zero.
+
+---
+
+# Two Contrasted Samples & Embedded FASTA Verification
+
+### Rationale
+
+We contrast two sample pairs side by side (`253J` whole-cell lysate vs. paired EV preparation in `PXD071837`, and `hATexo2` vs. shallow `hATexo1` in `PXD075986`) and directly parse the embedded `Parameters` worksheet of `MS238258LUM_Mengying_Lyden.xlsx` to verify its search FASTA database.
+
+```{python two-samples-for-scale}
+c_253j = [c for c in qb.columns if c.startswith("253J_cell_")][0]
+v_253j = [c for c in qb.columns if c.startswith("253J_EV_")][0]
+probe_genes_1 = ["CD9", "CD81", "PDCD6IP", "SDCBP", "ITGA3", "LAMC1", "ACTB", "GAPDH", "TUBB", "HLA-A"]
+pair_contrast_1 = pd.DataFrame([
+    {
+        "Metric_or_Gene": "Detected serum-masked genes",
+        "Sample_A": int((qb[c_253j] > 0).sum()),
+        "Sample_B": int((qb[v_253j] > 0).sum()),
+        "Interpretation": "Whole-cell lysate detects >3x more unique human genes than paired EV preparation",
+    }
+] + [
+    {
+        "Metric_or_Gene": f"Rank: {g}",
+        "Sample_A": round(float(qb.loc[g, c_253j]), 4) if g in qb.index else 0.0,
+        "Sample_B": round(float(qb.loc[g, v_253j]), 4) if g in qb.index else 0.0,
+        "Interpretation": "EV-enriched tetraspanin/ESCRT/integrin/laminin vs cellular housekeeping",
+    }
+    for g in probe_genes_1
+])
+pair_contrast_1.columns = ["Feature", f"Whole-cell ({c_253j})", f"EV preparation ({v_253j})", "Biological_Context"]
+
+tcell_at_ids, tcell_nt_ids = tcell_conditions(tcell_info["cols8"], expected_at=4, expected_nt=4)
+tcell_marker_panel = ["HLA-A", "B2M", "CD3E", "ITGAL", "ITGB2", "GZMB", "PDCD6IP", "SDCBP", "CD81"]
+tcell_qc_df = pd.DataFrame({
+    "Run_ID": tcell_info["cols8"],
+    "Condition": ["Activated_T" if c in tcell_at_ids else "NonActivated_T" for c in tcell_info["cols8"]],
+    "Human_Genes_Detected": [int((qt8[c] > 0).sum()) for c in tcell_info["cols8"]],
+    "Markers_Detected_of_9": [int(sum((qt8.loc[g, c] > 0) if g in qt8.index else False for g in tcell_marker_panel)) for c in tcell_info["cols8"]],
+    "Mean_9Marker_Rank": [round(float(np.mean([qt8.loc[g, c] if g in qt8.index else 0.0 for g in tcell_marker_panel])), 4) for c in tcell_info["cols8"]],
+    "CD3E_Rank": [round(float(qt8.loc["CD3E", c]), 3) if "CD3E" in qt8.index else 0.0 for c in tcell_info["cols8"]],
+    "CD81_Rank": [round(float(qt8.loc["CD81", c]), 3) if "CD81" in qt8.index else 0.0 for c in tcell_info["cols8"]],
+    "GZMB_Rank": [round(float(qt8.loc["GZMB", c]), 3) if "GZMB" in qt8.index else 0.0 for c in tcell_info["cols8"]],
+})
+
+# Directly inspect embedded Parameters worksheet for FASTA database provenance
+wb_hu = openpyxl.load_workbook(paths.hu_tcell_xlsx(), read_only=True)
+hu_sheets = wb_hu.sheetnames
+hu_fasta_entries = []
+if "Parameters" in hu_sheets:
+    for row in wb_hu["Parameters"].iter_rows(max_row=220, values_only=True):
+        txt = " ".join(str(x) for x in row if x is not None)
+        if "FASTA db:" in txt or "Protein Database:" in txt:
+            hu_fasta_entries.append(txt.strip())
+wb_hu.close()
+df_raw_hu = pd.read_excel(paths.hu_tcell_xlsx(), sheet_name="Filtered", header=0).iloc[1:]
+n_pos_raw_hatexo1 = int((pd.to_numeric(df_raw_hu["hATexo1"], errors="coerce").fillna(0) > 0).sum())
+n_pos_raw_hatexo2 = int((pd.to_numeric(df_raw_hu["hATexo2"], errors="coerce").fillna(0) > 0).sum())
+print(f"PXD075986 sheets={hu_sheets}; embedded FASTA={hu_fasta_entries}; positive Filtered rows hATexo1={n_pos_raw_hatexo1}, hATexo2={n_pos_raw_hatexo2}")
+```
+
+```{r show-two-samples}
+show_tbl(py$pair_contrast_1, caption = "Table 1.7: Paired bladder whole-cell vs EV preparation rank profile in 253J.")
+show_tbl(py$tcell_qc_df, caption = "Table 1.8: Per-run detection depth and 9-marker QC screen in Hu primary human T-cell EVs (PXD075986).")
+```
+
+**What do we see?**
+
+Comparing `253J_cell_18` (`4,874` non-bovine genes) against `253J_EV_0` (`1,462` genes; Table 1.7), the EV preparation elevates within-sample percentile ranks of tetraspanin `CD81` (`0.816` vs. `0.390`) and laminin `LAMC1` (`0.947` vs. `0.764`) while maintaining `PDCD6IP` (`0.945`) and `ITGA3` (`0.897` vs. `0.942`). In `PXD075986` (`MS238258LUM_Mengying_Lyden.xlsx`; Table 1.8), direct inspection of the `Parameters` worksheet confirms `Protein Database: HUMAN_CON` / `FASTA db: HUMAN_062722.fasta`, and the 9-marker screen separates marker-negative `hATexo1` (`249` human genes, `0/9` markers) from `hATexo2`--`hATexo4` (`833`--`1,154` genes, `9/9` markers). Because `hNTexo2` (`286` genes, `3/9` markers) and `hNTexo3` (`285` genes, `4/9` markers) are also shallower than `hNTexo1`/`hNTexo4`, Report `03` evaluates all `8` runs alongside both fixed-calibration and complete-refit `7`-run analyses.
+
+---
+
+# Replicate Reproducibility, Detection Depth & Verified Donor Provenance
+
+### Rationale
+
+We verify triplicate structure and within-compartment Pearson rank reproducibility (`Table S2`/`S3`) and join `DataS4_recipient_reference_provenance.csv` directly to verify donor counts across the `14` healthy urinary bladder `CELLxGENE` Census groups.
+
+```{python replicate-and-census-provenance}
+lines_b = sorted(set(mb["line"]))
+rep_rows, depth_rows = [], []
+for l in lines_b:
+    ev_c = mb.index[(mb["line"] == l) & (mb["compartment"] == "EV")].tolist()
+    ce_c = mb.index[(mb["line"] == l) & (mb["compartment"] == "cell")].tolist()
+    if len(ev_c) != 3 or len(ce_c) != 3:
+        raise ValueError(f"Expected 3 replicates per arm for {l}; found {len(ev_c)}, {len(ce_c)}")
+    r_ev = [float(np.corrcoef(qb_allp[ev_c[i]], qb_allp[ev_c[j]])[0, 1]) for i in range(3) for j in range(i + 1, 3)]
+    r_ce = [float(np.corrcoef(qb_allp[ce_c[i]], qb_allp[ce_c[j]])[0, 1]) for i in range(3) for j in range(i + 1, 3)]
+    rep_rows.append({
+        "Cell_Line": l,
+        "EV_Mean_r": round(float(np.mean(r_ev)), 3),
+        "EV_Min_r": round(float(np.min(r_ev)), 3),
+        "Cell_Mean_r": round(float(np.mean(r_ce)), 3),
+        "Cell_Min_r": round(float(np.min(r_ce)), 3),
+    })
+    ev_d = (qb_allp[ev_c] > 0).sum()
+    ce_d = (qb_allp[ce_c] > 0).sum()
+    depth_rows.append({
+        "Cell_Line": l,
+        "EV_Mean": round(float(ev_d.mean()), 0),
+        "EV_Min": int(ev_d.min()),
+        "EV_Max": int(ev_d.max()),
+        "Cell_Mean": round(float(ce_d.mean()), 0),
+        "Cell_Min": int(ce_d.min()),
+        "Cell_Max": int(ce_d.max()),
+        "Cell_to_EV_Ratio": round(positive_ratio(ce_d.mean(), ev_d.mean(), f"{l} depth ratio"), 2),
+    })
+
+rep_df = pd.DataFrame(rep_rows)
+depth_s7_df = pd.DataFrame(depth_rows)
+
+# Verify donor provenance directly from DataS4_recipient_reference_provenance.csv
+ds4_path = os.path.join(r.RESULTS_DIR, "DataS4_recipient_reference_provenance.csv")
+ds4 = pd.read_csv(ds4_path)
+bladder_groups_df = ds4[ds4["tissue_label"] == "urinary bladder"][
+    ["group_id", "cell_type_label", "n_donors", "n_source_datasets", "n_cells_sampled", "n_cells_eligible"]
+].rename(columns={
+    "group_id": "group",
+    "cell_type_label": "cell_type",
+    "n_source_datasets": "n_datasets",
+    "n_cells_sampled": "n_sampled",
+    "n_cells_eligible": "n_total",
+}).reset_index(drop=True)
+assert (bladder_groups_df["n_donors"] == 1).all(), "Expected single-donor urinary bladder provenance in Data S4"
+
+depth_plot_df = pd.DataFrame({
+    "Line": [mb.loc[c, "line"] for c in qb_allp.columns],
+    "Compartment": ["EV preparation" if mb.loc[c, "compartment"] == "EV" else "Whole cell" for c in qb_allp.columns],
+    "Detected_Proteins": (qb_allp > 0).sum(axis=0).values,
+})
+```
+
+```{r plot-depth-and-qc, fig.width=9.5, fig.height=4.8}
+d_df <- py$depth_plot_df
+p_depth <- ggplot(d_df, aes(x = Line, y = Detected_Proteins, color = Compartment, shape = Compartment)) +
+  geom_point(size = 2.8, position = position_dodge(width = 0.35), alpha = 0.9) +
+  stat_summary(fun = mean, geom = "line", aes(group = Compartment),
+               position = position_dodge(width = 0.35), linewidth = 0.8) +
+  scale_color_manual(values = c("EV preparation" = NAVY, "Whole cell" = ORANGE)) +
+  scale_y_continuous(labels = comma, limits = c(0, 5600)) +
+  labs(title = "A. Lourenco bladder protein detection depth per replicate",
+       x = "Bladder carcinoma cell line", y = "Detected proteins (pre-serum mask)", color = NULL, shape = NULL) +
+  theme_report()
+
+rep_r <- py$rep_df |>
+  select(Cell_Line, EV_Mean_r, Cell_Mean_r) |>
+  pivot_longer(cols = c("EV_Mean_r", "Cell_Mean_r"), names_to = "Compartment", values_to = "Mean_r") |>
+  mutate(Compartment = recode(Compartment, "EV_Mean_r" = "EV preparation", "Cell_Mean_r" = "Whole cell"))
+
+p_rep <- ggplot(rep_r, aes(x = Cell_Line, y = Mean_r, fill = Compartment)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.62) +
+  scale_fill_manual(values = c("EV preparation" = NAVY, "Whole cell" = ORANGE)) +
+  coord_cartesian(ylim = c(0.7, 1.0)) +
+  labs(title = "B. Within-line triplicate rank agreement (Pearson r)",
+       x = "Bladder carcinoma cell line", y = "Mean pairwise Pearson r", fill = NULL) +
+  theme_report()
+
+p_depth + p_rep
+```
+
+```{r show-depth-rep-tables}
+show_tbl(py$depth_s7_df, caption = "Table 1.9: Detected proteins per compartment and cell-to-EV depth ratio across bladder lines (matches Table S7).")
+show_tbl(py$rep_df, caption = "Table 1.10: Within-line triplicate Pearson rank correlations (matches Table S3).")
+show_tbl(py$bladder_groups_df, caption = "Table 1.11: Verified donor and dataset counts for all 14 healthy urinary bladder groups from Data S4.")
+```
+
+**What do we see?**
+
+Before bovine-serum homolog exclusion (Table 1.9), Lourenço whole-cell lysates quantify a grand mean of `4,988` human gene entries per run versus `2,012` in EV preparations (`2.48`-fold deeper overall, `2.02`--`3.19` across lines), with strong within-line triplicate rank correlations (`0.833`--`0.901` in EV preparations and `0.974`--`0.981` in whole cells; Table 1.10). Joining `DataS4_recipient_reference_provenance.csv` directly (Table 1.11) confirms `n_donors = 1` and `n_datasets = 1` across all `14` healthy `urinary bladder` Census groups (`29,498` total cells capped at `300` per group).
+
+**Modeling safeguards carried forward:**
+
+1. Enforce the source `Found in Sample == High` ($\ge 2$ PSMs) and `3/3` replicate-completeness rule on `PXD071837`, alongside labeled baseline-filter sensitivity checks (Report `02`).
+2. Apply the `642`-symbol bovine-serum homolog exclusion mask and retain full-proteome sensitivity tables side by side (Reports `02` and `05`).
+3. Evaluate `20`-draw whole-cell depth thinning and `820` co-detected common genes explicitly (Report `04`).
+4. Report all `8` Hu T-cell EV runs alongside both fixed-calibration and complete-refit `7`-run analyses (Report `03`).
+5. Anchor primary inferences on the `656`-category pan-tissue healthy reference (`2,113` groups across `30` tissues, median `17` donors/group) rather than single-donor bladder groups alone. Proceed to [02_paired_compartment_divergence.html](02_paired_compartment_divergence.html).

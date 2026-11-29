@@ -1,0 +1,421 @@
+---
+title: "03. Tumor vs Non-Tumor EVs, Aligned LUAD TME & Primary Human T-Cell EVs"
+subtitle: "Hoshino Multi-Tumor vs Non-Tumor OLS, Aligned LUAD TME Models & Surgical Explants (PXD018301), and Hu T-Cell EVs (PXD075986)"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  Sys.setenv(RETICULATE_PYTHON = "/usr/bin/python3")
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.4,
+  fig.height = 5.2,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(forcats)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.5),
+      plot.subtitle    = element_text(color = "#4A5A64", size = base_size - 0.5),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+REPORTS_DIR <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(file.path(REPORTS_DIR, ".."), mustWork = TRUE)
+DATA_CACHE  <- Sys.getenv("DATA_CACHE", Sys.getenv("EV_DATA_DIR", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+CODE_ROOT   <- normalizePath(Sys.getenv("EV_CODE_ROOT", PACKAGE_DIR), mustWork = FALSE)
+
+find_fig <- function(fname, required = TRUE) {
+  cands <- c(
+    file.path(FIGURES_DIR, "wave1", "png", fname),
+    file.path(FIGURES_DIR, "wave1", fname),
+    file.path(FIGURES_DIR, "png", fname),
+    file.path(FIGURES_DIR, fname)
+  )
+  hit <- cands[file.exists(cands)][1]
+  if (is.na(hit) || !nzchar(hit)) {
+    msg <- paste("Figure is not available:", fname, "under", FIGURES_DIR)
+    if (required) stop(msg) else warning(msg)
+    return(NULL)
+  }
+  normalizePath(hit, mustWork = TRUE)
+}
+```
+
+> **Report Series Navigation:** [00. Index](00_index.html) | [01. Data Loading & QC](01_data_loading_and_qc.html) | [02. Paired Divergence](02_paired_compartment_divergence.html) | **03. Tumor Myeloid & T-Cell EVs** | [04. Depth, Topology & Nulls](04_depth_topology_and_nulls.html) | [05. Serum & Core-EV Confounders](05_serum_core_ev_confounders.html)
+
+# Comparator Shift 1: Tumor EVs vs. Non-Tumor EVs Across Healthy and Lung-TME Atlases (`PXD018301`)
+
+### Rationale
+
+Here the biological comparator shifts from EV-versus-parent-cell lysates to **tumor-derived EV preparations versus non-tumor EV preparations**. On the `656`-category healthy Census reference, we compare `56` distinct tumor EV lines (`16` core epithelial carcinomas) against `11` non-tumor sender profiles using score-level OLS adjusted for core-EV marker enrichment (`10` non-bovine canonical markers), and also verify collapsing repeated non-tumor donor prefixes (`N253_*`, `N274_*`) into `8` distinct non-tumor sources. On the `47` primary lung-adenocarcinoma (`LUAD`) TME cell types (`7` NSCLC lines vs. `11` non-tumor EVs), we report **both** the unadjusted two-sample $t$-test and the aligned core-EV-marker-adjusted OLS model side by side (`Data S7b`), alongside within-patient paired comparisons across `14` serum-free surgical lung-adenocarcinoma versus adjacent-normal explants (`Data S8`).
+
+```{python hoshino-tme-explants}
+import os
+import sys
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+sys.path.insert(0, os.path.abspath(r.CODE_ROOT))
+from src.report_utils import (
+    bh_preserve_family,
+    checked_ols_group_contrast,
+    configure_code_root,
+    positive_ratio,
+    tcell_conditions,
+    validate_annotation,
+    validate_numeric_matrix,
+)
+import warnings
+warnings.filterwarnings("ignore")
+_ = configure_code_root(r.CODE_ROOT)
+from src import evtropism as et
+from src.paths import ProjectPaths
+
+paths = ProjectPaths.from_env(
+    data_dir=r.DATA_CACHE,
+    results_dir=r.RESULTS_DIR,
+    figures_dir=r.FIGURES_DIR,
+)
+
+ref_all, gm_all = et.reference(paths, healthy=False)
+gm_h = gm_all[gm_all["disease"] == "normal"]
+ref_h = ref_all[gm_h.index]
+gm_tme = gm_all[gm_all["disease"] != "normal"]
+ref_tme = ref_all[gm_tme.index]
+gm_luad = gm_all[(gm_all["disease"] == "lung adenocarcinoma") & (gm_all["tissue"] == "lung")]
+ref_luad = ref_all[gm_luad.index]
+lr_all = et.load_pairs(paths, "all")
+bovine = et.bovine_set(paths)
+
+ev_hosh, hosh_meta = et.load_hoshino_cell_lines(paths)
+ann_hosh = pd.read_csv(paths.hoshino_sender_annotation()).set_index("deposit_label")
+validate_annotation(ann_hosh, ["class", "confidence", "cell_line", "tumor_type", "tissue_of_origin"], "Hoshino sender annotation")
+TUM59 = [s for s in ev_hosh.columns if s in ann_hosh.index and ann_hosh.loc[s, "class"] == "tumor" and ann_hosh.loc[s, "confidence"] in ("high", "medium")]
+LUAD7 = [s for s in ev_hosh.columns if s in ann_hosh.index and "lung" in str(ann_hosh.loc[s, "tumor_type"]).lower() and ann_hosh.loc[s, "class"] == "tumor" and ann_hosh.loc[s, "confidence"] == "high"]
+
+TUM16 = [
+    "H1975", "H358", "H2228", "H1650", "H292", "Pc9", "BXPC3pacreatic", "HPAF2pacreatic",
+    "AsPc1", "MiaPaca2", "PANC1", "HT29", "SW620", "MDA_parental", "MDA-MB-468", "SKBr-3",
+]
+NOR11 = [
+    "WI38", "LP9", "HEK_WT", "N253_MEP", "N255_MEP", "N274_MEP", "N253_LEP",
+    "N253_fibroblast", "N274_fibroblast", "HLIEC", "LEP",
+]
+
+q_hosh_bov = ev_hosh.drop(index=[g for g in bovine if g in ev_hosh.index])
+core_10 = [c for c in et.CORE_EV_MARKERS if c in q_hosh_bov.index]
+core_s10 = q_hosh_bov.loc[core_10].mean(axis=0)
+Z_h, pairs_hosh = et.score_groups(q_hosh_bov, ref_h, lr_all, "Z")
+Zh_cat = et.to_categories(Z_h, gm_h)
+
+tum56_df = Zh_cat.loc[TUM59].groupby(ann_hosh.loc[TUM59, "cell_line"]).mean()
+core_tum56 = core_s10.loc[TUM59].groupby(ann_hosh.loc[TUM59, "cell_line"]).mean()
+nor_donor_ids = pd.Series({s: (s.split("_")[0] if s.startswith(("N253_", "N255_", "N274_")) else s) for s in NOR11})
+nor8_df = Zh_cat.loc[NOR11].groupby(nor_donor_ids.values).mean()
+core_nor8 = core_s10.loc[NOR11].groupby(nor_donor_ids.values).mean()
+
+adj56, t56, p56 = checked_ols_group_contrast(tum56_df, core_tum56, Zh_cat.loc[NOR11], core_s10.loc[NOR11])
+adj16, t16, p16 = checked_ols_group_contrast(Zh_cat.loc[TUM16], core_s10.loc[TUM16], Zh_cat.loc[NOR11], core_s10.loc[NOR11])
+adj56_n8, _, p56_n8 = checked_ols_group_contrast(tum56_df, core_tum56, nor8_df, core_nor8)
+
+d7_df = pd.DataFrame([{
+    "Recipient": ct, "Lineage": et.lineage(ct),
+    "Tum56_Z": float(tum56_df[ct].mean()), "NonTum11_Z": float(Zh_cat.loc[NOR11, ct].mean()),
+    "Adj_dZ_56vs11": float(adj56[i]), "p_56vs11": float(p56[i]),
+    "Adj_dZ_56vs8_Sources": float(adj56_n8[i]), "p_56vs8_Sources": float(p56_n8[i]),
+    "Adj_dZ_16vs11": float(adj16[i]), "p_16vs11": float(p16[i]),
+} for i, ct in enumerate(Zh_cat.columns)])
+d7_df["bonf_56"] = np.minimum(1.0, d7_df["p_56vs11"] * len(d7_df))
+
+key_healthy = [
+    "central nervous system macrophage", "microglial cell", "Kupffer cell",
+    "macrophage", "neutrophil", "endothelial cell of lymphatic vessel", "endothelial cell",
+    "blood vessel endothelial cell", "fibroblast",
+]
+d7_key = d7_df.set_index("Recipient").loc[key_healthy].reset_index()
+
+Ztme_df, _ = et.score_groups(q_hosh_bov, ref_tme, lr_all, "Z")
+Ztme_luad = Ztme_df[gm_luad.index].T.groupby(gm_luad["cell_type"]).mean().T
+adj_luad, _, p_luad_adj = checked_ols_group_contrast(
+    Ztme_luad.loc[LUAD7], core_s10.loc[LUAD7], Ztme_luad.loc[NOR11], core_s10.loc[NOR11]
+)
+d7b_rows = []
+for i, ct in enumerate(Ztme_luad.columns):
+    tv, pv = stats.ttest_ind(Ztme_luad.loc[LUAD7, ct], Ztme_luad.loc[NOR11, ct], equal_var=True)
+    d7b_rows.append({
+        "TME_Cell_Type": ct, "Lineage": et.lineage(ct),
+        "NSCLC7_Z": float(Ztme_luad.loc[LUAD7, ct].mean()),
+        "NonTum11_Z": float(Ztme_luad.loc[NOR11, ct].mean()),
+        "Unadj_Delta_Z": float(Ztme_luad.loc[LUAD7, ct].mean() - Ztme_luad.loc[NOR11, ct].mean()),
+        "p_unadj": float(pv),
+        "CoreAdj_Delta_Z": float(adj_luad[i]),
+        "p_core_adj": float(p_luad_adj[i]),
+    })
+d7b_df = pd.DataFrame(d7b_rows)
+d7b_df["q_unadj"] = bh_preserve_family(d7b_df["p_unadj"].values)
+d7b_df["q_core_adj"] = bh_preserve_family(d7b_df["p_core_adj"].values)
+rho_luad_align = float(stats.spearmanr(d7b_df["Unadj_Delta_Z"], d7b_df["CoreAdj_Delta_Z"]).statistic)
+d7b_top = pd.concat([
+    d7b_df.sort_values("Unadj_Delta_Z", ascending=False).head(6),
+    d7b_df.sort_values("Unadj_Delta_Z", ascending=True).head(4),
+])
+
+qh_luca, exp_meta = et.load_hoshino_explants(paths, exclude_bovine=True)
+if exp_meta["patient"].duplicated().any():
+    raise ValueError("Explant patient list contains duplicates")
+S_ex, _ = et.score_groups(qh_luca, ref_luad, lr_all, "S")
+S_ex_cat = S_ex.T.groupby(gm_luad["cell_type"]).mean().T
+ex_rows = []
+for ct in S_ex_cat.columns:
+    vt = np.array([S_ex_cat.loc[f"{p}_T", ct] for p in exp_meta["patient"]])
+    vn = np.array([S_ex_cat.loc[f"{p}_AN", ct] for p in exp_meta["patient"]])
+    d = vt - vn
+    sd = float(d.std(ddof=1))
+    pv = float(stats.ttest_1samp(d, 0.0).pvalue) if sd > 0 else np.nan
+    ex_rows.append({
+        "TME_Cell_Type": ct, "Lineage": et.lineage(ct),
+        "Mean_Delta_S": float(d.mean()),
+        "Cohen_dz": float(d.mean() / sd) if sd > 0 else np.nan,
+        "Patients_GT0": f"{int((d > 0).sum())}/{len(d)}",
+        "p_raw": pv, "Test_Status": "estimated" if sd > 0 else "zero contrast variance",
+    })
+ex_df = pd.DataFrame(ex_rows)
+ex_df["p_bh"] = bh_preserve_family(ex_df["p_raw"].values)
+ex_top = pd.concat([
+    ex_df.sort_values("Cohen_dz", ascending=False).head(5),
+    ex_df.sort_values("Cohen_dz", ascending=True).head(5),
+])
+print(f"LUAD TME unadjusted vs core-EV-adjusted rho={rho_luad_align:.4f}; Explant min BH q={np.nanmin(ex_df['p_bh']):.3f}")
+```
+
+```{r plot-hoshino-tme, fig.width=10.0, fig.height=4.9}
+k_df <- py$d7_key |> mutate(Recipient = fct_reorder(Recipient, Adj_dZ_56vs11))
+p_h56 <- ggplot(k_df, aes(x = Recipient, y = Adj_dZ_56vs11, fill = Adj_dZ_56vs11 > 0)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = GRAY) +
+  geom_col(width = 0.65) +
+  coord_flip() +
+  scale_fill_manual(values = c("TRUE" = NAVY, "FALSE" = ORANGE), guide = "none") +
+  labs(title = "A. 56 tumor vs 11 non-tumor EVs (core-EV OLS)",
+       x = NULL, y = "Adjusted delta Z") +
+  theme_report()
+
+e_df <- py$ex_top |> mutate(TME_Cell_Type = fct_reorder(TME_Cell_Type, Cohen_dz))
+p_ex <- ggplot(e_df, aes(x = TME_Cell_Type, y = Cohen_dz, fill = Cohen_dz > 0)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = GRAY) +
+  geom_col(width = 0.65) +
+  coord_flip() +
+  scale_fill_manual(values = c("TRUE" = TEAL, "FALSE" = ORANGE), guide = "none") +
+  labs(title = "B. Serum-free LUAD surgical explants (n=14, exploratory)",
+       x = NULL, y = "Paired Cohen's d_z (S)") +
+  theme_report()
+
+p_h56 + p_ex
+```
+
+```{r show-hoshino-tables}
+show_tbl(py$d7_key, caption = "Table 3.1: Core-EV-marker-adjusted multi-tumor (56 & 16 lines) vs non-tumor EVs (11 profiles and 8 donor-collapsed sources; matches Table S15 top).")
+show_tbl(py$d7b_top, caption = "Table 3.2: Seven NSCLC EV lines vs 11 non-tumor senders on 47 LUAD TME categories under both unadjusted t-test and core-EV-marker-adjusted OLS (matches Table S15 middle).")
+show_tbl(py$ex_top, caption = "Table 3.3: Exploratory paired within-patient serum-free LUAD surgical explants across 47 lung-tissue TME categories (matches Table S15 bottom).")
+```
+
+**What do we see?**
+
+Switching the comparator from parent cells to non-tumor EVs reverses endothelial polarity and highlights myeloid/immune shifts (Tables 3.1--3.3):
+
+- **Healthy tissue atlas (`56` tumor lines vs. `11` non-tumor EV profiles / `8` distinct non-tumor sources):** Tumor EVs gain Bonferroni-significant compatibility toward `central nervous system macrophage` (`+3.07` adjusted $\Delta Z$, $p = 5.4 \times 10^{-7}$; `+2.89`, $p = 2.1 \times 10^{-5}$ across `8` donor-collapsed sources, overall $\rho = +0.994$), `Kupffer cell` (`+2.10`), and `microglial cell` (`+2.04`), while `endothelial cell of lymphatic vessel` (`-2.21`) and `endothelial cell` (`-1.40`) score lower than non-tumor EVs.
+- **Aligned LUAD TME comparison (`7` NSCLC vs. `11` non-tumor EVs across `47` lung-tissue LUAD cell types):** Unadjusted two-sample $t$-tests identify `26/47` categories at nominal 5% BH (`natural killer cell` `+7.39`, `CD8-positive, alpha-beta T cell` `+6.72`, `conventional dendritic cell` `+4.03`, `regulatory T cell` `+3.31`, `endothelial cell of lymphatic vessel` `-2.12`). Aligning to the core-EV-marker-adjusted OLS model ($\mathrm{df} = 15$) preserves effect ordering across all `47` categories ($\rho = +0.953$, `95.7%` sign agreement: NK `+6.74` [$p = 0.047$], cDC `+5.95` [$p = 0.0092, q = 0.067$], Treg `+3.44` [$p = 0.016$], lymphatic endothelium `-1.92` [$p = 0.0016, q = 0.043$]), with `2/47` passing BH 5% at $n = 18$.
+- **Paired serum-free surgical lung explants (`14` LUAD vs. adjacent-normal pairs):** Across `47` LUAD TME cell types (minimum BH $q = 0.332$ at $n = 14$; Table 3.3), exploratory within-patient paired contrasts rank `elicited macrophage` highest ($d_z = +0.642$, `12/14` patients, nominal $p = 0.032$), alongside `B cell` (`+0.583`) and `conventional dendritic cell` (`+0.573`, `12/14`).
+
+---
+
+# Comparator Shift 2: Primary Human T-Cell EVs Across Fixed-7, Refit-7, and 8-Run Calibrations (`PXD075986`)
+
+### Rationale
+
+Here we evaluate two comparisons for primary human T-cell EVs from Hu et al. (`PXD075986`): (1) a cross-study comparison of T-cell EVs against `52` solid-tumor EV cell lines (`55` profiles) in the combined Hoshino/Hu panel, and (2) a within-study comparison of anti-CD3/CD28+IL-2 **activated (`hATexo`) versus non-activated (`hNTexo`) T-cell EVs**. We report **all three calibration specifications** side by side: fixed `116`-profile calibration (`7` marker-positive runs), complete `115`-profile refit (`hATexo1` excluded before interaction eligibility and sender standardization), and all `8` runs.
+
+```{python hu-tcell-evs}
+qt8, tcell_info = et.load_hu_tcell_ev(paths)
+cols8, cols7 = tcell_info["cols8"], tcell_info["cols7"]
+at4_ids, nt4_all_ids = tcell_conditions(cols8, expected_at=4, expected_nt=4)
+at3_ids, nt4_ids = tcell_conditions(cols7, expected_at=3, expected_nt=4)
+if not set(cols7).issubset(cols8) or nt4_ids != nt4_all_ids:
+    raise ValueError("Unexpected seven-run eligibility set")
+
+solid_tum55 = [
+    s for s in ev_hosh.columns
+    if s in ann_hosh.index and ann_hosh.loc[s, "class"] == "tumor"
+    and ann_hosh.loc[s, "confidence"] in ("high", "medium")
+    and ann_hosh.loc[s, "tissue_of_origin"] != "blood"
+]
+
+all_genes_tc8 = sorted((set(ev_hosh.index) | set(qt8.index)) - bovine)
+comb_tc8 = pd.DataFrame(0.0, index=all_genes_tc8, columns=list(ev_hosh.columns) + cols8)
+comb_tc8.loc[ev_hosh.index.intersection(all_genes_tc8), ev_hosh.columns] = ev_hosh.loc[ev_hosh.index.intersection(all_genes_tc8)]
+comb_tc8.loc[qt8.index.intersection(all_genes_tc8), cols8] = qt8.loc[qt8.index.intersection(all_genes_tc8)]
+validate_numeric_matrix(comb_tc8, "Combined 116-profile Hoshino/Hu rank panel", ranks=True)
+
+qt7_pos = qt8[cols7]
+qt7_pos = qt7_pos[(qt7_pos > 0).any(axis=1)]
+all_genes_tc7 = sorted((set(ev_hosh.index) | set(qt7_pos.index)) - bovine)
+comb_tc7 = pd.DataFrame(0.0, index=all_genes_tc7, columns=list(ev_hosh.columns) + cols7)
+comb_tc7.loc[ev_hosh.index.intersection(all_genes_tc7), ev_hosh.columns] = ev_hosh.loc[ev_hosh.index.intersection(all_genes_tc7)]
+comb_tc7.loc[qt7_pos.index.intersection(all_genes_tc7), cols7] = qt7_pos.loc[qt7_pos.index.intersection(all_genes_tc7)]
+validate_numeric_matrix(comb_tc7, "Refit 115-profile Hoshino/Hu rank panel", ranks=True)
+
+tc_summary_rows = []
+for mode in ("dock", "signal"):
+    L_m, R_m, pairs_m = et.build(comb_tc8, ref_h, lr_all, mode)
+    Z_m, _ = et.exact_z(et.zs(L_m), et.zs(R_m))
+    Zm_cat = et.to_categories(pd.DataFrame(Z_m, index=comb_tc8.columns, columns=ref_h.columns), gm_h)
+    L_nn, R_nn, _ = et.build_nonneg(comb_tc8, ref_h, lr_all, mode)
+    A_m, _ = et.engagement_nonneg(L_nn, R_nn)
+    Am_cat = et.to_categories(pd.DataFrame(A_m, index=comb_tc8.columns, columns=ref_h.columns), gm_h)
+
+    L_r7, R_r7, pairs_r7 = et.build(comb_tc7, ref_h, lr_all, mode)
+    Z_r7, _ = et.exact_z(et.zs(L_r7), et.zs(R_r7))
+    Zr7_cat = et.to_categories(pd.DataFrame(Z_r7, index=comb_tc7.columns, columns=ref_h.columns), gm_h)
+
+    Z_sol52 = Zm_cat.loc[solid_tum55].groupby(ann_hosh.loc[solid_tum55, "cell_line"]).mean()
+    Zr7_sol52 = Zr7_cat.loc[solid_tum55].groupby(ann_hosh.loc[solid_tum55, "cell_line"]).mean()
+
+    cats_check = [
+        "conventional dendritic cell", "dendritic cell", "plasmacytoid dendritic cell",
+        "B cell", "macrophage", "classical monocyte", "fibroblast",
+        "endothelial cell of lymphatic vessel", "CD8-positive, alpha-beta T cell",
+        "CD4-positive, alpha-beta T cell", "natural killer cell",
+    ]
+    for ct in cats_check:
+        v7, vr7, v8, vs = Zm_cat.loc[cols7, ct].values, Zr7_cat.loc[cols7, ct].values, Zm_cat.loc[cols8, ct].values, Z_sol52[ct].values
+        _, p7 = stats.ttest_ind(v7, vs, equal_var=False)
+        _, pr7 = stats.ttest_ind(vr7, Zr7_sol52[ct].values, equal_var=False)
+        _, p8 = stats.ttest_ind(v8, vs, equal_var=False)
+        at3, nt4 = Zm_cat.loc[at3_ids, ct].values, Zm_cat.loc[nt4_ids, ct].values
+        at3_r, nt4_r = Zr7_cat.loc[at3_ids, ct].values, Zr7_cat.loc[nt4_ids, ct].values
+        at4 = Zm_cat.loc[at4_ids, ct].values
+        _, p_at7 = stats.ttest_ind(at3, nt4, equal_var=False)
+        _, p_at7_r = stats.ttest_ind(at3_r, nt4_r, equal_var=False)
+        _, p_at8 = stats.ttest_ind(at4, nt4, equal_var=False)
+        a_at3, a_at4, a_nt4 = Am_cat.loc[at3_ids, ct].values, Am_cat.loc[at4_ids, ct].values, Am_cat.loc[nt4_ids, ct].values
+        _, p_a7 = stats.ttest_ind(a_at3, a_nt4, equal_var=False)
+        _, p_a8 = stats.ttest_ind(a_at4, a_nt4, equal_var=False)
+        tc_summary_rows.append({
+            "Mode": mode, "Recipient": ct,
+            "Z7_Fixed": round(float(v7.mean()), 2), "Z7_Refit": round(float(vr7.mean()), 2), "Z8_All": round(float(v8.mean()), 2),
+            "Z_Tum52": round(float(vs.mean()), 2), "p_vsTum_7": float(p7), "p_vsTum_8": float(p8),
+            "AT_minus_NT_Z7": round(float(at3.mean() - nt4.mean()), 2), "p_AT_NT_Z7": float(p_at7),
+            "AT_minus_NT_Z7_Refit": round(float(at3_r.mean() - nt4_r.mean()), 2), "p_AT_NT_Z7_Refit": float(p_at7_r),
+            "AT_minus_NT_Z8": round(float(at4.mean() - nt4.mean()), 2), "p_AT_NT_Z8": float(p_at8),
+            "A_Fold_7": round(positive_ratio(a_at3.mean(), a_nt4.mean(), f"{mode} {ct} A7"), 2), "p_A7": float(p_a7),
+            "A_Fold_8": round(positive_ratio(a_at4.mean(), a_nt4.mean(), f"{mode} {ct} A8"), 2), "p_A8": float(p_a8),
+        })
+tc_tbl = pd.DataFrame(tc_summary_rows)
+
+cargo_df = pd.read_csv(os.path.join(r.RESULTS_DIR, "pxd075986_tcell_ev_cargo_ranks.csv"))
+drv_dock_all = pd.read_csv(os.path.join(r.RESULTS_DIR, "pxd075986_drivers_dock.csv"))
+drv_dock = pd.concat([
+    drv_dock_all.head(6),
+    drv_dock_all[drv_dock_all["pathway"].isin(["CD86", "ICOS", "ICAM"]) | drv_dock_all["pair"].str.contains("CD28|ICOS|ITGAL")].head(6),
+]).drop_duplicates("pair")
+drv_sig = pd.read_csv(os.path.join(r.RESULTS_DIR, "pxd075986_drivers_signal.csv")).head(8)
+```
+
+```{r show-tcell-tables}
+show_tbl(py$tc_tbl |> filter(Mode == "dock"), caption = "Table 3.4: Primary human T-cell EV receptor-docking compatibility across fixed-7, complete-refit-7, and all-8-run analyses (matches Table S16).")
+show_tbl(py$tc_tbl |> filter(Mode == "signal"), caption = "Table 3.5: Primary human T-cell EV ligand-signaling compatibility across fixed-7, complete-refit-7, and all-8-run analyses (matches Table S16).")
+show_tbl(py$cargo_df |> filter(gene %in% c("GZMB", "CD2", "ITGAL", "ITGB2", "ICAM1", "B2M", "CD3E", "HLA-A")),
+         caption = "Table 3.6: Within-sample abundance ranks for cytolytic, adhesion, and synapse proteins across T-cell activation states.")
+show_tbl(py$drv_dock, caption = "Table 3.7: Leading receptor-docking pairs toward antigen-presenting cells in activated vs non-activated T-cell EVs.")
+show_tbl(py$drv_sig, caption = "Table 3.8: Leading ligand-signaling pairs toward antigen-presenting cells in activated vs non-activated T-cell EVs.")
+```
+
+---
+
+# Manuscript Figures 5 & 6
+
+```{r embed-fig5-fig6, out.width="92%", fig.cap="Publication Figures 5 and 6 generated directly from the analysis pipeline."}
+f5 <- find_fig("fig5_tumor_myeloid_tme.png")
+f6 <- find_fig("fig6_primary_human_tcell_ev.png")
+imgs <- c(f5, f6)
+imgs <- imgs[!is.null(imgs) & file.exists(imgs)]
+if (length(imgs) > 0) knitr::include_graphics(imgs)
+```
+
+**What do we see?**
+
+Tables 3.4--3.8 resolve both the score-unit and calibration-exclusion properties of the Hu primary human T-cell EV module (`PXD075986`):
+
+- **Identical fixed-calibration and complete-refit 7-run results (`750` dock pairs, `819` signal pairs):** Excluding shallow marker-negative `hATexo1` before interaction eligibility and sender standardization (`115`-profile refit) retains the exact same `750` docking and `819` signaling pairs as the `116`-profile calibration ($\rho = 0.99999$ across all `656` categories): `conventional dendritic cell` (`cDC`) docking mean $Z = +6.60$ vs. `-0.14` across `52` solid-tumor EV lines (Welch $p = 0.014$, ranking `17/656` overall), and `+5.95` ($p = 0.012$) across all `8` runs.
+- **Activated-versus-non-activated contrast units and 8-run sensitivity:** Across the `7` marker-positive runs (`fixed` and `complete refit`), activated T-cell EVs average $Z = +10.72$ on cDCs versus $+3.51$ for non-activated T-cell EVs—an activation contrast of **`+7.21 Z units`** (nominal Welch $p = 0.049$), paired with a `3.69`-fold increase in uncentered docking availability $A$ ($p = 0.037$). Retaining shallow marker-negative `hATexo1` in the `8`-run sensitivity yields an activated mean of $+8.39$ vs. $+3.51$ (`+4.88 Z units`, Welch $p = 0.20$; `2.76`-fold $A$, $p = 0.19$).
+
+**Next step:**
+
+Proceed to [04_depth_topology_and_nulls.html](04_depth_topology_and_nulls.html) to examine detection-depth thinning, within-class receptor-slot permutation nulls, membrane annotations, and additive ligand decomposition.

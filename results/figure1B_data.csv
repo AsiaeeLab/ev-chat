@@ -1,0 +1,37 @@
+recipient_category,sample_id,cell_line,sample_type,score_specificity
+epithelial cell of lower respiratory tract,253J_EV_0,253J,EV preparation,0.1035744864994479
+epithelial cell of lower respiratory tract,253J_EV_1,253J,EV preparation,0.20576536129892853
+epithelial cell of lower respiratory tract,253J_EV_2,253J,EV preparation,0.17022087350766446
+epithelial cell of lower respiratory tract,J82_EV_3,J82,EV preparation,-0.21363108767951244
+epithelial cell of lower respiratory tract,J82_EV_4,J82,EV preparation,-0.25250581745053413
+epithelial cell of lower respiratory tract,J82_EV_5,J82,EV preparation,-0.29963622341011664
+epithelial cell of lower respiratory tract,RT112_EV_6,RT112,EV preparation,0.22848962413974583
+epithelial cell of lower respiratory tract,RT112_EV_7,RT112,EV preparation,0.19274376318258435
+epithelial cell of lower respiratory tract,RT112_EV_8,RT112,EV preparation,0.21749119924340032
+epithelial cell of lower respiratory tract,SW780_EV_9,SW780,EV preparation,0.11377740233518052
+epithelial cell of lower respiratory tract,SW780_EV_10,SW780,EV preparation,0.09234195800542411
+epithelial cell of lower respiratory tract,SW780_EV_11,SW780,EV preparation,0.0975849823999635
+epithelial cell of lower respiratory tract,T24_EV_12,T24,EV preparation,0.1887875952697362
+epithelial cell of lower respiratory tract,T24_EV_13,T24,EV preparation,0.1938547973421878
+epithelial cell of lower respiratory tract,T24_EV_14,T24,EV preparation,0.2200530325093477
+epithelial cell of lower respiratory tract,UMUC3_EV_15,UMUC3,EV preparation,0.1907576877044317
+epithelial cell of lower respiratory tract,UMUC3_EV_16,UMUC3,EV preparation,0.15157642077549838
+epithelial cell of lower respiratory tract,UMUC3_EV_17,UMUC3,EV preparation,0.20011223760217378
+epithelial cell of lower respiratory tract,253J_cell_18,253J,whole-cell,-0.07701032146144726
+epithelial cell of lower respiratory tract,253J_cell_19,253J,whole-cell,-0.0715874317614289
+epithelial cell of lower respiratory tract,253J_cell_20,253J,whole-cell,-0.042533540066354014
+epithelial cell of lower respiratory tract,J82_cell_21,J82,whole-cell,-0.1316670726097251
+epithelial cell of lower respiratory tract,J82_cell_22,J82,whole-cell,-0.20666654045251853
+epithelial cell of lower respiratory tract,J82_cell_23,J82,whole-cell,-0.13701079964703
+epithelial cell of lower respiratory tract,RT112_cell_24,RT112,whole-cell,-0.014510522661617564
+epithelial cell of lower respiratory tract,RT112_cell_25,RT112,whole-cell,0.016200448816309887
+epithelial cell of lower respiratory tract,RT112_cell_26,RT112,whole-cell,0.006078626943307075
+epithelial cell of lower respiratory tract,SW780_cell_27,SW780,whole-cell,-0.0885364745371815
+epithelial cell of lower respiratory tract,SW780_cell_28,SW780,whole-cell,-0.06597194308678134
+epithelial cell of lower respiratory tract,SW780_cell_29,SW780,whole-cell,-0.10684909508095419
+epithelial cell of lower respiratory tract,T24_cell_30,T24,whole-cell,-0.1275672298653605
+epithelial cell of lower respiratory tract,T24_cell_31,T24,whole-cell,-0.11237486141707631
+epithelial cell of lower respiratory tract,T24_cell_32,T24,whole-cell,-0.1549138049551524
+epithelial cell of lower respiratory tract,UMUC3_cell_33,UMUC3,whole-cell,-0.14005312677989323
+epithelial cell of lower respiratory tract,UMUC3_cell_34,UMUC3,whole-cell,-0.2021456010950704
+epithelial cell of lower respiratory tract,UMUC3_cell_35,UMUC3,whole-cell,-0.14423900355763664
