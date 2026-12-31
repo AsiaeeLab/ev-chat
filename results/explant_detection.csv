@@ -1,0 +1,7 @@
+gene,group,detected,preparations,mean_rank,positive_samples
+PVR,tumor,0,14,0.0,
+PVR,adjacent normal,0,14,0.0,
+NECTIN2,tumor,0,14,0.0,
+NECTIN2,adjacent normal,0,14,0.0,
+COMP,tumor,1,14,0.035308240943436195,LuCa_58_T
+COMP,adjacent normal,0,14,0.0,

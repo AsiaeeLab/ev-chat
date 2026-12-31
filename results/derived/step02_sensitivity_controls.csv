@@ -1,8 +1,0 @@
-Analysis,Score,Interactions,Categories_BH5,Median_Abs_Delta,Unfiltered_PSM
-All detected proteins,Standardized Z,638,458,5.31,-
-Bovine-reference exclusion,Standardized Z,455,478,4.83,498
-Common detected genes,Standardized Z,24,418,4.4,-
-Depth thinning (20 draws),Standardized Z,430--455,306--435 (med 390),2.58,-
-Bovine-reference exclusion,Specificity S,455,447,4.51,-
-Membrane-anchored ligands,Standardized Z,144,308,3.51,-
-Membrane-anchored ligands,Specificity S,144,364,3.17,-

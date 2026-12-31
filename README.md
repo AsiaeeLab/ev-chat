@@ -3,12 +3,13 @@
 Reproducible analysis and figure-generation archive for:
 
 **Mapping Extracellular Vesicle Communication Across Human Single-Cell Atlases with EVChat**  
-Amir Asiaee$^{1,*}$, James P. Long$^{2}$, and Heather H. Pua$^{3,\dagger}$  
-$^{1}$Department of Biostatistics, Vanderbilt University Medical Center, Nashville, TN, USA  
-$^{2}$Department of Biostatistics, The University of Texas MD Anderson Cancer Center, Houston, TX, USA  
-$^{3}$Department of Pathology, Microbiology and Immunology, Vanderbilt University Medical Center, Nashville, TN, USA  
-$^*$Correspondence: `amir.asiaeetaheri@vumc.org`  
-$^\dagger$Senior author.
+Amir Asiaee<sup>1,*</sup>, James P. Long<sup>2</sup>, and Heather H. Pua<sup>3,4,†</sup>  
+<sup>1</sup>Department of Biostatistics, Vanderbilt University Medical Center, Nashville, TN, USA  
+<sup>2</sup>Department of Biostatistics, The University of Texas MD Anderson Cancer Center, Houston, TX, USA  
+<sup>3</sup>Department of Pathology, Microbiology and Immunology, Vanderbilt University Medical Center, Nashville, TN, USA  
+<sup>4</sup>Center for Extracellular Vesicle Research, Vanderbilt University Medical Center, Nashville, TN, USA  
+<sup>*</sup>Correspondence: `amir.asiaeetaheri@vumc.org`  
+<sup>†</sup>Senior author.
 
 ---
 
@@ -147,13 +148,18 @@ python3 scripts/04_score_new_sample.py \
 
 ```bash
 python3 scripts/03_make_figures_tables.py --results-dir ./results --figures-dir ./figures
+python3 scripts/06_tiered_bovine_sensitivity.py
+python3 scripts/07_jev_figs1to5_analyses.py
+python3 scripts/08_build_jev_figs1to5.py
+python3 scripts/09_jev_figs6to7_analyses.py
+python3 scripts/10_build_jev_figs6to7.py --width-mode binary   # or --width-mode scaled
 ```
 
-### 6. Run unit tests and knit the interactive EDA report series
+### 6. Run full unit test suite (51 tests) and knit the interactive EDA report series
 
 ```bash
-pytest -v tests/test_evchat_core.py
-Rscript -e "Sys.setenv(DATA_CACHE='./data', EV_RESULTS_DIR='./results', EV_FIGURES_DIR='./figures', EV_CODE_ROOT='.'); for (f in sort(list.files('notebooks', pattern='^0[0-5]_.*\\\\.Rmd$', full.names=TRUE))) rmarkdown::render(f, quiet=TRUE, envir=new.env(parent=globalenv()))"
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -v
+Rscript -e "Sys.setenv(DATA_CACHE='./data', EV_RESULTS_DIR='./results', EV_FIGURES_DIR='./figures', EV_CODE_ROOT='.'); for (f in sort(list.files('eda', pattern='^0[0-5]_.*\\\\.Rmd$', full.names=TRUE))) rmarkdown::render(f, quiet=TRUE, envir=new.env(parent=globalenv()))"
 ```
 
 ### One-command pipeline
@@ -170,6 +176,6 @@ make all
 
 If you use this code or derived compatibility tables, please cite:
 
-> Asiaee A, Long JP, Pua HH. *Extracellular Vesicle Proteomes Reshape Predicted Immune and Stromal Communication Beyond Cellular Profiles and Preparation Confounders* (2026).
+> Asiaee A, Long JP, Pua HH. *Mapping Extracellular Vesicle Communication Across Human Single-Cell Atlases with EVChat*. bioRxiv preprint doi:10.64898/2026.12.08.772438 (2026).
 
 Code is released under the MIT License (`LICENSE`).

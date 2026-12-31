@@ -1,0 +1,13 @@
+reference,cell_type,pair,contribution_Z,rank,eligible_slots
+healthy lung,natural killer cell,HLA-E_CD94:NKG2A,0.32291244957047477,6,800
+healthy lung,natural killer cell,PVR_TIGIT,0.18839302140912717,18,800
+healthy lung,natural killer cell,NECTIN2_TIGIT,0.1237669033607237,20,800
+healthy lung,"CD8-positive, alpha-beta T cell",HLA-E_CD94:NKG2A,0.17493110173537046,21,800
+healthy lung,"CD8-positive, alpha-beta T cell",PVR_TIGIT,0.20025733169974244,14,800
+healthy lung,"CD8-positive, alpha-beta T cell",NECTIN2_TIGIT,0.13156129475694922,30,800
+LUAD lung,natural killer cell,HLA-E_CD94:NKG2A,0.31038913529296075,4,800
+LUAD lung,natural killer cell,PVR_TIGIT,0.122315653403956,22,800
+LUAD lung,natural killer cell,NECTIN2_TIGIT,0.08035663710427529,28,800
+LUAD lung,"CD8-positive, alpha-beta T cell",HLA-E_CD94:NKG2A,0.10770034804951541,32,800
+LUAD lung,"CD8-positive, alpha-beta T cell",PVR_TIGIT,0.3170691912094268,4,800
+LUAD lung,"CD8-positive, alpha-beta T cell",NECTIN2_TIGIT,0.20830215287995138,8,800

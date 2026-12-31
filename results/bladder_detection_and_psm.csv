@@ -1,0 +1,4 @@
+control,proteins,zero_entries,slots,sender_ligands,recipients,BH_hits,median_abs_delta,omitted_eligible_ligands
+line_compartment_any_replicate,820,1400,24,8,656,418,4.403009147559425,
+all_36_runs,383,0,16,4,656,454,4.439946665063019,
+omit_PSM_bound_ligands,6177,107738,442,107,656,472,5.192138280785313,COL4A3|IL6

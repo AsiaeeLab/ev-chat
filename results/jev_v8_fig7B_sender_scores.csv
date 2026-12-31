@@ -1,0 +1,506 @@
+sender,recipient,Z,arm,group,depth
+hATexo2,conventional dendritic cell,11.791664039447687,Hu7,activated,833.0
+hATexo3,conventional dendritic cell,11.382097303875387,Hu7,activated,898.0
+hATexo4,conventional dendritic cell,8.980138306891265,Hu7,activated,1154.0
+hNTexo1,conventional dendritic cell,10.546504245343396,Hu7,resting,727.0
+hNTexo2,conventional dendritic cell,1.5162269517735565,Hu7,resting,286.0
+hNTexo3,conventional dendritic cell,1.4697883862792083,Hu7,resting,285.0
+hNTexo4,conventional dendritic cell,0.5017461361944907,Hu7,resting,590.0
+hATexo2,plasmacytoid dendritic cell,8.543815869338156,Hu7,activated,833.0
+hATexo3,plasmacytoid dendritic cell,8.023973677765124,Hu7,activated,898.0
+hATexo4,plasmacytoid dendritic cell,6.042407034824773,Hu7,activated,1154.0
+hNTexo1,plasmacytoid dendritic cell,7.573996987183291,Hu7,resting,727.0
+hNTexo2,plasmacytoid dendritic cell,2.665231951840083,Hu7,resting,286.0
+hNTexo3,plasmacytoid dendritic cell,2.592444274009633,Hu7,resting,285.0
+hNTexo4,plasmacytoid dendritic cell,0.1616079924511332,Hu7,resting,590.0
+hATexo2,B cell,8.056417160329012,Hu7,activated,833.0
+hATexo3,B cell,7.676596544161983,Hu7,activated,898.0
+hATexo4,B cell,6.2802240612540015,Hu7,activated,1154.0
+hNTexo1,B cell,7.446774386500771,Hu7,resting,727.0
+hNTexo2,B cell,3.1596023368974864,Hu7,resting,286.0
+hNTexo3,B cell,3.133205971063932,Hu7,resting,285.0
+hNTexo4,B cell,1.3039555672759082,Hu7,resting,590.0
+hATexo2,macrophage,5.474136976197843,Hu7,activated,833.0
+hATexo3,macrophage,5.320729928659554,Hu7,activated,898.0
+hATexo4,macrophage,3.493838833375124,Hu7,activated,1154.0
+hNTexo1,macrophage,4.228075777416104,Hu7,resting,727.0
+hNTexo2,macrophage,0.23519874009472072,Hu7,resting,286.0
+hNTexo3,macrophage,0.19425071439655395,Hu7,resting,285.0
+hNTexo4,macrophage,0.16183140338006738,Hu7,resting,590.0
+hATexo2,"Fibroblast, stromal and muscle",-2.5526832986567496,Hu7,activated,833.0
+hATexo3,"Fibroblast, stromal and muscle",-2.400707133830096,Hu7,activated,898.0
+hATexo4,"Fibroblast, stromal and muscle",-2.764168385481767,Hu7,activated,1154.0
+hNTexo1,"Fibroblast, stromal and muscle",-2.1947919713531743,Hu7,resting,727.0
+hNTexo2,"Fibroblast, stromal and muscle",-2.19460768842612,Hu7,resting,286.0
+hNTexo3,"Fibroblast, stromal and muscle",-2.0198708603657822,Hu7,resting,285.0
+hNTexo4,"Fibroblast, stromal and muscle",-0.6119209708605844,Hu7,resting,590.0
+131 parental series,conventional dendritic cell,0.41965348446802536,solid52,solid,1139.0
+131/4-5B2,conventional dendritic cell,0.31783849537117526,solid52,solid,850.0
+131/8-2L,conventional dendritic cell,0.8778721252178714,solid52,solid,966.0
+143B,conventional dendritic cell,1.46234891188097,solid52,solid,749.0
+A549,conventional dendritic cell,1.2207304556196397,solid52,solid,770.0
+AsPC-1,conventional dendritic cell,-0.5390782415684712,solid52,solid,569.0
+BxPC-3,conventional dendritic cell,0.3534506363424352,solid52,solid,1252.5
+C4-2B,conventional dendritic cell,0.8665700201940315,solid52,solid,998.0
+CCG9911,conventional dendritic cell,-1.6656626477725702,solid52,solid,1351.0
+CLS1,conventional dendritic cell,-0.17714576397006865,solid52,solid,1448.0
+CT-10,conventional dendritic cell,-1.0479037953861734,solid52,solid,1460.0
+DU 145,conventional dendritic cell,-0.851866110335406,solid52,solid,989.0
+H-MESO-1,conventional dendritic cell,1.0150643551364533,solid52,solid,1067.0
+HCT116 liver-tropic,conventional dendritic cell,-0.3226107092832443,solid52,solid,1119.0
+HGC27,conventional dendritic cell,-1.3372484229852082,solid52,solid,1611.0
+HPAF-II,conventional dendritic cell,1.882084404500738,solid52,solid,1090.0
+HT-29,conventional dendritic cell,0.5045923194539744,solid52,solid,1030.0
+IMR5,conventional dendritic cell,0.8064477886964376,solid52,solid,1148.0
+LNCaP,conventional dendritic cell,0.7003865012178411,solid52,solid,1088.0
+MDA-MB-1833,conventional dendritic cell,-0.6782234554274826,solid52,solid,1229.5
+MDA-MB-231,conventional dendritic cell,-0.3529046023692675,solid52,solid,1067.0
+MDA-MB-231BR,conventional dendritic cell,-1.0908865115221327,solid52,solid,1055.0
+MDA-MB-4173,conventional dendritic cell,0.2633021545785799,solid52,solid,1192.0
+MDA-MB-4175,conventional dendritic cell,-1.1556932461801273,solid52,solid,1073.0
+MDA-MB-4180,conventional dendritic cell,0.2002297809203398,solid52,solid,1111.0
+MDA-MB-468,conventional dendritic cell,-0.9096911951431564,solid52,solid,1810.0
+MIA PaCa-2,conventional dendritic cell,-0.5835132947418938,solid52,solid,1153.0
+MPNST,conventional dendritic cell,0.8221331217847021,solid52,solid,1079.0
+NCI-H1650,conventional dendritic cell,-1.4556290900397748,solid52,solid,1404.0
+NCI-H1975,conventional dendritic cell,-0.8268161540158138,solid52,solid,1375.0
+NCI-H2228,conventional dendritic cell,0.16969756395018717,solid52,solid,1522.0
+NCI-H2373,conventional dendritic cell,1.615054068081408,solid52,solid,927.0
+NCI-H292,conventional dendritic cell,-1.6177339345802648,solid52,solid,1656.0
+NCI-H358,conventional dendritic cell,-2.632091685281114,solid52,solid,1847.0
+ORT,conventional dendritic cell,-0.862853014047275,solid52,solid,964.0
+PANC-1,conventional dendritic cell,0.3381631162690731,solid52,solid,600.0
+PC-3,conventional dendritic cell,-0.9793349502912612,solid52,solid,961.0
+PC-9,conventional dendritic cell,-0.6703931461186773,solid52,solid,1025.0
+RD,conventional dendritic cell,-0.5898696439725376,solid52,solid,1307.0
+SK-BR-3,conventional dendritic cell,-0.9628269647345913,solid52,solid,1289.0
+SK-ES-1,conventional dendritic cell,-0.5218447268886175,solid52,solid,631.0
+SK-N-BE(2),conventional dendritic cell,0.5450569489839476,solid52,solid,978.0
+SNU-1,conventional dendritic cell,0.6459254377007664,solid52,solid,1201.0
+SNU-16,conventional dendritic cell,0.22369325155184083,solid52,solid,681.0
+SW620,conventional dendritic cell,2.7471765784572355,solid52,solid,1922.0
+Saos-2,conventional dendritic cell,1.434750349256409,solid52,solid,817.0
+Saos-2 LM7,conventional dendritic cell,-0.5647884840214126,solid52,solid,1056.0
+U-2 OS,conventional dendritic cell,-1.9656494882469817,solid52,solid,1079.0
+VCaP,conventional dendritic cell,-1.3620846572559926,solid52,solid,1104.0
+WERI-Rb-1,conventional dendritic cell,0.09625834504937575,solid52,solid,1178.0
+Y79,conventional dendritic cell,-0.03682125007846934,solid52,solid,1364.0
+uveal melanoma,conventional dendritic cell,-1.2190717512671647,solid52,solid,1860.0
+131 parental series,plasmacytoid dendritic cell,0.18536024513214194,solid52,solid,1139.0
+131/4-5B2,plasmacytoid dendritic cell,0.34824522924161344,solid52,solid,850.0
+131/8-2L,plasmacytoid dendritic cell,0.8259803181568299,solid52,solid,966.0
+143B,plasmacytoid dendritic cell,1.6518751783175631,solid52,solid,749.0
+A549,plasmacytoid dendritic cell,2.3918266149003817,solid52,solid,770.0
+AsPC-1,plasmacytoid dendritic cell,0.27830562620538574,solid52,solid,569.0
+BxPC-3,plasmacytoid dendritic cell,0.024885027863351818,solid52,solid,1252.5
+C4-2B,plasmacytoid dendritic cell,0.9955081955123979,solid52,solid,998.0
+CCG9911,plasmacytoid dendritic cell,-0.5203921638108115,solid52,solid,1351.0
+CLS1,plasmacytoid dendritic cell,0.09408387070711659,solid52,solid,1448.0
+CT-10,plasmacytoid dendritic cell,-0.9912410697093216,solid52,solid,1460.0
+DU 145,plasmacytoid dendritic cell,0.4165842195237061,solid52,solid,989.0
+H-MESO-1,plasmacytoid dendritic cell,1.7804926566661974,solid52,solid,1067.0
+HCT116 liver-tropic,plasmacytoid dendritic cell,-0.10453086527916285,solid52,solid,1119.0
+HGC27,plasmacytoid dendritic cell,-1.1205810667932172,solid52,solid,1611.0
+HPAF-II,plasmacytoid dendritic cell,2.676245020660959,solid52,solid,1090.0
+HT-29,plasmacytoid dendritic cell,0.2732114636814615,solid52,solid,1030.0
+IMR5,plasmacytoid dendritic cell,1.6637383308417668,solid52,solid,1148.0
+LNCaP,plasmacytoid dendritic cell,1.3676687618588408,solid52,solid,1088.0
+MDA-MB-1833,plasmacytoid dendritic cell,-0.9731977593322222,solid52,solid,1229.5
+MDA-MB-231,plasmacytoid dendritic cell,-0.1805763879092106,solid52,solid,1067.0
+MDA-MB-231BR,plasmacytoid dendritic cell,-0.5978253615916876,solid52,solid,1055.0
+MDA-MB-4173,plasmacytoid dendritic cell,-0.6425158431935938,solid52,solid,1192.0
+MDA-MB-4175,plasmacytoid dendritic cell,-0.9346628771222438,solid52,solid,1073.0
+MDA-MB-4180,plasmacytoid dendritic cell,-0.36383362803098784,solid52,solid,1111.0
+MDA-MB-468,plasmacytoid dendritic cell,-1.0117888325792574,solid52,solid,1810.0
+MIA PaCa-2,plasmacytoid dendritic cell,-0.5686361686584276,solid52,solid,1153.0
+MPNST,plasmacytoid dendritic cell,1.2520495932897528,solid52,solid,1079.0
+NCI-H1650,plasmacytoid dendritic cell,-1.6824829651215367,solid52,solid,1404.0
+NCI-H1975,plasmacytoid dendritic cell,-1.4110719875138162,solid52,solid,1375.0
+NCI-H2228,plasmacytoid dendritic cell,-0.11396444266171098,solid52,solid,1522.0
+NCI-H2373,plasmacytoid dendritic cell,2.9130125258285466,solid52,solid,927.0
+NCI-H292,plasmacytoid dendritic cell,-1.9406017261886126,solid52,solid,1656.0
+NCI-H358,plasmacytoid dendritic cell,-3.1917921188076757,solid52,solid,1847.0
+ORT,plasmacytoid dendritic cell,-1.1316608115722386,solid52,solid,964.0
+PANC-1,plasmacytoid dendritic cell,0.9263034167800357,solid52,solid,600.0
+PC-3,plasmacytoid dendritic cell,-0.24478525075602894,solid52,solid,961.0
+PC-9,plasmacytoid dendritic cell,-1.162311552012871,solid52,solid,1025.0
+RD,plasmacytoid dendritic cell,-0.45153847799499225,solid52,solid,1307.0
+SK-BR-3,plasmacytoid dendritic cell,-0.19115441182153045,solid52,solid,1289.0
+SK-ES-1,plasmacytoid dendritic cell,0.35781076198992356,solid52,solid,631.0
+SK-N-BE(2),plasmacytoid dendritic cell,1.5917620930875955,solid52,solid,978.0
+SNU-1,plasmacytoid dendritic cell,0.3321317615277825,solid52,solid,1201.0
+SNU-16,plasmacytoid dendritic cell,0.47648319448217663,solid52,solid,681.0
+SW620,plasmacytoid dendritic cell,2.0456588111393597,solid52,solid,1922.0
+Saos-2,plasmacytoid dendritic cell,2.026400319427234,solid52,solid,817.0
+Saos-2 LM7,plasmacytoid dendritic cell,-0.2594545969052503,solid52,solid,1056.0
+U-2 OS,plasmacytoid dendritic cell,-0.966813156064238,solid52,solid,1079.0
+VCaP,plasmacytoid dendritic cell,-0.35867052980292646,solid52,solid,1104.0
+WERI-Rb-1,plasmacytoid dendritic cell,0.23313861275782222,solid52,solid,1178.0
+Y79,plasmacytoid dendritic cell,0.25729860061066406,solid52,solid,1364.0
+uveal melanoma,plasmacytoid dendritic cell,-0.5093455799315917,solid52,solid,1860.0
+131 parental series,B cell,0.8775634606196336,solid52,solid,1139.0
+131/4-5B2,B cell,0.6943664045324984,solid52,solid,850.0
+131/8-2L,B cell,1.0430918014865418,solid52,solid,966.0
+143B,B cell,1.426689394887405,solid52,solid,749.0
+A549,B cell,2.768546522031772,solid52,solid,770.0
+AsPC-1,B cell,0.5185632942148761,solid52,solid,569.0
+BxPC-3,B cell,-0.8102159881818838,solid52,solid,1252.5
+C4-2B,B cell,1.9660414569397249,solid52,solid,998.0
+CCG9911,B cell,-1.0905348134084814,solid52,solid,1351.0
+CLS1,B cell,-0.24273267472591045,solid52,solid,1448.0
+CT-10,B cell,-1.1569517685626896,solid52,solid,1460.0
+DU 145,B cell,0.9650482989596778,solid52,solid,989.0
+H-MESO-1,B cell,2.357694517756226,solid52,solid,1067.0
+HCT116 liver-tropic,B cell,-0.30464038168302526,solid52,solid,1119.0
+HGC27,B cell,-1.143075620529706,solid52,solid,1611.0
+HPAF-II,B cell,0.6761109923329066,solid52,solid,1090.0
+HT-29,B cell,0.09351528564590024,solid52,solid,1030.0
+IMR5,B cell,1.282106104774688,solid52,solid,1148.0
+LNCaP,B cell,0.7216363454842383,solid52,solid,1088.0
+MDA-MB-1833,B cell,-2.0833150503209574,solid52,solid,1229.5
+MDA-MB-231,B cell,-0.7694516532629508,solid52,solid,1067.0
+MDA-MB-231BR,B cell,-1.3162282098561624,solid52,solid,1055.0
+MDA-MB-4173,B cell,-1.4943032410982116,solid52,solid,1192.0
+MDA-MB-4175,B cell,-1.3015982117421576,solid52,solid,1073.0
+MDA-MB-4180,B cell,-1.7869269206782867,solid52,solid,1111.0
+MDA-MB-468,B cell,-1.5105617865894108,solid52,solid,1810.0
+MIA PaCa-2,B cell,-1.6724980625765111,solid52,solid,1153.0
+MPNST,B cell,1.0942405061665492,solid52,solid,1079.0
+NCI-H1650,B cell,-1.9096559690673411,solid52,solid,1404.0
+NCI-H1975,B cell,-0.5232178434897379,solid52,solid,1375.0
+NCI-H2228,B cell,-1.9544986587660165,solid52,solid,1522.0
+NCI-H2373,B cell,3.007927476604797,solid52,solid,927.0
+NCI-H292,B cell,-2.671524565979126,solid52,solid,1656.0
+NCI-H358,B cell,-3.367624855532147,solid52,solid,1847.0
+ORT,B cell,-0.32670612303032026,solid52,solid,964.0
+PANC-1,B cell,1.0452160210304422,solid52,solid,600.0
+PC-3,B cell,0.2548470320145947,solid52,solid,961.0
+PC-9,B cell,-0.6054763605480519,solid52,solid,1025.0
+RD,B cell,-0.46551848477162777,solid52,solid,1307.0
+SK-BR-3,B cell,0.8156608038415423,solid52,solid,1289.0
+SK-ES-1,B cell,0.3706878148591451,solid52,solid,631.0
+SK-N-BE(2),B cell,2.3905925650493836,solid52,solid,978.0
+SNU-1,B cell,-0.5283511935301923,solid52,solid,1201.0
+SNU-16,B cell,0.9120397103500681,solid52,solid,681.0
+SW620,B cell,1.9951065028744113,solid52,solid,1922.0
+Saos-2,B cell,1.7824545015631033,solid52,solid,817.0
+Saos-2 LM7,B cell,-0.6936508476246971,solid52,solid,1056.0
+U-2 OS,B cell,-1.5449790458541557,solid52,solid,1079.0
+VCaP,B cell,0.004877684357265764,solid52,solid,1104.0
+WERI-Rb-1,B cell,-0.5230582594493572,solid52,solid,1178.0
+Y79,B cell,0.735868202479757,solid52,solid,1364.0
+uveal melanoma,B cell,-1.7452906162096569,solid52,solid,1860.0
+131 parental series,macrophage,0.44113996251375387,solid52,solid,1139.0
+131/4-5B2,macrophage,-0.146970050387877,solid52,solid,850.0
+131/8-2L,macrophage,0.7377621113167624,solid52,solid,966.0
+143B,macrophage,1.0165538653935515,solid52,solid,749.0
+A549,macrophage,0.11601440998432433,solid52,solid,770.0
+AsPC-1,macrophage,-1.1669353251529302,solid52,solid,569.0
+BxPC-3,macrophage,0.8773463780866486,solid52,solid,1252.5
+C4-2B,macrophage,0.7067558039885365,solid52,solid,998.0
+CCG9911,macrophage,-2.4489591908172903,solid52,solid,1351.0
+CLS1,macrophage,-0.04671584707011967,solid52,solid,1448.0
+CT-10,macrophage,-1.3578061578810634,solid52,solid,1460.0
+DU 145,macrophage,-1.5042669541187017,solid52,solid,989.0
+H-MESO-1,macrophage,-0.10242349364847637,solid52,solid,1067.0
+HCT116 liver-tropic,macrophage,-0.7908561127990689,solid52,solid,1119.0
+HGC27,macrophage,-1.0716447943408929,solid52,solid,1611.0
+HPAF-II,macrophage,2.1010596551928584,solid52,solid,1090.0
+HT-29,macrophage,0.40315445391169014,solid52,solid,1030.0
+IMR5,macrophage,-0.08125433028246697,solid52,solid,1148.0
+LNCaP,macrophage,0.17866371268132628,solid52,solid,1088.0
+MDA-MB-1833,macrophage,0.1453049945370877,solid52,solid,1229.5
+MDA-MB-231,macrophage,0.18959218580689507,solid52,solid,1067.0
+MDA-MB-231BR,macrophage,-0.9454323266622653,solid52,solid,1055.0
+MDA-MB-4173,macrophage,1.2040950848348013,solid52,solid,1192.0
+MDA-MB-4175,macrophage,-1.2736126933528522,solid52,solid,1073.0
+MDA-MB-4180,macrophage,1.828800992828139,solid52,solid,1111.0
+MDA-MB-468,macrophage,0.02779405108583229,solid52,solid,1810.0
+MIA PaCa-2,macrophage,0.2516058046126258,solid52,solid,1153.0
+MPNST,macrophage,0.7824594350070952,solid52,solid,1079.0
+NCI-H1650,macrophage,-0.5060093779300542,solid52,solid,1404.0
+NCI-H1975,macrophage,-0.15734099206851834,solid52,solid,1375.0
+NCI-H2228,macrophage,0.9205158048432351,solid52,solid,1522.0
+NCI-H2373,macrophage,0.26578767163330586,solid52,solid,927.0
+NCI-H292,macrophage,-0.6251778492153017,solid52,solid,1656.0
+NCI-H358,macrophage,-1.1121041615278464,solid52,solid,1847.0
+ORT,macrophage,-0.898568802301487,solid52,solid,964.0
+PANC-1,macrophage,-0.22397353551313345,solid52,solid,600.0
+PC-3,macrophage,-1.2674310459475044,solid52,solid,961.0
+PC-9,macrophage,-0.42299158956780875,solid52,solid,1025.0
+RD,macrophage,-0.7588950216292851,solid52,solid,1307.0
+SK-BR-3,macrophage,-1.4681017160778211,solid52,solid,1289.0
+SK-ES-1,macrophage,-1.5040057464575147,solid52,solid,631.0
+SK-N-BE(2),macrophage,-0.13334556742714895,solid52,solid,978.0
+SNU-1,macrophage,1.4165305527614462,solid52,solid,1201.0
+SNU-16,macrophage,0.05622308784800122,solid52,solid,681.0
+SW620,macrophage,1.2515777176458782,solid52,solid,1922.0
+Saos-2,macrophage,0.22662481871234727,solid52,solid,817.0
+Saos-2 LM7,macrophage,-0.252834294272139,solid52,solid,1056.0
+U-2 OS,macrophage,-1.37200681913065,solid52,solid,1079.0
+VCaP,macrophage,-1.6283367687418002,solid52,solid,1104.0
+WERI-Rb-1,macrophage,0.6847971583236927,solid52,solid,1178.0
+Y79,macrophage,-0.4024642994269754,solid52,solid,1364.0
+uveal melanoma,macrophage,0.829574219242844,solid52,solid,1860.0
+131 parental series,"Fibroblast, stromal and muscle",1.2350929630536807,solid52,solid,1139.0
+131/4-5B2,"Fibroblast, stromal and muscle",0.29789265139475735,solid52,solid,850.0
+131/8-2L,"Fibroblast, stromal and muscle",-0.023685250255092202,solid52,solid,966.0
+143B,"Fibroblast, stromal and muscle",-1.2413372483402911,solid52,solid,749.0
+A549,"Fibroblast, stromal and muscle",-2.5502904442208285,solid52,solid,770.0
+AsPC-1,"Fibroblast, stromal and muscle",-1.7716351586430474,solid52,solid,569.0
+BxPC-3,"Fibroblast, stromal and muscle",-0.81817555780202,solid52,solid,1252.5
+C4-2B,"Fibroblast, stromal and muscle",0.03664941719306927,solid52,solid,998.0
+CCG9911,"Fibroblast, stromal and muscle",-1.9249547229635628,solid52,solid,1351.0
+CLS1,"Fibroblast, stromal and muscle",-0.17426869056476701,solid52,solid,1448.0
+CT-10,"Fibroblast, stromal and muscle",-1.0529352955788889,solid52,solid,1460.0
+DU 145,"Fibroblast, stromal and muscle",0.018610486708090672,solid52,solid,989.0
+H-MESO-1,"Fibroblast, stromal and muscle",-0.47674342271445974,solid52,solid,1067.0
+HCT116 liver-tropic,"Fibroblast, stromal and muscle",-0.7469391592760811,solid52,solid,1119.0
+HGC27,"Fibroblast, stromal and muscle",-0.11713413059585465,solid52,solid,1611.0
+HPAF-II,"Fibroblast, stromal and muscle",-2.796291585232561,solid52,solid,1090.0
+HT-29,"Fibroblast, stromal and muscle",-1.1260456135930015,solid52,solid,1030.0
+IMR5,"Fibroblast, stromal and muscle",-1.582179667468014,solid52,solid,1148.0
+LNCaP,"Fibroblast, stromal and muscle",-1.1686894667852206,solid52,solid,1088.0
+MDA-MB-1833,"Fibroblast, stromal and muscle",-0.4908599950746401,solid52,solid,1229.5
+MDA-MB-231,"Fibroblast, stromal and muscle",-0.741695606992495,solid52,solid,1067.0
+MDA-MB-231BR,"Fibroblast, stromal and muscle",-0.9802483735910577,solid52,solid,1055.0
+MDA-MB-4173,"Fibroblast, stromal and muscle",-0.10214096460843318,solid52,solid,1192.0
+MDA-MB-4175,"Fibroblast, stromal and muscle",-1.3514706405527581,solid52,solid,1073.0
+MDA-MB-4180,"Fibroblast, stromal and muscle",-0.4014587966282819,solid52,solid,1111.0
+MDA-MB-468,"Fibroblast, stromal and muscle",0.13589419331063574,solid52,solid,1810.0
+MIA PaCa-2,"Fibroblast, stromal and muscle",-0.8766619294053107,solid52,solid,1153.0
+MPNST,"Fibroblast, stromal and muscle",0.07947894787825782,solid52,solid,1079.0
+NCI-H1650,"Fibroblast, stromal and muscle",0.6417365584527533,solid52,solid,1404.0
+NCI-H1975,"Fibroblast, stromal and muscle",1.6864187224275864,solid52,solid,1375.0
+NCI-H2228,"Fibroblast, stromal and muscle",-1.2700044136598887,solid52,solid,1522.0
+NCI-H2373,"Fibroblast, stromal and muscle",-2.7214240207166815,solid52,solid,927.0
+NCI-H292,"Fibroblast, stromal and muscle",1.9399213475266655,solid52,solid,1656.0
+NCI-H358,"Fibroblast, stromal and muscle",0.3771068595617767,solid52,solid,1847.0
+ORT,"Fibroblast, stromal and muscle",1.944974845607774,solid52,solid,964.0
+PANC-1,"Fibroblast, stromal and muscle",-1.6136349759508795,solid52,solid,600.0
+PC-3,"Fibroblast, stromal and muscle",-0.8713176760100652,solid52,solid,961.0
+PC-9,"Fibroblast, stromal and muscle",1.7203379786589437,solid52,solid,1025.0
+RD,"Fibroblast, stromal and muscle",0.041822424771665506,solid52,solid,1307.0
+SK-BR-3,"Fibroblast, stromal and muscle",-0.6668819013045567,solid52,solid,1289.0
+SK-ES-1,"Fibroblast, stromal and muscle",-1.6944635491359556,solid52,solid,631.0
+SK-N-BE(2),"Fibroblast, stromal and muscle",-1.541701176465502,solid52,solid,978.0
+SNU-1,"Fibroblast, stromal and muscle",-1.952187046239072,solid52,solid,1201.0
+SNU-16,"Fibroblast, stromal and muscle",0.358926562439993,solid52,solid,681.0
+SW620,"Fibroblast, stromal and muscle",-0.989447226857221,solid52,solid,1922.0
+Saos-2,"Fibroblast, stromal and muscle",-1.9418699024275143,solid52,solid,817.0
+Saos-2 LM7,"Fibroblast, stromal and muscle",-0.710197286427426,solid52,solid,1056.0
+U-2 OS,"Fibroblast, stromal and muscle",0.9259912625265783,solid52,solid,1079.0
+VCaP,"Fibroblast, stromal and muscle",1.7785087377052058,solid52,solid,1104.0
+WERI-Rb-1,"Fibroblast, stromal and muscle",-0.6950408958261692,solid52,solid,1178.0
+Y79,"Fibroblast, stromal and muscle",-0.9040371870489304,solid52,solid,1364.0
+uveal melanoma,"Fibroblast, stromal and muscle",1.021930484752827,solid52,solid,1860.0
+131 parental series,conventional dendritic cell,0.41965348446802536,in_range31,solid,1139.0
+131/4-5B2,conventional dendritic cell,0.31783849537117526,in_range31,solid,850.0
+131/8-2L,conventional dendritic cell,0.8778721252178714,in_range31,solid,966.0
+143B,conventional dendritic cell,1.46234891188097,in_range31,solid,749.0
+A549,conventional dendritic cell,1.2207304556196397,in_range31,solid,770.0
+AsPC-1,conventional dendritic cell,-0.5390782415684712,in_range31,solid,569.0
+C4-2B,conventional dendritic cell,0.8665700201940315,in_range31,solid,998.0
+DU 145,conventional dendritic cell,-0.851866110335406,in_range31,solid,989.0
+H-MESO-1,conventional dendritic cell,1.0150643551364533,in_range31,solid,1067.0
+HCT116 liver-tropic,conventional dendritic cell,-0.3226107092832443,in_range31,solid,1119.0
+HPAF-II,conventional dendritic cell,1.882084404500738,in_range31,solid,1090.0
+HT-29,conventional dendritic cell,0.5045923194539744,in_range31,solid,1030.0
+IMR5,conventional dendritic cell,0.8064477886964376,in_range31,solid,1148.0
+LNCaP,conventional dendritic cell,0.7003865012178411,in_range31,solid,1088.0
+MDA-MB-231,conventional dendritic cell,-0.3529046023692675,in_range31,solid,1067.0
+MDA-MB-231BR,conventional dendritic cell,-1.0908865115221327,in_range31,solid,1055.0
+MDA-MB-4175,conventional dendritic cell,-1.1556932461801273,in_range31,solid,1073.0
+MDA-MB-4180,conventional dendritic cell,0.2002297809203398,in_range31,solid,1111.0
+MPNST,conventional dendritic cell,0.8221331217847021,in_range31,solid,1079.0
+NCI-H2373,conventional dendritic cell,1.615054068081408,in_range31,solid,927.0
+ORT,conventional dendritic cell,-0.862853014047275,in_range31,solid,964.0
+PANC-1,conventional dendritic cell,0.3381631162690731,in_range31,solid,600.0
+PC-3,conventional dendritic cell,-0.9793349502912612,in_range31,solid,961.0
+PC-9,conventional dendritic cell,-0.6703931461186773,in_range31,solid,1025.0
+SK-ES-1,conventional dendritic cell,-0.5218447268886175,in_range31,solid,631.0
+SK-N-BE(2),conventional dendritic cell,0.5450569489839476,in_range31,solid,978.0
+SNU-16,conventional dendritic cell,0.22369325155184083,in_range31,solid,681.0
+Saos-2,conventional dendritic cell,1.434750349256409,in_range31,solid,817.0
+Saos-2 LM7,conventional dendritic cell,-0.5647884840214126,in_range31,solid,1056.0
+U-2 OS,conventional dendritic cell,-1.9656494882469817,in_range31,solid,1079.0
+VCaP,conventional dendritic cell,-1.3620846572559926,in_range31,solid,1104.0
+131 parental series,plasmacytoid dendritic cell,0.18536024513214194,in_range31,solid,1139.0
+131/4-5B2,plasmacytoid dendritic cell,0.34824522924161344,in_range31,solid,850.0
+131/8-2L,plasmacytoid dendritic cell,0.8259803181568299,in_range31,solid,966.0
+143B,plasmacytoid dendritic cell,1.6518751783175631,in_range31,solid,749.0
+A549,plasmacytoid dendritic cell,2.3918266149003817,in_range31,solid,770.0
+AsPC-1,plasmacytoid dendritic cell,0.27830562620538574,in_range31,solid,569.0
+C4-2B,plasmacytoid dendritic cell,0.9955081955123979,in_range31,solid,998.0
+DU 145,plasmacytoid dendritic cell,0.4165842195237061,in_range31,solid,989.0
+H-MESO-1,plasmacytoid dendritic cell,1.7804926566661974,in_range31,solid,1067.0
+HCT116 liver-tropic,plasmacytoid dendritic cell,-0.10453086527916285,in_range31,solid,1119.0
+HPAF-II,plasmacytoid dendritic cell,2.676245020660959,in_range31,solid,1090.0
+HT-29,plasmacytoid dendritic cell,0.2732114636814615,in_range31,solid,1030.0
+IMR5,plasmacytoid dendritic cell,1.6637383308417668,in_range31,solid,1148.0
+LNCaP,plasmacytoid dendritic cell,1.3676687618588408,in_range31,solid,1088.0
+MDA-MB-231,plasmacytoid dendritic cell,-0.1805763879092106,in_range31,solid,1067.0
+MDA-MB-231BR,plasmacytoid dendritic cell,-0.5978253615916876,in_range31,solid,1055.0
+MDA-MB-4175,plasmacytoid dendritic cell,-0.9346628771222438,in_range31,solid,1073.0
+MDA-MB-4180,plasmacytoid dendritic cell,-0.36383362803098784,in_range31,solid,1111.0
+MPNST,plasmacytoid dendritic cell,1.2520495932897528,in_range31,solid,1079.0
+NCI-H2373,plasmacytoid dendritic cell,2.9130125258285466,in_range31,solid,927.0
+ORT,plasmacytoid dendritic cell,-1.1316608115722386,in_range31,solid,964.0
+PANC-1,plasmacytoid dendritic cell,0.9263034167800357,in_range31,solid,600.0
+PC-3,plasmacytoid dendritic cell,-0.24478525075602894,in_range31,solid,961.0
+PC-9,plasmacytoid dendritic cell,-1.162311552012871,in_range31,solid,1025.0
+SK-ES-1,plasmacytoid dendritic cell,0.35781076198992356,in_range31,solid,631.0
+SK-N-BE(2),plasmacytoid dendritic cell,1.5917620930875955,in_range31,solid,978.0
+SNU-16,plasmacytoid dendritic cell,0.47648319448217663,in_range31,solid,681.0
+Saos-2,plasmacytoid dendritic cell,2.026400319427234,in_range31,solid,817.0
+Saos-2 LM7,plasmacytoid dendritic cell,-0.2594545969052503,in_range31,solid,1056.0
+U-2 OS,plasmacytoid dendritic cell,-0.966813156064238,in_range31,solid,1079.0
+VCaP,plasmacytoid dendritic cell,-0.35867052980292646,in_range31,solid,1104.0
+131 parental series,B cell,0.8775634606196336,in_range31,solid,1139.0
+131/4-5B2,B cell,0.6943664045324984,in_range31,solid,850.0
+131/8-2L,B cell,1.0430918014865418,in_range31,solid,966.0
+143B,B cell,1.426689394887405,in_range31,solid,749.0
+A549,B cell,2.768546522031772,in_range31,solid,770.0
+AsPC-1,B cell,0.5185632942148761,in_range31,solid,569.0
+C4-2B,B cell,1.9660414569397249,in_range31,solid,998.0
+DU 145,B cell,0.9650482989596778,in_range31,solid,989.0
+H-MESO-1,B cell,2.357694517756226,in_range31,solid,1067.0
+HCT116 liver-tropic,B cell,-0.30464038168302526,in_range31,solid,1119.0
+HPAF-II,B cell,0.6761109923329066,in_range31,solid,1090.0
+HT-29,B cell,0.09351528564590024,in_range31,solid,1030.0
+IMR5,B cell,1.282106104774688,in_range31,solid,1148.0
+LNCaP,B cell,0.7216363454842383,in_range31,solid,1088.0
+MDA-MB-231,B cell,-0.7694516532629508,in_range31,solid,1067.0
+MDA-MB-231BR,B cell,-1.3162282098561624,in_range31,solid,1055.0
+MDA-MB-4175,B cell,-1.3015982117421576,in_range31,solid,1073.0
+MDA-MB-4180,B cell,-1.7869269206782867,in_range31,solid,1111.0
+MPNST,B cell,1.0942405061665492,in_range31,solid,1079.0
+NCI-H2373,B cell,3.007927476604797,in_range31,solid,927.0
+ORT,B cell,-0.32670612303032026,in_range31,solid,964.0
+PANC-1,B cell,1.0452160210304422,in_range31,solid,600.0
+PC-3,B cell,0.2548470320145947,in_range31,solid,961.0
+PC-9,B cell,-0.6054763605480519,in_range31,solid,1025.0
+SK-ES-1,B cell,0.3706878148591451,in_range31,solid,631.0
+SK-N-BE(2),B cell,2.3905925650493836,in_range31,solid,978.0
+SNU-16,B cell,0.9120397103500681,in_range31,solid,681.0
+Saos-2,B cell,1.7824545015631033,in_range31,solid,817.0
+Saos-2 LM7,B cell,-0.6936508476246971,in_range31,solid,1056.0
+U-2 OS,B cell,-1.5449790458541557,in_range31,solid,1079.0
+VCaP,B cell,0.004877684357265764,in_range31,solid,1104.0
+131 parental series,macrophage,0.44113996251375387,in_range31,solid,1139.0
+131/4-5B2,macrophage,-0.146970050387877,in_range31,solid,850.0
+131/8-2L,macrophage,0.7377621113167624,in_range31,solid,966.0
+143B,macrophage,1.0165538653935515,in_range31,solid,749.0
+A549,macrophage,0.11601440998432433,in_range31,solid,770.0
+AsPC-1,macrophage,-1.1669353251529302,in_range31,solid,569.0
+C4-2B,macrophage,0.7067558039885365,in_range31,solid,998.0
+DU 145,macrophage,-1.5042669541187017,in_range31,solid,989.0
+H-MESO-1,macrophage,-0.10242349364847637,in_range31,solid,1067.0
+HCT116 liver-tropic,macrophage,-0.7908561127990689,in_range31,solid,1119.0
+HPAF-II,macrophage,2.1010596551928584,in_range31,solid,1090.0
+HT-29,macrophage,0.40315445391169014,in_range31,solid,1030.0
+IMR5,macrophage,-0.08125433028246697,in_range31,solid,1148.0
+LNCaP,macrophage,0.17866371268132628,in_range31,solid,1088.0
+MDA-MB-231,macrophage,0.18959218580689507,in_range31,solid,1067.0
+MDA-MB-231BR,macrophage,-0.9454323266622653,in_range31,solid,1055.0
+MDA-MB-4175,macrophage,-1.2736126933528522,in_range31,solid,1073.0
+MDA-MB-4180,macrophage,1.828800992828139,in_range31,solid,1111.0
+MPNST,macrophage,0.7824594350070952,in_range31,solid,1079.0
+NCI-H2373,macrophage,0.26578767163330586,in_range31,solid,927.0
+ORT,macrophage,-0.898568802301487,in_range31,solid,964.0
+PANC-1,macrophage,-0.22397353551313345,in_range31,solid,600.0
+PC-3,macrophage,-1.2674310459475044,in_range31,solid,961.0
+PC-9,macrophage,-0.42299158956780875,in_range31,solid,1025.0
+SK-ES-1,macrophage,-1.5040057464575147,in_range31,solid,631.0
+SK-N-BE(2),macrophage,-0.13334556742714895,in_range31,solid,978.0
+SNU-16,macrophage,0.05622308784800122,in_range31,solid,681.0
+Saos-2,macrophage,0.22662481871234727,in_range31,solid,817.0
+Saos-2 LM7,macrophage,-0.252834294272139,in_range31,solid,1056.0
+U-2 OS,macrophage,-1.37200681913065,in_range31,solid,1079.0
+VCaP,macrophage,-1.6283367687418002,in_range31,solid,1104.0
+131 parental series,"Fibroblast, stromal and muscle",1.2350929630536807,in_range31,solid,1139.0
+131/4-5B2,"Fibroblast, stromal and muscle",0.29789265139475735,in_range31,solid,850.0
+131/8-2L,"Fibroblast, stromal and muscle",-0.023685250255092202,in_range31,solid,966.0
+143B,"Fibroblast, stromal and muscle",-1.2413372483402911,in_range31,solid,749.0
+A549,"Fibroblast, stromal and muscle",-2.5502904442208285,in_range31,solid,770.0
+AsPC-1,"Fibroblast, stromal and muscle",-1.7716351586430474,in_range31,solid,569.0
+C4-2B,"Fibroblast, stromal and muscle",0.03664941719306927,in_range31,solid,998.0
+DU 145,"Fibroblast, stromal and muscle",0.018610486708090672,in_range31,solid,989.0
+H-MESO-1,"Fibroblast, stromal and muscle",-0.47674342271445974,in_range31,solid,1067.0
+HCT116 liver-tropic,"Fibroblast, stromal and muscle",-0.7469391592760811,in_range31,solid,1119.0
+HPAF-II,"Fibroblast, stromal and muscle",-2.796291585232561,in_range31,solid,1090.0
+HT-29,"Fibroblast, stromal and muscle",-1.1260456135930015,in_range31,solid,1030.0
+IMR5,"Fibroblast, stromal and muscle",-1.582179667468014,in_range31,solid,1148.0
+LNCaP,"Fibroblast, stromal and muscle",-1.1686894667852206,in_range31,solid,1088.0
+MDA-MB-231,"Fibroblast, stromal and muscle",-0.741695606992495,in_range31,solid,1067.0
+MDA-MB-231BR,"Fibroblast, stromal and muscle",-0.9802483735910577,in_range31,solid,1055.0
+MDA-MB-4175,"Fibroblast, stromal and muscle",-1.3514706405527581,in_range31,solid,1073.0
+MDA-MB-4180,"Fibroblast, stromal and muscle",-0.4014587966282819,in_range31,solid,1111.0
+MPNST,"Fibroblast, stromal and muscle",0.07947894787825782,in_range31,solid,1079.0
+NCI-H2373,"Fibroblast, stromal and muscle",-2.7214240207166815,in_range31,solid,927.0
+ORT,"Fibroblast, stromal and muscle",1.944974845607774,in_range31,solid,964.0
+PANC-1,"Fibroblast, stromal and muscle",-1.6136349759508795,in_range31,solid,600.0
+PC-3,"Fibroblast, stromal and muscle",-0.8713176760100652,in_range31,solid,961.0
+PC-9,"Fibroblast, stromal and muscle",1.7203379786589437,in_range31,solid,1025.0
+SK-ES-1,"Fibroblast, stromal and muscle",-1.6944635491359556,in_range31,solid,631.0
+SK-N-BE(2),"Fibroblast, stromal and muscle",-1.541701176465502,in_range31,solid,978.0
+SNU-16,"Fibroblast, stromal and muscle",0.358926562439993,in_range31,solid,681.0
+Saos-2,"Fibroblast, stromal and muscle",-1.9418699024275143,in_range31,solid,817.0
+Saos-2 LM7,"Fibroblast, stromal and muscle",-0.710197286427426,in_range31,solid,1056.0
+U-2 OS,"Fibroblast, stromal and muscle",0.9259912625265783,in_range31,solid,1079.0
+VCaP,"Fibroblast, stromal and muscle",1.7785087377052058,in_range31,solid,1104.0
+WI38,conventional dendritic cell,0.510886181298852,control11,control,744.0
+LP9,conventional dendritic cell,0.054817921890746954,control11,control,1253.0
+HEK_WT,conventional dendritic cell,-0.07024481593994689,control11,control,1129.0
+N253_MEP,conventional dendritic cell,-0.6579531446217362,control11,control,1333.0
+N255_MEP,conventional dendritic cell,-0.8217793497246413,control11,control,1300.0
+N274_MEP,conventional dendritic cell,-1.1045687991938786,control11,control,1415.0
+N253_LEP,conventional dendritic cell,-1.7736958782556715,control11,control,1580.0
+N253_fibroblast,conventional dendritic cell,1.5106461527499735,control11,control,599.0
+N274_fibroblast,conventional dendritic cell,0.32159549319394076,control11,control,1027.0
+HLIEC,conventional dendritic cell,1.1012269828842678,control11,control,773.0
+LEP,conventional dendritic cell,1.5322218239039724,control11,control,1101.0
+WI38,plasmacytoid dendritic cell,1.0369161221131253,control11,control,744.0
+LP9,plasmacytoid dendritic cell,0.10071633581258788,control11,control,1253.0
+HEK_WT,plasmacytoid dendritic cell,0.4768646210934538,control11,control,1129.0
+N253_MEP,plasmacytoid dendritic cell,-0.5587839345085353,control11,control,1333.0
+N255_MEP,plasmacytoid dendritic cell,-1.0760152307554722,control11,control,1300.0
+N274_MEP,plasmacytoid dendritic cell,-0.9254077471471118,control11,control,1415.0
+N253_LEP,plasmacytoid dendritic cell,-2.2201689082401352,control11,control,1580.0
+N253_fibroblast,plasmacytoid dendritic cell,1.9905099233186898,control11,control,599.0
+N274_fibroblast,plasmacytoid dendritic cell,0.9340736201566961,control11,control,1027.0
+HLIEC,plasmacytoid dendritic cell,2.207439761395696,control11,control,773.0
+LEP,plasmacytoid dendritic cell,1.698763279488459,control11,control,1101.0
+WI38,B cell,1.0512723201192544,control11,control,744.0
+LP9,B cell,1.2477755295916144,control11,control,1253.0
+HEK_WT,B cell,0.544710326501013,control11,control,1129.0
+N253_MEP,B cell,0.05226973135361728,control11,control,1333.0
+N255_MEP,B cell,-1.0083057609594859,control11,control,1300.0
+N274_MEP,B cell,-0.6635371028431465,control11,control,1415.0
+N253_LEP,B cell,-1.4336893664327555,control11,control,1580.0
+N253_fibroblast,B cell,1.8427978236508875,control11,control,599.0
+N274_fibroblast,B cell,0.5629489250991275,control11,control,1027.0
+HLIEC,B cell,2.5808555857431053,control11,control,773.0
+LEP,B cell,0.6439418114709252,control11,control,1101.0
+WI38,macrophage,-0.23109493743695822,control11,control,744.0
+LP9,macrophage,-0.11808070741376696,control11,control,1253.0
+HEK_WT,macrophage,-0.5998147191273957,control11,control,1129.0
+N253_MEP,macrophage,-0.9151575912598966,control11,control,1333.0
+N255_MEP,macrophage,-0.19619800059595385,control11,control,1300.0
+N274_MEP,macrophage,-0.9845755985332508,control11,control,1415.0
+N253_LEP,macrophage,-0.6973701062822255,control11,control,1580.0
+N253_fibroblast,macrophage,1.031339055792463,control11,control,599.0
+N274_fibroblast,macrophage,0.9686360689831643,control11,control,1027.0
+HLIEC,macrophage,-0.02098047291320094,control11,control,773.0
+LEP,macrophage,2.2872999664828852,control11,control,1101.0
+WI38,"Fibroblast, stromal and muscle",-2.08221019394938,control11,control,744.0
+LP9,"Fibroblast, stromal and muscle",0.6538906344769168,control11,control,1253.0
+HEK_WT,"Fibroblast, stromal and muscle",-1.6693314810573872,control11,control,1129.0
+N253_MEP,"Fibroblast, stromal and muscle",2.4614232122544264,control11,control,1333.0
+N255_MEP,"Fibroblast, stromal and muscle",2.9848736473365007,control11,control,1300.0
+N274_MEP,"Fibroblast, stromal and muscle",2.0666569271947557,control11,control,1415.0
+N253_LEP,"Fibroblast, stromal and muscle",3.303730649588327,control11,control,1580.0
+N253_fibroblast,"Fibroblast, stromal and muscle",-1.788266134344495,control11,control,599.0
+N274_fibroblast,"Fibroblast, stromal and muscle",-0.2834396630657926,control11,control,1027.0
+HLIEC,"Fibroblast, stromal and muscle",-2.032601391568858,control11,control,773.0
+LEP,"Fibroblast, stromal and muscle",-0.8004386063828597,control11,control,1101.0

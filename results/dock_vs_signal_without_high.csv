@@ -1,0 +1,9 @@
+restriction,ev_side_molecule,mode,score,interactions,categories_tested,categories_bh5,median_abs_delta,median_T_NK_delta
+None,Ligand,signal,Z,474,656,498,6.058639622556353,-9.277669851905188
+None,Ligand,signal,S,474,656,426,4.4276925274130985,-6.882555367098064
+None,Receptor,dock,Z,432,656,82,1.5781166742486008,-1.2387154661589086
+None,Receptor,dock,S,432,656,402,3.6567495734412327,-4.000723127219986
+Membrane-anchored,Ligand,signal,Z,149,656,232,2.2643500172003215,-3.529811295151838
+Membrane-anchored,Ligand,signal,S,149,656,157,2.1186013461912867,-2.525312744880238
+Membrane-anchored,Receptor,dock,Z,419,656,91,1.7360721629442255,-1.5122141710212345
+Membrane-anchored,Receptor,dock,S,419,656,398,3.5993875930738213,-4.211193241714176

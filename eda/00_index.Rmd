@@ -1,6 +1,6 @@
 ---
-title: "00. Study Index & Analytical Roadmap: EVChat Proteomic Compatibility Walkthrough"
-subtitle: "Biological & Mathematical Formulation, Public Data Acquisition, Chained Pipeline, and Manuscript Crosswalk"
+title: "00. Study Index & Analytical Roadmap: Mapping Extracellular Vesicle Communication Across Human Single-Cell Atlases with EVChat"
+subtitle: "Biological & Mathematical Formulation, Public Data Acquisition, Chained Pipeline (01 to 05), and Manuscript Crosswalk"
 author: "Amir Asiaee, James P. Long, and Heather H. Pua"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
@@ -70,7 +70,7 @@ show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
 }
 
 EDA_DIR     <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
-PACKAGE_DIR <- normalizePath(file.path(EDA_DIR, ".."), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(Sys.getenv("EV_CODE_ROOT", file.path(EDA_DIR, "..")), mustWork = TRUE)
 DATA_DIR    <- Sys.getenv("EV_DATA_DIR", Sys.getenv("DATA_CACHE", file.path(PACKAGE_DIR, "data")))
 RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
 FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
@@ -78,23 +78,25 @@ DERIVED_DIR <- file.path(RESULTS_DIR, "derived")
 dir.create(DERIVED_DIR, recursive = TRUE, showWarnings = FALSE)
 ```
 
-> **EDA Walkthrough Navigation:** **00. Index** | [01. Data Download & QC](01_data_download_and_qc.html) | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | [03. Tumor TME & Explants](03_tumor_tme_and_explants.html) | [04. Primary Human T-Cell EVs](04_primary_human_tcell_ev.html)
+> **EDA Walkthrough Navigation:** **00. Index** | [01. Data Download & QC](01_data_download_and_qc.html) | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | [03. Depth, Topology & Nulls](03_depth_topology_and_nulls.html) | [04. Tumor TME & Explants](04_tumor_tme_and_explants.html) | [05. Primary Human T-Cell EVs](05_primary_human_tcell_ev.html)
 
 # Executive Overview
 
-This four-part Exploratory Data Analysis (EDA) and reproducible walkthrough suite accompanies:
+This five-stage Exploratory Data Analysis (EDA) and chained reproducible walkthrough suite accompanies the finalized *Journal of Extracellular Vesicles* (*JEV*) manuscript:
 
-> **EVChat Reveals That Extracellular Vesicle Proteomes Reshape Predicted Immune and Stromal Communication Beyond Cellular Profiles**  
+> **Mapping Extracellular Vesicle Communication Across Human Single-Cell Atlases with EVChat**  
 > Amir Asiaee$^{1,*}$, James P. Long$^{2}$, and Heather H. Pua$^{3,\dagger}$  
 > $^{1}$Department of Biostatistics, Vanderbilt University Medical Center, Nashville, TN, USA  
 > $^{2}$Department of Biostatistics, The University of Texas MD Anderson Cancer Center, Houston, TX, USA  
 > $^{3}$Department of Pathology, Microbiology and Immunology, Vanderbilt University Medical Center, Nashville, TN, USA  
 > $^*$Correspondence: `amir.asiaeetaheri@vumc.org` | $^\dagger$Senior author.
 
-**No raw datasets are committed or bundled in this repository.** Every report in `eda/` supports **dual-mode execution**:
+**Dual-purpose design:** Every report (`01` through `05`) unfolds like a human scientist exploring the proteomic tables and single-cell receptor atlases from scratch—inspecting dimensions, column dictionaries, missingness, hand-traced concrete protein and sample records, and raw exploratory plots before fitting any model—while chaining clean local derived tables (`../results/derived/step01_*` through `step05_*`) that reproduce every statistical test, table, and publication figure (**Figures 2–6** and **Tables 1–3**) in the manuscript.
 
-- **Full raw-to-final mode (`EV_DATA_DIR=./data` populated):** After running `python3 scripts/00_download_data.py --data-dir ./data` (or setting `AUTO_DOWNLOAD_PUBLIC_DATA=1`), the notebooks parse the raw PRIDE mass-spectrometry workbooks, `CELLxGENE` Census matrix, `CellChatDB`, `UniProt`, and `Morales-Sanfrutos` serum list directly using `src/evtropism.py` and `src/controls.py`.
-- **Fast derived-table verification mode (lightweight GitHub clone):** When `./data` has not yet been downloaded, every chunk runs cleanly against the compact derived tables in `./results/` and `./metadata/`, performs all exploratory checks, and regenerates **Figures 2–6** directly via `src/figures_results.py`.
+**Dual-mode execution (zero bundled raw data):**
+
+- **Full raw-to-final mode (`EV_DATA_DIR=./data` populated):** After running `python3 scripts/00_download_data.py --data-dir ./data` (or setting `AUTO_DOWNLOAD_PUBLIC_DATA=1`), the reports parse the raw PRIDE mass-spectrometry workbooks, `CELLxGENE` Census matrix, `CellChatDB`, `UniProt`, and `Morales-Sanfrutos` serum catalog directly via `src/evtropism.py` and `src/controls.py`.
+- **Fast derived-table verification mode (lightweight clone):** When `./data` has not yet been downloaded, every chunk runs cleanly against the compact staged tables in `./results/` and `./metadata/`, explicitly records `derived_fast_verification` (never faking a raw-file pass), performs all exploratory checks, and regenerates **Figures 2–6** directly via `src/figures_results.py`.
 
 ---
 
@@ -102,50 +104,57 @@ This four-part Exploratory Data Analysis (EDA) and reproducible walkthrough suit
 
 ## Layer 1: Everyday-English Biology (Why Vesicles Are Not Miniature Parent Cells)
 
-Cells continuously bud off microscopic lipid-bilayer packages called **extracellular vesicles (EVs)** into their surroundings. Think of an EV not as a shrunken copy of its parent cell, but as a curated courier envelope: cells selectively load specific surface adhesion proteins, integrins, tetraspanins (`CD9`, `CD81`, `CD63`), and signaling ligands onto vesicles while leaving most nuclear, ribosomal, and bulk metabolic machinery behind inside the cell.
+Living cells continuously release microscopic, lipid-bilayer-enclosed packages called **extracellular vesicles (EVs)** into surrounding tissues and body fluids. Think of an EV not as a shrunken photocopy of its parent cell, but as a curated courier envelope: during vesicle formation (either by budding off the outer cell membrane or sorting through internal endosomal compartments), cells selectively load specific surface adhesion proteins, integrins, tetraspanin markers (`CD9`, `CD81`, `CD63`), and signaling ligands onto vesicles while leaving most nuclear, ribosomal, and bulk metabolic machinery behind inside the cell.
 
-Standard computational cell--cell communication pipelines usually guess EV signaling by plugging **parent whole-cell** protein or RNA abundances into ligand--receptor atlases. That shortcut assumes vesicles mirror whole cells proportionately. When we actually measure isolated EV proteomes by mass spectrometry and pair them with single-cell transcriptomes of human recipient cells, two scientific issues immediately emerge:
+Existing cell--cell communication tools typically guess EV signaling by plugging **parent whole-cell** RNA or protein abundances into ligand--receptor catalogs. That shortcut assumes a vesicle's signaling surface mirrors its parent cell proportionately. When we instead measure isolated EV proteomes directly by mass spectrometry (LC-MS/MS) and match them against human single-cell receptor atlases (`CELLxGENE` Census: `656` healthy cell types across `30` organs plus `47` primary lung-adenocarcinoma tumor-microenvironment cell types), two realities emerge immediately:
 
-1. **Biological selectivity:** EVs strongly enrich extracellular matrix, adhesion, and immune-modulatory molecules relative to parent cells, shifting which recipient cell types look compatible (for example, epithelial carcinoma EVs gain compatibility with endothelial and epithelial cells while losing T/NK lymphocyte compatibility, whereas lymphoid T-cell EVs invert toward dendritic cells).
-2. **Preparation and depth artifacts:** EV proteomics detects fewer proteins than whole-cell lysates, retains low-evidence MS1 chromatographic peak-transfer entries unless filtered (`>= 2` peptide-spectrum matches), can pick up **bovine serum proteins** from fetal bovine serum (FBS) culture media that share human gene symbols (`THBS1`, `FN1`, `VTN`, `C3`), and varies across preparations in how strongly core vesicle markers are enriched relative to background protein (`PC1`).
+1. **Selective biological packaging:** EVs strongly enrich extracellular matrix, adhesion, and immune-modulatory proteins relative to parent cells, shifting which recipient cell types look compatible. For example, epithelial carcinoma EVs gain compatibility with endothelial and epithelial cells while losing T/NK lymphocyte compatibility, size-exclusion-purified myeloid leukemia EVs invert toward T/NK lymphocytes, solid-tumor EVs favor tissue macrophages over endothelium when compared against non-tumor EVs, and primary human T-cell EVs converge onto dendritic cells through both ligand signaling and surface receptor docking.
+2. **Preparation and measurement confounders:** Mass spectrometry detects less than half as many proteins in EV preparations as in matched whole-cell lysates, retains low-evidence peak-transfer entries unless filtered (`>= 2` peptide-spectrum matches), can co-isolate residual **fetal bovine serum (FBS)** proteins from culture broth that share identical human gene symbols (`THBS1`, `C3`, `FN1`, `VTN`), and varies across preparations in how strongly canonical core-EV markers are enriched relative to background proteins (`PC1`).
 
-EVChat accounts for both selective cargo loading and these preparation confounders before prioritizing candidate vesicle-to-recipient interactions.
+EVChat controls for both measurement confounders and selective cargo loading before scoring candidate vesicle-to-recipient partnerships across human atlases.
 
 ## Layer 2: Biology-Grounded Mathematical Formulation
 
-Let $x_{sg} \ge 0$ denote the measured protein abundance (normalized MS1 area or LFQ intensity) of human gene symbol $g \in \mathcal{G}$ in proteomic preparation $s$, and let $\mathcal{D}_s = \{g \in \mathcal{G} : x_{sg} > 0\}$ be the sample's detected proteome after source-level peptide quality control (excluding contaminants, `< 2` unique peptides, and `< 2` PSM peak-transfer entries where available) and removal of the 642-symbol bovine serum homolog mask $\mathcal{B}$.
+Every symbol below maps directly to its physical measurement and biological role:
 
-1. **Within-sample sender rank availability ($a_{sg}$):** To remove instrument-scale and library-size shifts between EV and cellular proteomes, each sample's detected proteins are mapped to within-sample percentile ranks:
+- **Measured proteomic abundance ($x_{sg}$):** Non-negative LC-MS/MS protein abundance (normalized MS1 area or LFQ intensity) of human gene symbol $g \in \mathcal{G}$ (where $\mathcal{G}$ is the universe of reviewed human protein-coding gene symbols) in proteomic preparation $s$ (an isolated EV preparation or a matched parent whole-cell lysate).
+- **QC-filtered detected proteome ($\mathcal{D}_s$):** The subset $\mathcal{D}_s = \{g \in \mathcal{G} : x_{sg} > 0\} \setminus \mathcal{B}$ of detected proteins in sample $s$ after source-level peptide QC (removing contaminants, `< 2` unique peptides, and `< 2` PSM peak-transfer entries where available) and excluding the 642-symbol bovine-serum homolog mask $\mathcal{B}$ compiled from Morales-Sanfrutos et al. (2026).
+
+1. **Within-sample sender rank availability ($a_{sg}$):** To place shallower EV proteomes and deeper whole-cell proteomes on a common unitless $[0, 1]$ scale without library-size distortion, each sample's detected proteins are mapped to within-sample percentile ranks:
 
    $$a_{sg} = \frac{\operatorname{rank}_{g' \in \mathcal{D}_s}(x_{sg'})}{|\mathcal{D}_s|} \quad (g \in \mathcal{D}_s), \qquad a_{sg} = 0 \quad (g \notin \mathcal{D}_s).$$
 
-2. **Recipient transcript availability ($b_{hg}$):** In the `CELLxGENE` Census (`2025-11-08`), $w_{hg}$ is the mean normalized scRNA-seq count of receptor/ligand gene $g$ across up to 300 sampled primary human cells in tissue-and-cell-type group $h \in \{1, \dots, H\}$ (`2,113` healthy groups spanning `656` Cell Ontology categories across `30` tissues, plus `47` primary lung-adenocarcinoma lung-tissue TME groups), transformed as $b_{hg} = \log(1 + w_{hg})$.
+2. **Recipient transcript availability ($b_{hg}$):** In the `CELLxGENE` Census (`2025-11-08`), $w_{hg} \ge 0$ is the mean normalized scRNA-seq count of receptor or counter-ligand gene $g$ across up to 300 sampled primary human cells in tissue-and-cell-type group $h \in \{1, \dots, H\}$ (`2,113` healthy tissue-cell groups spanning `656` Cell Ontology labels across `30` organs, plus `47` primary lung-adenocarcinoma tumor-microenvironment groups), log-transformed as $b_{hg} = \log(1 + w_{hg})$.
 
-3. **Two interaction modes and complex-limiting minima ($\lambda_{sp}, \eta_{hp}$):** Each curated `CellChatDB v2` protein interaction $p \in \mathcal{P}_d$ specifies ligand subunits $\Lambda_p$ and receptor subunits $\Gamma_p$. Because heteromeric complexes require all subunits, availability follows the limiting-subunit minimum:
-   - In **`ligand-signaling` mode** (EV delivers ligand, recipient expresses receptor):
+3. **Two physical EV channels and limiting-subunit complex availability ($\lambda_{sp}, \eta_{hp}$):** Each curated `CellChatDB v2` protein interaction $p \in \mathcal{P}_d$ (eligible complexes in dataset $d$) specifies a ligand subunit set $\Lambda_p \subset \mathcal{G}$ and a receptor subunit set $\Gamma_p \subset \mathcal{G}$. Because heteromeric complexes require all constituent subunits, complex availability is governed by the limiting subunit:
+
+   - **Primary `ligand-signaling` channel ($L_s \to R_h$):** Vesicle $s$ carries ligand complex $\Lambda_p$; recipient cell group $h$ expresses receptor complex $\Gamma_p$:
 
      $$\lambda_{sp} = \min_{g \in \Lambda_p} a_{sg}, \qquad \eta_{hp} = \min_{g \in \Gamma_p} b_{hg}.$$
 
-   - In **`receptor-docking` mode** (EV displays surface receptor/adhesion complex, recipient presents ligand—critical for T-cell EVs carrying `CD4`, `ITGAL/ITGB2`, and `CD2`): roles swap so $\lambda_{sp} = \min_{g \in \Gamma_p} a_{sg}$ and $\eta_{hp} = \min_{g \in \Lambda_p} b_{hg}$.
+   - **Complementary `receptor-docking` channel ($R_s \leftrightarrow L_h$):** Vesicle $s$ displays surface receptor/adhesion complex $\Gamma_p$ (e.g., `CD4`, `ITGAL+ITGB2`, `CD2` on T-cell EVs) that docks onto counter-ligand $\Lambda_p$ presented by recipient cell $h$ (e.g., MHC-II, `ICAM1`, `CD58` on dendritic cells):
 
-4. **Exact closed-form standardized compatibility ($Z_{sh}$):** Standardizing $\lambda_{sp}$ across sender samples (or against a frozen sender reference panel for single-sample portability) and $\eta_{hp}$ across recipient groups, and clipping at $[-3, 3]$, gives $\alpha_{sp}$ and $\beta_{hp}$. Comparing the observed inner product $E_{sh} = P^{-1/2}\sum_{p=1}^P \alpha_{sp}\beta_{hp}$ against all $P!$ uniform permutations $\pi \in \mathfrak{S}_P$ of receptor profiles across interaction slots yields the exact closed-form score:
+     $$\lambda_{sp} = \min_{g \in \Gamma_p} a_{sg}, \qquad \eta_{hp} = \min_{g \in \Lambda_p} b_{hg}.$$
+
+4. **Exact closed-form standardized compatibility ($Z_{sh}$):** Standardizing $\lambda_{sp}$ across sender samples (or against a frozen 108-profile Hoshino sender reference for batch-invariant single-sample scoring) and $\eta_{hp}$ across recipient groups, with clipping at $[-3, 3]$, gives $\alpha_{sp}$ and $\beta_{hp}$. Comparing the observed inner product $E_{sh} = P^{-1/2}\sum_{p=1}^P \alpha_{sp}\beta_{hp}$ against all $P!$ uniform permutations $\pi \in \mathfrak{S}_P$ of receptor profiles across the $P = |\mathcal{P}_d|$ interaction slots yields the exact closed-form compatibility score:
 
    $$Z_{sh} = \frac{E_{sh} - \mathbb{E}_\pi[E^\pi_{sh}]}{\sqrt{\operatorname{Var}_\pi(E^\pi_{sh})}} = \sqrt{P - 1}\;\operatorname{cor}_p(\alpha_{sp}, \beta_{hp}).$$
 
-5. **Companion uncentered, specificity, and degree-balanced scores ($A_{sh}, S_{sh}, B_{sh}$):** Because $Z_{sh}$ standardizes away total ligand load, we evaluate three complementary summaries:
-   - **Uncentered availability:** $A_{sh} = P^{-1}\sum_{p=1}^P \lambda_{sp}\eta^+_{hp}$ where $\eta^+_{hp} = \eta_{hp} / \max_{h'}\eta_{h'p} \in [0, 1]$.
-   - **Two-way centered log-specificity:** $S_{sh} = \ell_{sh} - \bar\ell_{s\cdot} - \bar\ell_{\cdot h} + \bar\ell_{\cdot\cdot}$ with $\ell_{sh} = \log\{\max(A_{sh}, 10^{-12})\}$, isolating relative cell-type preference over shared receptor breadth.
-   - **Degree-balanced ligand baseline:** $B_{sh} = |\mathcal{L}|^{-1}\sum_{\ell \in \mathcal{L}} a_{s\ell}\bigl(|\mathcal{P}(\ell)|^{-1}\sum_{p \in \mathcal{P}(\ell)} \eta^+_{hp}\bigr)$ over deduplicated ligands $\mathcal{L}$, verifying that multi-partner database hubs do not distort relative rankings.
+5. **Companion uncentered availability ($A_{sh}$), two-way log-specificity ($S_{sh}$), and degree-balanced baseline ($B_{sh}$):**
 
-6. **Paired inference ($\delta_{ic}, \tau_c$):** For paired cell-line panels ($n_d = 6$ bladder lines; $n_d = 3$ colorectal lines), category scores are averaged across tissues per Cell Ontology label $c$, line-level differences $\delta_{ic} = \bar Y_{iVc} - \bar Y_{iWc}$ are tested via paired $t$ tests on $n_d - 1$ df (with BH/BY FDR and exact $2^{n_d}$ sign-flip checks) and scaled by the within-line pooled replicate SD $\tau_c = \sqrt{(2n_d)^{-1}\sum_i (s^2_{iVc} + s^2_{iWc})}$.
+   - **Uncentered availability:** $A_{sh} = P^{-1}\sum_{p=1}^P \lambda_{sp}\eta^+_{hp}$, where $\eta^+_{hp} = \eta_{hp} / \max_{h'} \eta_{h'p} \in [0, 1]$ normalizes each receptor complex to its peak across human recipient groups.
+   - **Two-way centered log-specificity:** $S_{sh} = \ell_{sh} - \bar\ell_{s\cdot} - \bar\ell_{\cdot h} + \bar\ell_{\cdot\cdot}$ with $\ell_{sh} = \log\{\max(A_{sh}, 10^{-12})\}$, subtracting each recipient's baseline receptor breadth without rewarding shared absence.
+   - **Degree-balanced ligand baseline:** $B_{sh} = |\mathcal{L}|^{-1}\sum_{\ell \in \mathcal{L}} a_{s\ell}\bigl(|\mathcal{P}(\ell)|^{-1}\sum_{p \in \mathcal{P}(\ell)} \eta^+_{hp}\bigr)$ over deduplicated ligands $\mathcal{L}$, verifying that multi-partner hub ligands do not distort rankings.
+
+6. **Paired EV communication shift ($\Delta_c$) and confounder-adjusted cross-line OLS:** For paired cell-line panels ($n_d = 6$ bladder lines; $n_d = 3$ colorectal lines), group scores are averaged across tissues per Cell Ontology cell type $c \in \{1, \dots, 656\}$. Line-level EV-minus-cell differences $\delta_{ic} = \bar Y_{iVc} - \bar Y_{iWc}$ are tested by paired $t$-tests on $n_d - 1$ df (with BH/BY FDR and exact $2^{n_d}$ sign-flip tests) and scaled by the pooled within-line replicate SD $\tau_c = \sqrt{(2n_d)^{-1}\sum_{i=1}^{n_d}(s^2_{iVc} + s^2_{iWc})}$ to define the replicate-scaled EV communication shift $\Delta_c = \bar\delta_c / \tau_c$. For unpaired cross-line comparisons (Hoshino `56` tumor vs. `11` non-tumor EVs), ordinary least squares adjusts each recipient cell type for sample-level mean core-EV marker rank.
 
 ---
 
-# Public Dataset Download Instructions & Environment Setup
+# Public Dataset Download Instructions & Accession Manifest
 
-## How to Reproduce From Scratch (Zero Bundled Raw Data)
+### Rationale / Thought
 
-Clone the repository, create the Python + R environment, download all public datasets from their primary repositories, and run the pipeline or knit this `eda/` walkthrough suite:
+Before exploring any numbers, we verify that every public dataset—six PRIDE proteomics cohorts, `CellChatDB v2`, `UniProtKB`, and the `Morales-Sanfrutos` bovine serum catalog—has a deterministic programmatic download entry in `../scripts/00_download_data.py` with SHA-256 verification.
 
 ```bash
 # 1. Create environment (Conda recommended, or pip + R)
@@ -163,12 +172,8 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 python3 scripts/03_make_figures_tables.py --results-dir ./results --figures-dir ./figures
 
 # 4. Knit the sequential EDA walkthrough (works both with ./data and in fast ./results mode)
-Rscript -e "for (f in sort(list.files('eda', pattern='^0[0-4]_.*\\\\.Rmd$', full.names=TRUE))) rmarkdown::render(f, envir=new.env(parent=globalenv()))"
+Rscript -e "for (f in sort(list.files('eda', pattern='^0[0-5]_.*\\\\.Rmd$', full.names=TRUE))) rmarkdown::render(f, envir=new.env(parent=globalenv()))"
 ```
-
-## Public Accession & Source Manifest
-
-Let's inspect the exact programmatic download manifest directly from `../scripts/00_download_data.py` so every URL, accession, and SHA-256 checksum is verified live.
 
 ```{python inspect-manifest}
 import ast
@@ -207,11 +212,10 @@ for item in manifest:
     })
 manifest_df = pd.DataFrame(rows)
 
-# Check whether raw data directory is currently populated
 data_dir = Path(r.DATA_DIR)
 raw_present = data_dir.exists() and any(data_dir.rglob("*"))
 mode_msg = (
-    f"FULL RAW MODE: raw cache found at {data_dir}"
+    "FULL RAW MODE: raw cache populated in EV_DATA_DIR"
     if raw_present else
     "DERIVED FAST-VERIFICATION MODE: ./data not yet downloaded; chunks verify against ./results/ and ./metadata/."
 )
@@ -219,12 +223,14 @@ print(mode_msg)
 ```
 
 ```{r show-manifest}
-show_tbl(py$manifest_df, caption = "Table 0.1: Public dataset download manifest parsed from scripts/00_download_data.py (plus CELLxGENE Census 2025-11-08 via cellxgene_census).")
+show_tbl(py$manifest_df, caption = "Table 0.1: Public dataset download manifest parsed live from scripts/00_download_data.py (plus CELLxGENE Census 2025-11-08 via cellxgene_census).")
 ```
 
 **What do we see?**
 
-All six PRIDE proteomics cohorts (`PXD071837`, `PXD037651`, `PXD061404`, `PXD015210`, `PXD018301`, `PXD075986`), `CellChatDB v2` (`jinworks/CellChat`), `UniProtKB` reviewed human proteome (`UP000005640`), and the `Morales-Sanfrutos 2026` bovine serum catalog (`PXD062547` / `PMC12992123`) have deterministic download rules in `scripts/00_download_data.py` with SHA-256 verification on all proteomics files, while `scripts/01_preprocess.py` queries `cellxgene_census` (`2025-11-08`) to construct the `2,113` healthy + `3,953` disease/TME recipient expression reference.
+All six PRIDE proteomics cohorts (`PXD071837` bladder, `PXD037651` colorectal, `PXD061404` SEC-AML, `PXD015210` organotropic breast cancer, `PXD018301` Hoshino multi-tumor atlas + serum-free lung explants, `PXD075986` primary human T-cell EVs), `CellChatDB v2`, `UniProtKB` (`UP000005640`), and the `Morales-Sanfrutos 2026` bovine serum catalog (`PXD062547` / `PMC12992123`) have deterministic download entries with SHA-256 verification.
+
+**Decision point:** We proceed to the five-report sequential chain (`01` through `05`) so each stage inspects raw/staged tables, saves clean derived intermediate artifacts to `../results/derived/`, and verifies every manuscript number and figure.
 
 ---
 
@@ -236,39 +242,43 @@ roadmap_df <- data.frame(
     "00_index.Rmd",
     "01_data_download_and_qc.Rmd",
     "02_ev_vs_parent_cell.Rmd",
-    "03_tumor_tme_and_explants.Rmd",
-    "04_primary_human_tcell_ev.Rmd"
+    "03_depth_topology_and_nulls.Rmd",
+    "04_tumor_tme_and_explants.Rmd",
+    "05_primary_human_tcell_ev.Rmd"
   ),
   Scientific_Stage = c(
-    "Overview, biology + math formulation, download instructions, roadmap",
-    "Public data provenance, depth imbalance, bovine serum carryover, Rodrigues PC1 (42.0%) & 81->8->0 check",
-    "Bladder, colorectal & SEC AML EV-vs-cell divergence; depth thinning, 499-draw slot nulls & membrane topology",
-    "Hoshino 56 tumor vs 11 non-tumor atlas, 7 NSCLC in 47 LUAD TME, 14 serum-free surgical lung explants",
-    "Hu 2026 primary human T-cell EV QC, receptor-docking vs ligand-signaling convergence on DCs, TCR activation"
+    "Overview, two-layer biology + math formulation, download instructions, roadmap",
+    "Raw/staged schema audit, concrete protein & sample walkthroughs, depth gap, bovine carryover, Rodrigues PC1 (42.0%, 81->8->0)",
+    "Single-sample frozen-reference portability, bladder (PXD071837), colorectal (PXD037651) & SEC-AML (PXD061404) EV-vs-cell divergence",
+    "Depth thinning (20 draws), 499-draw within-class receptor-slot nulls, UniProt membrane topology, additive ligand decomposition",
+    "Hoshino 56 tumor vs 11 non-tumor atlas (8-donor sensitivity), 7 NSCLC in 47 LUAD TME, 14 paired serum-free surgical lung explants",
+    "Hu 2026 primary human T-cell EV QC (PXD075986), dock vs signal convergence on cDCs, TCR activation boost (+7.21 Z) & final assertions"
   ),
   Chained_Outputs = c(
     "derived/ directory initialized",
     "step01_filter_ledger.csv, step01_bovine_ligands.csv, step01_rodrigues_pc1.csv, step01_hoshino_depth.csv",
-    "step02_bladder_colorectal.csv, step02_blochl_aml.csv, step02_sensitivity_controls.csv",
-    "step03_hoshino_56vs11.csv, step03_luad_tme.csv, step03_explants_14.csv",
-    "step04_tcell_ev_dock_vs_signal.csv, step04_tcell_drivers.csv, step04_final_assertions.csv"
+    "step02_bladder_colorectal.csv, step02_blochl_aml.csv, step02_single_sample_check.csv",
+    "step03_sensitivity_controls.csv, step03_mapping_nulls.csv, step03_ligand_shares.csv",
+    "step04_hoshino_56vs11.csv, step04_luad_tme.csv, step04_explants_14.csv",
+    "step05_tcell_ev_dock_vs_signal.csv, step05_tcell_drivers.csv, step05_final_assertions.csv"
   ),
   Reproduced_Manuscript_Outputs = c(
     "Graphical Abstract, Fig. 1, Table 4",
     "Fig. 4, Tables S2, S3, S6, S7, S14, Data S3, Data S4",
-    "Fig. 2, Fig. 3, Fig. S1, Tables 1-3, Tables S4, S5, S11, S17, Data S1, Data S2, Data S5, Data S6",
+    "Fig. 2, Fig. S1, Table 2, Table S8, Table S17, Data S1, Data S6",
+    "Fig. 3, Table 1, Table 3, Tables S4, S5, S11, Data S2, Data S5",
     "Fig. 4, Fig. 5 (shift_bar + bipartite_shift), Table S15, Data S7, Data S7b, Data S8",
     "Fig. 6 (bipartite_shift + cargo + drivers), Table S16, Data S9"
   )
 )
-show_tbl(roadmap_df, caption = "Table 0.2: Sequential EDA chain, intermediate derived artifacts, and manuscript crosswalk.")
+show_tbl(roadmap_df, caption = "Table 0.2: Sequential five-stage EDA chain, chained intermediate artifacts, and manuscript crosswalk.")
 ```
 
 ```{r exec-table1}
 t1_path <- file.path(RESULTS_DIR, "Table1_bladder_summary.csv")
 if (file.exists(t1_path)) {
   t1 <- read.csv(t1_path, check.names = FALSE)
-  show_tbl(t1, caption = "Table 0.3: Headline bladder EV-vs-parent-cell divergence summary (Table1_bladder_summary.csv).")
+  show_tbl(t1, caption = "Table 0.3: Headline bladder EV-vs-parent-cell divergence summary across filtering, depth, and scoring choices (Table1_bladder_summary.csv).")
 }
 ```
 
@@ -277,9 +287,11 @@ if (file.exists(t1_path)) {
 ```{r embed-fig1, out.width="92%", fig.cap="Figure 1 and Graphical Abstract from the EVChat pipeline."}
 cands <- c(
   file.path(FIGURES_DIR, "png", "graphical_abstract.png"),
-  file.path(FIGURES_DIR, "png", "fig1_workflow.png")
+  file.path(FIGURES_DIR, "png", "fig1_workflow.png"),
+  file.path(FIGURES_DIR, "wave1", "png", "graphical_abstract.png"),
+  file.path(FIGURES_DIR, "wave1", "png", "fig1_workflow.png")
 )
-imgs <- cands[file.exists(cands)]
+imgs <- unique(cands[file.exists(cands)])
 if (length(imgs) > 0) {
   knitr::include_graphics(imgs)
 } else {
@@ -288,4 +300,4 @@ if (length(imgs) > 0) {
 }
 ```
 
-**Next step:** Proceed to [01. Data Download & QC](01_data_download_and_qc.html) to inspect raw data provenance, proteome depth disparities, bovine serum carryover, and core-EV marker `PC1` confounding.
+**Next step:** Proceed to [01. Data Download & QC](01_data_download_and_qc.html) to open the staged EV vs. parent-cell proteomics tables from scratch (`dim()`, column dictionary, `head(10)`, missingness, concrete protein and sample walkthroughs), visualize raw distributions, and uncover the bovine-serum and core-EV `PC1` confounders.

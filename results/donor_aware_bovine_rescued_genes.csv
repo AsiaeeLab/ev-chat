@@ -1,0 +1,1927 @@
+gene_symbol,tier,has_tm_gpi,is_core_ev_17,in_cellchatdb,donor_cell_type,n_atlas_groups,mean_log1p_fraction,mean_log1p_per_10k,expr_threshold,decision,all_tiers_decision
+A1BG,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+A2M,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AAK1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AARS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ABCB4,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ABCC1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ACAT2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ACE2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ACLY,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ACO1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ACOT2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ACSL4,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ACSS2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ADAMTS13,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ADAMTSL4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ADGRE5,Tier2_membrane_coreEV,True,False,True,T cell,27,0.0002615636472559667,1.2317066421350082,0.1,rescued,rescued
+ADGRG6,Tier2_membrane_coreEV,True,False,True,T cell,27,3.1955446454217303e-06,0.030465020363506616,0.1,masked,masked
+ADH4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ADH5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ADIPOQ,Tier1_soluble,False,False,True,T cell,27,3.2938399469456653e-06,0.023953710885740206,0.1,masked,masked
+ADK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ADSL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AFDN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AFP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AGL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AGRN,Tier1_soluble,False,False,True,T cell,27,3.5135541835829095e-06,0.03345055454810438,0.1,masked,masked
+AGT,Tier1_soluble,False,False,True,T cell,27,2.923761457978672e-06,0.025591343617121638,0.1,masked,masked
+AHCY,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AHNAK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AHSG,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AKR1A1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AKR1B1,Tier1_soluble,False,False,False,T cell,27,5.5946545699990826e-05,0.41254552296304836,0.1,masked,rescued
+AKR1D1,Tier1_soluble,False,False,False,T cell,27,9.070737089056057e-07,0.008841562097523101,0.1,masked,masked
+AKR7A2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ALB,Tier1_soluble,False,False,False,T cell,27,5.128087247600329e-06,0.03474318295501511,0.1,masked,masked
+ALDH16A1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ALDH1A1,Tier1_soluble,False,False,False,T cell,27,3.222658140561337e-05,0.22114825032200627,0.1,masked,rescued
+ALDH1L1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ALDH8A1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ALDH9A1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ALOX12,Tier1_soluble,False,False,False,T cell,27,1.4178874651633117e-06,0.01371525559106722,0.1,masked,masked
+ALOX15,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ALPL,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+AMBP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AMDHD1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AMY2B,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ANGPTL6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ANXA1,Tier1_soluble,False,False,True,T cell,27,0.0008375978806772074,2.062031202450991,0.1,masked,rescued
+ANXA11,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ANXA5,Tier1_soluble,False,False,False,T cell,27,0.00014577340231633883,0.8299363825263925,0.1,masked,rescued
+ANXA6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AOC3,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+AOX1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AP1G2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AP3B1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APAF1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APEH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APLP1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+APOA1,Tier1_soluble,False,False,True,T cell,27,3.231156539431563e-06,0.030428061626898775,0.1,masked,masked
+APOA2,Tier1_soluble,False,False,True,T cell,27,1.5532321978204728e-06,0.01339496466427954,0.1,masked,masked
+APOA4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APOB,Tier1_soluble,False,False,True,T cell,27,6.934513272918601e-07,0.006524157176644308,0.1,masked,masked
+APOC3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APOC4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APOD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APOE,Tier1_soluble,False,False,True,T cell,27,4.7327040437483355e-05,0.29804223210887976,0.1,masked,rescued
+APOF,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APOH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APOM,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APON,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+APRT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+AQP1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ARHGAP45,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ARL2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ARSG,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ART5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ASL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ASPN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ASS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ATIC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ATP1A2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ATP1A4,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ATP6V1E2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+B2M,Tier1_soluble,False,False,False,T cell,27,0.009415689740580768,4.322984016916995,0.1,masked,rescued
+BHMT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BLVRA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BLVRB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BMP2K,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BNIP3,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+BOLA-A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BPGM,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BPIFB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+BTK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C1QA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C1QB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C1QC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C1R,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C1S,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C25H16orf54,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C3,Tier1_soluble,False,False,True,T cell,27,3.5696888683577734e-05,0.24761977702876622,0.1,masked,rescued
+C4A,Tier1_soluble,False,False,True,T cell,27,1.776365160280101e-08,0.00017721192674428576,0.1,masked,masked
+C4BPA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C5,Tier1_soluble,False,False,True,T cell,27,3.656935517758451e-06,0.03519535832677592,0.1,masked,masked
+C5AR1,Tier2_membrane_coreEV,True,False,True,T cell,27,1.616454147710936e-05,0.1292201094403166,0.1,rescued,rescued
+C6,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+C7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C8A,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+C8B,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+C8G,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+C9,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CACNA2D1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CAD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CALU,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAP1,Tier1_soluble,False,False,True,T cell,27,0.000234977439263831,1.1578360556920584,0.1,masked,rescued
+CAPN2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAPN5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAPNS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAPS2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAPZA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAPZA2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAPZB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CASP6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CAT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CATHL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CATHL4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CBR1,Tier1_soluble,False,False,False,T cell,27,3.662034437034277e-05,0.2955645011323818,0.1,masked,rescued
+CCDC50,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CCT5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CCT6A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CCT7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CCT8,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CD226,Tier2_membrane_coreEV,True,False,True,T cell,27,0.00011871231090020219,0.6710969769491156,0.1,rescued,rescued
+CD37,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CD48,Tier2_membrane_coreEV,True,False,True,T cell,27,0.00023604478201128944,1.135002315005986,0.1,rescued,rescued
+CD55,Tier2_membrane_coreEV,True,False,True,T cell,27,0.00020848392189308282,1.0727477581823746,0.1,rescued,rescued
+CD58,Tier2_membrane_coreEV,True,False,False,T cell,27,8.625222799829426e-05,0.5848734319794617,0.1,rescued,rescued
+CD5L,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CD63,Tier2_membrane_coreEV,True,True,False,T cell,27,0.00032128491694428604,1.270660575070373,0.1,rescued,rescued
+CD82,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CD9,Tier2_membrane_coreEV,True,True,False,T cell,27,9.219160411460173e-05,0.5044537450528398,0.1,rescued,rescued
+CFB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CFH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CFHR5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CFI,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CGN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CHD9,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CHIA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CIAO3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CIT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CL43,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CLASP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CLDN5,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CLEC11A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CLIC1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CLIC3,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CLU,Tier1_soluble,False,False,False,T cell,27,9.55135007409805e-05,0.5466455090694275,0.1,masked,rescued
+CMTM3,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+CNDP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CNP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CNTN1,Tier2_membrane_coreEV,True,False,True,T cell,27,9.561784248175285e-06,0.07453613053002871,0.1,masked,masked
+CNTNAP5,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+COL10A1,Tier1_soluble,False,False,False,T cell,27,7.896322786990613e-06,0.0693776242787606,0.1,masked,masked
+COL1A1,Tier1_soluble,False,False,True,T cell,27,0.00010692452541176426,0.38126717477821637,0.1,masked,rescued
+COL1A2,Tier1_soluble,False,False,True,T cell,27,0.00010186799625480153,0.41026127460459966,0.1,masked,rescued
+COL6A1,Tier1_soluble,False,False,True,T cell,27,2.3129448817116764e-05,0.1816406141122456,0.1,masked,rescued
+COL6A2,Tier1_soluble,False,False,True,T cell,27,3.799954726245903e-05,0.2816154803983227,0.1,masked,rescued
+COL6A3,Tier1_soluble,False,False,True,T cell,27,2.5702633864108332e-05,0.19270993826523894,0.1,masked,rescued
+COL6A5,Tier1_soluble,False,False,True,T cell,27,4.538764567399879e-08,0.00045136700529699005,0.1,masked,masked
+COL6A6,Tier1_soluble,False,False,True,T cell,27,2.140616705866026e-06,0.020560059517999222,0.1,masked,masked
+COLEC10,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+COLEC11,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+COLEC12,Tier2_membrane_coreEV,True,False,False,T cell,27,8.882745377345008e-06,0.07749020562956695,0.1,masked,masked
+COMP,Tier1_soluble,False,False,True,T cell,27,3.212786844170098e-06,0.028374486247149406,0.1,masked,masked
+CORO1A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CORO1B,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CPB2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CPN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CPN2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CREG1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CRYZ,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CSAD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CSN1S1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CSN2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CSN3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CTPS2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CTRB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CTSC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CTSD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+CTSF,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DCXR,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DERA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DHFR,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DNM3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DNPEP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DOK2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DPP3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DPYD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DPYS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DPYSL2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DPYSL3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DTD1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+DYNC1H1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ECM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EEF1D,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EEF2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EHD2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EHD3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EMILIN3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EML2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ENAH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ENO1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ENO3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EPHX2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EPRS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ESD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+EXT2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+EZR,Tier1_soluble,False,False,False,T cell,27,0.0004023135826899814,1.5296706881647455,0.1,masked,rescued
+F10,Tier1_soluble,False,False,False,T cell,27,2.707816990149571e-06,0.025829001860483182,0.1,masked,masked
+F11,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+F11R,Tier2_membrane_coreEV,True,False,True,T cell,27,1.8853943829601687e-05,0.1675861557401294,0.1,rescued,rescued
+F13A1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+F13B,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+F2,Tier1_soluble,False,False,True,T cell,27,1.3313858951225128e-07,0.0013247960563391012,0.1,masked,masked
+F5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+F7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+F8,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+F9,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FAM20C,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+FAP,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+FBL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FBLN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FBP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FBXO30,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FCER1G,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+FCGBP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FCN2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FCSK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FDPS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FERMT3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FETUB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FGA,Tier1_soluble,False,False,False,T cell,27,5.364037231014713e-07,0.005020118780458658,0.1,masked,masked
+FGB,Tier1_soluble,False,False,False,T cell,27,1.4024265253694272e-06,0.01195522924948169,0.1,masked,masked
+FGG,Tier1_soluble,False,False,False,T cell,27,1.0640640998098984e-06,0.010001079157078707,0.1,masked,masked
+FGR,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FKBP4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FLNA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FLOT1,Tier2_membrane_coreEV,False,True,False,T cell,27,6.008469048007442e-05,0.44386750288926247,0.1,rescued,rescued
+FLOT2,Tier2_membrane_coreEV,False,True,False,T cell,27,4.556798043567687e-05,0.36560828016292807,0.1,rescued,rescued
+FMNL2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FN1,Tier1_soluble,False,False,True,T cell,27,6.557075797210091e-05,0.3562145163356576,0.1,masked,rescued
+FN3KRP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FNBP1L,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FRG1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FRY,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FRYL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FSCN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FSTL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FTCD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+FTH1,Tier1_soluble,False,False,False,T cell,27,0.002520000002422015,2.808840473330738,0.1,masked,rescued
+FTL,Tier1_soluble,False,False,False,T cell,27,0.0016841050018732847,2.483997341175583,0.1,masked,rescued
+FUCA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+G6PD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GAA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GAK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GALE,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GALK1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GALK2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GAMT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GANAB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GAPDH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GFUS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GGH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GIMAP7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GMPPB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GP1BA,Tier2_membrane_coreEV,True,False,True,T cell,27,1.4190065957555021e-06,0.013821024254302879,0.1,masked,masked
+GP1BB,Tier2_membrane_coreEV,True,False,True,T cell,27,4.132186185285725e-06,0.02967621643038679,0.1,masked,masked
+GP5,Tier2_membrane_coreEV,True,False,True,T cell,27,1.4734239569804245e-07,0.0014543807299882596,0.1,masked,masked
+GP9,Tier2_membrane_coreEV,True,False,True,T cell,27,9.557452383439077e-07,0.00861833896772478,0.1,masked,masked
+GPI,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GPLD1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GPM6B,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+GPRC5C,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+GPX1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GPX3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTA2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTM3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTT2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GSTZ1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GUCY1A1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+GYS2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+H2BC15,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+H2BC8,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+H2BE1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HABP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HAL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HBA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HBB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HECTD3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HECTD4,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+HEXA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HGD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HGFAC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HMGCS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HNRNPAB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HNRNPH2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HPCAL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HPX,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HRG,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HSP90AB1,Tier2_membrane_coreEV,False,True,False,T cell,27,,,0.1,masked,masked
+HSPA1A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HSPA6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+HSPB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+IARS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+IDH1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+IGF2R,Tier2_membrane_coreEV,True,False,True,T cell,27,8.203718210552547e-05,0.5390907127660003,0.1,rescued,rescued
+IGFALS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ILK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+INPP5B,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+IQGAP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+IQGAP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ISYNA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ITGA2,Tier2_membrane_coreEV,True,False,True,T cell,27,1.06171609192349e-05,0.09421882331941976,0.1,masked,masked
+ITGA2B,Tier2_membrane_coreEV,True,False,True,T cell,27,1.7498399913401389e-06,0.0161714438551768,0.1,masked,masked
+ITGA6,Tier2_membrane_coreEV,True,False,True,T cell,27,4.9542933953395444e-05,0.3714590028564811,0.1,rescued,rescued
+ITGAM,Tier2_membrane_coreEV,True,False,True,T cell,27,1.5686465817879588e-05,0.13722798834485464,0.1,rescued,rescued
+ITGB1,Tier2_membrane_coreEV,True,False,True,T cell,27,0.00014792096195430019,0.8588855297175997,0.1,rescued,rescued
+ITGB2,Tier2_membrane_coreEV,True,False,True,T cell,27,0.00019167150639707513,0.9507451792372313,0.1,rescued,rescued
+ITGB3,Tier2_membrane_coreEV,True,False,True,T cell,27,1.2085224177993971e-06,0.011157942044896231,0.1,masked,masked
+ITIH1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ITIH2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ITIH3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ITIH4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+JAK3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+JCHAIN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+KCNAB2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+KCNN2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+KIAA1522,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+KIF5C,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+KLKB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+KNG1,Tier1_soluble,False,False,True,T cell,27,8.59991702683526e-07,0.008191312929789727,0.1,masked,masked
+KNG2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+KRT14,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LAMB1,Tier1_soluble,False,False,True,T cell,27,1.4375794450845908e-05,0.11852287987281673,0.1,masked,rescued
+LAMP2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+LANCL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LAP3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LAPTM4A,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+LBP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LCAT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LCN2,Tier1_soluble,False,False,False,T cell,27,0.00010546455545583876,0.24559643442935605,0.1,masked,rescued
+LDHA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LDHB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LGALS3BP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LGALSL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LGB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LIPC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC100336868,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC100847119,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC100848700,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC101907989,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC107131209,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC107131333,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC112441545,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC112445029,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC506828,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC508098,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC512672,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC518080,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC521568,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC524236,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC525863,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC528040,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC530653,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC613363,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC613401,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC616254,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC781224,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC784932,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC785216,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LOC790886,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LRG1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LRP1,Tier2_membrane_coreEV,True,False,True,T cell,27,1.943313786365696e-05,0.16070624001251832,0.1,rescued,rescued
+LTA4H,Tier1_soluble,False,False,False,T cell,27,4.775159763049297e-05,0.37418817867272014,0.1,masked,rescued
+LTF,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+LUM,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MADD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MAMDC2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MAN1A1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+MANBA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MAP4K4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MARK2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MASP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MASP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MAT1A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MBL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MBL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MFGE8,Tier1_soluble,False,False,False,T cell,27,2.2148415538202577e-05,0.186888564396336,0.1,masked,rescued
+MICAL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MINK1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MMP19,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MMRN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MPIG6B,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+MPO,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MPST,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MRI1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MSN,Tier2_membrane_coreEV,False,True,False,T cell,27,,,0.1,masked,masked
+MST1,Tier1_soluble,False,False,False,T cell,27,3.0081601272969174e-06,0.028697661918241284,0.1,masked,masked
+MTAP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MTHFD1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MTPAP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MYCT1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MYH9,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MYLK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MYO10,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MYO1F,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+MYO1G,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NAALAD2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+NADSYN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NAP1L4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NAPRT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NARS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NAT1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NCKAP1L,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+NDRG2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NHSL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NID1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NID2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NIT2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NMRAL1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NPEPPS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NPL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NSF,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+NUMA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+OGN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+OIT3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+OLA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+OLFM4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+OLFML3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ORM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+P4HA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+P4HA2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PAPSS2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PARVB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PBLD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PCYOX1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PDE3A,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+PDE5A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PDGFC,Tier1_soluble,False,False,True,T cell,27,9.43129084333307e-06,0.07976004394063142,0.1,masked,masked
+PDLIM3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PDXK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PECAM1,Tier2_membrane_coreEV,True,False,True,T cell,27,3.7964634561070334e-05,0.30998567934205523,0.1,rescued,rescued
+PFAS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PFKP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PFN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PGAM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PGD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PGK1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PGLYRP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PGM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PGM2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PHGDH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PHKA2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PHPT1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PI4KB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PIK3CG,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PIK3R6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PKHD1L1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+PKLR,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PKM,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PKN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PLAA,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PLCG2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PLEK,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PLG,Tier1_soluble,False,False,True,T cell,27,6.563044258100259e-07,0.006394027280842197,0.1,masked,masked
+PLSCR3,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+PLTP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PM20D1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+POSTN,Tier1_soluble,False,False,True,T cell,27,1.6706460362876776e-05,0.12920544584304305,0.1,masked,rescued
+PPA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PPIC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PPP1R7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRDX2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRDX6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PREP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRG4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRKACB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRKAR2B,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRKCB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRKDC,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PROC,Tier1_soluble,False,False,True,T cell,27,3.5249275699612826e-07,0.0034927639820807282,0.1,masked,masked
+PROS1,Tier1_soluble,False,False,True,T cell,27,6.992818573304084e-06,0.06441541576962646,0.1,masked,masked
+PROZ,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PRPS1L1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PSAT1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PSMB6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PSMD1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PSMD6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PSMD7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PTER,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PTGR1,Tier1_soluble,False,False,False,T cell,27,1.257506718985353e-05,0.11264279883821134,0.1,masked,rescued
+PTGR2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PTPN6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PTPRC,Tier2_membrane_coreEV,True,False,True,T cell,27,0.0011998728055692704,2.460482566231042,0.1,rescued,rescued
+PTPRS,Tier2_membrane_coreEV,True,False,True,T cell,27,7.586527306699364e-06,0.06838374597478765,0.1,masked,masked
+PTX3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PUM2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PYCR3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PYGB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PYGL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+PYGM,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+QARS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+QDPR,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+QPCT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+QSOX1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+RAC1,Tier1_soluble,False,False,False,T cell,27,0.0001427742543573957,0.8441030398582648,0.1,masked,rescued
+RASA3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RASGRP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RBM8A,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RBP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RBP4,Tier1_soluble,False,False,True,T cell,27,3.831513925635935e-06,0.035419412364453104,0.1,masked,masked
+RDH14,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RENBP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RGN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RHAG,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+RPL10,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RPL6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RPS4Y1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+RRM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+S100A9,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SAA4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SAMHD1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SARM1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SARS1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SCIN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SDCBP,Tier2_membrane_coreEV,False,True,False,T cell,27,,,0.1,masked,masked
+SELENBP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SELL,Tier2_membrane_coreEV,True,False,True,T cell,27,0.0001361617650604901,0.6757305179813101,0.1,rescued,rescued
+SELP,Tier2_membrane_coreEV,True,False,True,T cell,27,2.398417235256139e-06,0.022928419359401347,0.1,masked,masked
+SEPTIN6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA10,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA11,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA3-2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA3-3,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA3-5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA3-7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINA7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINC1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPIND1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINF1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINF2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPING1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SERPINH1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SLC14A1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC22A8,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC25A5,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC29A1,Tier2_membrane_coreEV,True,False,False,T cell,27,8.037964025537972e-06,0.07399115249305309,0.1,masked,masked
+SLC2A1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC2A3,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC39A10,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC44A1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC44A2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC4A1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC4A7,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SLC9A3R1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SLFN14,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SMTN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SNX2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SORD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SPCS1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+SPN,Tier2_membrane_coreEV,True,False,True,T cell,27,7.399518496855303e-05,0.5208342144102973,0.1,rescued,rescued
+SPP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SREK1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ST3GAL5,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+STXBP2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SULT1A1,Tier1_soluble,False,False,False,T cell,27,1.0475941551073728e-05,0.09639314187131914,0.1,masked,masked
+SULT1C4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+SULT1E1,Tier1_soluble,False,False,False,T cell,27,8.19231210933623e-07,0.008001857029434286,0.1,masked,masked
+SUSD1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+TALDO1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TAOK2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+TAP1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+TES,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TF,Tier1_soluble,False,False,False,T cell,27,2.2366435348764463e-05,0.1371373220288089,0.1,masked,rescued
+TFRC,Tier2_membrane_coreEV,True,False,False,T cell,27,5.7552005941673186e-05,0.4403182502494172,0.1,rescued,rescued
+TG,Tier1_soluble,False,False,False,T cell,27,6.184666590212477e-05,0.3578765504770853,0.1,masked,rescued
+TGFBI,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+THBS1,Tier1_soluble,False,False,True,T cell,27,5.6750536124441544e-05,0.31022031030499725,0.1,masked,rescued
+THBS4,Tier1_soluble,False,False,True,T cell,27,6.373189016498103e-06,0.05868809898555997,0.1,masked,masked
+THY1,Tier2_membrane_coreEV,True,False,True,T cell,27,1.257940935344902e-05,0.10215257356260506,0.1,rescued,rescued
+TKT,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TLN1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TMBIM1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+TNC,Tier1_soluble,False,False,True,T cell,27,7.398927258054062e-06,0.06607568288244853,0.1,masked,masked
+TPD52L2,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TRMT5,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TRRAP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TSPAN7,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+TTR,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TUBA1C,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TUBA1D,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TUBB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+TUBB6,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UBA1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UBA7,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UBASH3B,Tier1_soluble,False,False,False,T cell,27,7.145185562443494e-05,0.4665972408684918,0.1,masked,rescued
+UBR4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UGDH,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UMPS,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UNC13D,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UPB1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UROC1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UROD,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+USO1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+USP19,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+USP8,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+UTRN,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+VASN,Tier2_membrane_coreEV,True,False,False,T cell,27,1.0760162013791733e-05,0.08751921895197248,0.1,masked,masked
+VASP,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+VCAM1,Tier2_membrane_coreEV,True,False,True,T cell,27,1.391166211729551e-05,0.11831250224316321,0.1,rescued,rescued
+VCL,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+VNN1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+VNN2,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+VTN,Tier1_soluble,False,False,True,T cell,27,7.171954324152045e-07,0.006905458775076121,0.1,masked,masked
+VWF,Tier1_soluble,False,False,True,T cell,27,1.4406929693264228e-05,0.12185763721454537,0.1,masked,rescued
+WASHC4,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+WDR1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+XPNPEP1,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+XYLB,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+ZDHHC1,Tier2_membrane_coreEV,True,False,False,T cell,27,,,0.1,masked,masked
+ZYX,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+gypb,Tier1_soluble,False,False,False,T cell,27,,,0.1,masked,masked
+A1BG,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+A2M,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AAK1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AARS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ABCB4,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ABCC1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ACAT2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ACE2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ACLY,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ACO1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ACOT2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ACSL4,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ACSS2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ADAMTS13,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ADAMTSL4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ADGRE5,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.256277946746204e-05,0.2020261921715797,0.1,rescued,rescued
+ADGRG6,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0001268925767237403,0.8034739559418106,0.1,rescued,rescued
+ADH4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ADH5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ADIPOQ,Tier1_soluble,False,False,True,urothelial cell,3,3.210941381906826e-08,0.0003209396007167591,0.1,masked,masked
+ADK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ADSL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AFDN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AFP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AGL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AGRN,Tier1_soluble,False,False,True,urothelial cell,3,3.080865146914782e-05,0.2676231473189892,0.1,masked,rescued
+AGT,Tier1_soluble,False,False,True,urothelial cell,3,8.56325226288022e-09,8.562152621851013e-05,0.1,masked,masked
+AHCY,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AHNAK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AHSG,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AKR1A1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AKR1B1,Tier1_soluble,False,False,False,urothelial cell,3,1.9106575305492793e-05,0.17184117965328125,0.1,masked,rescued
+AKR1D1,Tier1_soluble,False,False,False,urothelial cell,3,1.088889354632792e-07,0.0010882442524965798,0.1,masked,masked
+AKR7A2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ALB,Tier1_soluble,False,False,False,urothelial cell,3,0.0,0.0,0.1,masked,masked
+ALDH16A1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ALDH1A1,Tier1_soluble,False,False,False,urothelial cell,3,1.5089802318909256e-05,0.13791171405052216,0.1,masked,rescued
+ALDH1L1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ALDH8A1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ALDH9A1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ALOX12,Tier1_soluble,False,False,False,urothelial cell,3,1.8958074206695863e-06,0.01876140907785696,0.1,masked,masked
+ALOX15,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ALPL,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+AMBP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AMDHD1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AMY2B,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ANGPTL6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ANXA1,Tier1_soluble,False,False,True,urothelial cell,3,0.0007382369576845333,2.0377390729545954,0.1,masked,rescued
+ANXA11,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ANXA5,Tier1_soluble,False,False,False,urothelial cell,3,4.726314897149185e-05,0.37852169840882466,0.1,masked,rescued
+ANXA6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AOC3,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+AOX1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AP1G2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AP3B1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APAF1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APEH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APLP1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+APOA1,Tier1_soluble,False,False,True,urothelial cell,3,3.0646997214149476e-07,0.003055860214131573,0.1,masked,masked
+APOA2,Tier1_soluble,False,False,True,urothelial cell,3,0.0,0.0,0.1,masked,masked
+APOA4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APOB,Tier1_soluble,False,False,True,urothelial cell,3,1.6751591460084593e-07,0.0016709643769251177,0.1,masked,masked
+APOC3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APOC4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APOD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APOE,Tier1_soluble,False,False,True,urothelial cell,3,8.014023505757778e-06,0.07539652181671795,0.1,masked,masked
+APOF,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APOH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APOM,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APON,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+APRT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+AQP1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ARHGAP45,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ARL2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ARSG,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ART5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ASL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ASPN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ASS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ATIC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ATP1A2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ATP1A4,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ATP6V1E2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+B2M,Tier1_soluble,False,False,False,urothelial cell,3,0.0018088053774928334,2.931398356187119,0.1,masked,rescued
+BHMT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BLVRA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BLVRB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BMP2K,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BNIP3,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+BOLA-A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BPGM,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BPIFB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+BTK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C1QA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C1QB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C1QC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C1R,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C1S,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C25H16orf54,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C3,Tier1_soluble,False,False,True,urothelial cell,3,1.458896781984546e-05,0.13357318317140862,0.1,masked,rescued
+C4A,Tier1_soluble,False,False,True,urothelial cell,3,0.0,0.0,0.1,masked,masked
+C4BPA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C5,Tier1_soluble,False,False,True,urothelial cell,3,1.4631037608261416e-06,0.014466519255883777,0.1,masked,masked
+C5AR1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.1161258039205152e-05,0.10553670501458663,0.1,rescued,rescued
+C6,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+C7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C8A,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+C8B,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+C8G,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+C9,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CACNA2D1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CAD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CALU,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAP1,Tier1_soluble,False,False,True,urothelial cell,3,0.00010185949730105021,0.6987485479058938,0.1,masked,rescued
+CAPN2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAPN5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAPNS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAPS2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAPZA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAPZA2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAPZB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CASP6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CAT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CATHL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CATHL4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CBR1,Tier1_soluble,False,False,False,urothelial cell,3,4.7414996010069705e-05,0.38442474261583576,0.1,masked,rescued
+CCDC50,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CCT5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CCT6A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CCT7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CCT8,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CD226,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.834404443290222e-07,0.0028265461277041993,0.1,masked,masked
+CD37,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CD48,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.695335825377153e-06,0.026543405125049154,0.1,masked,masked
+CD55,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0006501084067214667,2.015075408711399,0.1,rescued,rescued
+CD58,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,6.951766821089438e-05,0.5245173276410883,0.1,rescued,rescued
+CD5L,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CD63,Tier2_membrane_coreEV,True,True,False,urothelial cell,3,0.0009374632170831334,2.330719514701871,0.1,rescued,rescued
+CD82,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CD9,Tier2_membrane_coreEV,True,True,False,urothelial cell,3,0.0008191302369235668,2.2126089333207983,0.1,rescued,rescued
+CFB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CFH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CFHR5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CFI,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CGN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CHD9,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CHIA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CIAO3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CIT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CL43,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CLASP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CLDN5,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CLEC11A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CLIC1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CLIC3,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CLU,Tier1_soluble,False,False,False,urothelial cell,3,0.0002532282591713667,1.238076352106649,0.1,masked,rescued
+CMTM3,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+CNDP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CNP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CNTN1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,8.080845687961165e-06,0.07616820972973519,0.1,masked,masked
+CNTNAP5,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+COL10A1,Tier1_soluble,False,False,False,urothelial cell,3,2.344097684101269e-06,0.0229556089212432,0.1,masked,masked
+COL1A1,Tier1_soluble,False,False,True,urothelial cell,3,6.770881920496606e-06,0.06529872733726018,0.1,masked,masked
+COL1A2,Tier1_soluble,False,False,True,urothelial cell,3,3.956263857688661e-06,0.03863764980140153,0.1,masked,masked
+COL6A1,Tier1_soluble,False,False,True,urothelial cell,3,4.564900820121654e-06,0.04447195796208422,0.1,masked,masked
+COL6A2,Tier1_soluble,False,False,True,urothelial cell,3,4.500825519058632e-06,0.04371300995616923,0.1,masked,masked
+COL6A3,Tier1_soluble,False,False,True,urothelial cell,3,3.577087531564539e-06,0.034873638016015694,0.1,masked,masked
+COL6A5,Tier1_soluble,False,False,True,urothelial cell,3,1.538472236299118e-07,0.0015362695177960981,0.1,masked,masked
+COL6A6,Tier1_soluble,False,False,True,urothelial cell,3,3.992025173164984e-07,0.00398122048139092,0.1,masked,masked
+COLEC10,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+COLEC11,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+COLEC12,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,1.6860209201546768e-06,0.01666288832320267,0.1,masked,masked
+COMP,Tier1_soluble,False,False,True,urothelial cell,3,3.90709907266723e-07,0.003897986325053234,0.1,masked,masked
+CORO1A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CORO1B,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CPB2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CPN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CPN2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CREG1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CRYZ,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CSAD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CSN1S1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CSN2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CSN3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CTPS2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CTRB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CTSC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CTSD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+CTSF,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DCXR,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DERA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DHFR,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DNM3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DNPEP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DOK2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DPP3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DPYD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DPYS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DPYSL2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DPYSL3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DTD1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+DYNC1H1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ECM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EEF1D,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EEF2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EHD2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EHD3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EMILIN3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EML2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ENAH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ENO1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ENO3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EPHX2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EPRS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ESD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+EXT2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+EZR,Tier1_soluble,False,False,False,urothelial cell,3,0.0008154580185936334,2.2108511865164115,0.1,masked,rescued
+F10,Tier1_soluble,False,False,False,urothelial cell,3,6.325335763901637e-07,0.006297616061781423,0.1,masked,masked
+F11,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+F11R,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.00015616608433586667,0.93139285037203,0.1,rescued,rescued
+F13A1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+F13B,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+F2,Tier1_soluble,False,False,True,urothelial cell,3,3.593139015264175e-07,0.003575423809158041,0.1,masked,masked
+F5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+F7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+F8,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+F9,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FAM20C,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+FAP,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+FBL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FBLN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FBP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FBXO30,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FCER1G,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+FCGBP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FCN2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FCSK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FDPS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FERMT3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FETUB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FGA,Tier1_soluble,False,False,False,urothelial cell,3,0.0,0.0,0.1,masked,masked
+FGB,Tier1_soluble,False,False,False,urothelial cell,3,1.676876917893489e-07,0.0016726735558277143,0.1,masked,masked
+FGG,Tier1_soluble,False,False,False,urothelial cell,3,0.0,0.0,0.1,masked,masked
+FGR,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FKBP4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FLNA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FLOT1,Tier2_membrane_coreEV,False,True,False,urothelial cell,3,6.769563567240686e-05,0.5126805652188616,0.1,rescued,rescued
+FLOT2,Tier2_membrane_coreEV,False,True,False,urothelial cell,3,5.665790817896412e-05,0.4457343186246104,0.1,rescued,rescued
+FMNL2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FN1,Tier1_soluble,False,False,True,urothelial cell,3,1.265406936830755e-05,0.1157448057024368,0.1,masked,rescued
+FN3KRP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FNBP1L,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FRG1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FRY,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FRYL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FSCN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FSTL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FTCD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+FTH1,Tier1_soluble,False,False,False,urothelial cell,3,0.004042817661220634,3.70627606422368,0.1,masked,rescued
+FTL,Tier1_soluble,False,False,False,urothelial cell,3,0.0023599509940585663,3.19657892984243,0.1,masked,rescued
+FUCA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+G6PD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GAA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GAK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GALE,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GALK1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GALK2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GAMT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GANAB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GAPDH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GFUS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GGH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GIMAP7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GMPPB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GP1BA,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.5021165321375006e-07,0.002496468623337163,0.1,masked,masked
+GP1BB,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.3966649639839098e-06,0.013722236934617764,0.1,masked,masked
+GP5,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0,0.0,0.1,masked,masked
+GP9,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0,0.0,0.1,masked,masked
+GPI,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GPLD1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GPM6B,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+GPRC5C,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+GPX1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GPX3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTA2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTM3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTT2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GSTZ1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GUCY1A1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+GYS2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+H2BC15,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+H2BC8,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+H2BE1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HABP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HAL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HBA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HBB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HECTD3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HECTD4,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+HEXA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HGD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HGFAC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HMGCS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HNRNPAB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HNRNPH2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HPCAL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HPX,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HRG,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HSP90AB1,Tier2_membrane_coreEV,False,True,False,urothelial cell,3,,,0.1,masked,masked
+HSPA1A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HSPA6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+HSPB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+IARS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+IDH1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+IGF2R,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,5.031676033256225e-05,0.4074397820429428,0.1,rescued,rescued
+IGFALS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ILK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+INPP5B,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+IQGAP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+IQGAP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ISYNA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ITGA2,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0002769910912512445,1.1573593634264208,0.1,rescued,rescued
+ITGA2B,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.7548487127705709e-06,0.01735887187369057,0.1,masked,masked
+ITGA6,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0002867182454419,1.2945356290552363,0.1,rescued,rescued
+ITGAM,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.0079950128153745e-06,0.01000448204529279,0.1,masked,masked
+ITGB1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0002519793064512667,1.249587449547537,0.1,rescued,rescued
+ITGB2,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.7703072520243607e-06,0.017452194701661438,0.1,masked,masked
+ITGB3,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.504287493073478e-07,0.001501779085937695,0.1,masked,masked
+ITIH1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ITIH2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ITIH3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ITIH4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+JAK3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+JCHAIN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+KCNAB2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+KCNN2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+KIAA1522,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+KIF5C,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+KLKB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+KNG1,Tier1_soluble,False,False,True,urothelial cell,3,8.57665196653553e-08,0.0008565638113484036,0.1,masked,masked
+KNG2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+KRT14,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LAMB1,Tier1_soluble,False,False,True,urothelial cell,3,8.748641451625548e-05,0.5697325013505429,0.1,masked,rescued
+LAMP2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+LANCL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LAP3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LAPTM4A,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+LBP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LCAT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LCN2,Tier1_soluble,False,False,False,urothelial cell,3,0.0003391344399517045,1.1727510469547344,0.1,masked,rescued
+LDHA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LDHB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LGALS3BP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LGALSL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LGB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LIPC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC100336868,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC100847119,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC100848700,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC101907989,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC107131209,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC107131333,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC112441545,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC112445029,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC506828,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC508098,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC512672,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC518080,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC521568,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC524236,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC525863,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC528040,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC530653,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC613363,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC613401,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC616254,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC781224,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC784932,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC785216,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LOC790886,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LRG1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LRP1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.0303190880134868e-05,0.18325959402983447,0.1,rescued,rescued
+LTA4H,Tier1_soluble,False,False,False,urothelial cell,3,3.0147711297242953e-05,0.2627129728581243,0.1,masked,rescued
+LTF,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+LUM,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MADD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MAMDC2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MAN1A1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+MANBA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MAP4K4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MARK2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MASP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MASP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MAT1A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MBL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MBL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MFGE8,Tier1_soluble,False,False,False,urothelial cell,3,4.720839130699218e-06,0.0460992982950958,0.1,masked,masked
+MICAL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MINK1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MMP19,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MMRN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MPIG6B,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+MPO,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MPST,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MRI1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MSN,Tier2_membrane_coreEV,False,True,False,urothelial cell,3,,,0.1,masked,masked
+MST1,Tier1_soluble,False,False,False,urothelial cell,3,2.9362250232381986e-06,0.02891668811250611,0.1,masked,masked
+MTAP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MTHFD1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MTPAP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MYCT1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MYH9,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MYLK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MYO10,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MYO1F,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+MYO1G,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NAALAD2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+NADSYN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NAP1L4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NAPRT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NARS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NAT1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NCKAP1L,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+NDRG2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NHSL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NID1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NID2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NIT2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NMRAL1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NPEPPS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NPL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NSF,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+NUMA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+OGN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+OIT3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+OLA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+OLFM4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+OLFML3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ORM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+P4HA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+P4HA2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PAPSS2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PARVB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PBLD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PCYOX1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PDE3A,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+PDE5A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PDGFC,Tier1_soluble,False,False,True,urothelial cell,3,4.909004180037025e-06,0.04745759203147026,0.1,masked,masked
+PDLIM3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PDXK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PECAM1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,3.887908085838908e-06,0.03778616604527411,0.1,masked,masked
+PFAS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PFKP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PFN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PGAM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PGD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PGK1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PGLYRP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PGM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PGM2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PHGDH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PHKA2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PHPT1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PI4KB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PIK3CG,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PIK3R6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PKHD1L1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+PKLR,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PKM,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PKN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PLAA,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PLCG2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PLEK,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PLG,Tier1_soluble,False,False,True,urothelial cell,3,8.866758872621434e-08,0.0008854988008196391,0.1,masked,masked
+PLSCR3,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+PLTP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PM20D1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+POSTN,Tier1_soluble,False,False,True,urothelial cell,3,3.892445347665038e-06,0.037435851749672726,0.1,masked,masked
+PPA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PPIC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PPP1R7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRDX2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRDX6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PREP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRG4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRKACB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRKAR2B,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRKCB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRKDC,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PROC,Tier1_soluble,False,False,True,urothelial cell,3,7.992326401778651e-07,0.007947329725610663,0.1,masked,masked
+PROS1,Tier1_soluble,False,False,True,urothelial cell,3,1.9699055868143524e-06,0.01948423555612917,0.1,masked,masked
+PROZ,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PRPS1L1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PSAT1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PSMB6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PSMD1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PSMD6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PSMD7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PTER,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PTGR1,Tier1_soluble,False,False,False,urothelial cell,3,0.0004997357417531001,1.7626271311099246,0.1,masked,rescued
+PTGR2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PTPN6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PTPRC,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,8.337258458300728e-06,0.07880818997571719,0.1,masked,masked
+PTPRS,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,0.0001343655884502064,0.8267860631482987,0.1,rescued,rescued
+PTX3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PUM2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PYCR3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PYGB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PYGL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+PYGM,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+QARS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+QDPR,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+QPCT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+QSOX1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+RAC1,Tier1_soluble,False,False,False,urothelial cell,3,0.00043872674516106665,1.6678728848376843,0.1,masked,rescued
+RASA3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RASGRP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RBM8A,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RBP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RBP4,Tier1_soluble,False,False,True,urothelial cell,3,4.2659745201911433e-08,0.0004263247338831123,0.1,masked,masked
+RDH14,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RENBP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RGN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RHAG,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+RPL10,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RPL6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RPS4Y1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+RRM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+S100A9,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SAA4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SAMHD1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SARM1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SARS1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SCIN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SDCBP,Tier2_membrane_coreEV,False,True,False,urothelial cell,3,,,0.1,masked,masked
+SELENBP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SELL,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,6.182550617799177e-06,0.05862118319092526,0.1,masked,masked
+SELP,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,9.687816398354647e-07,0.009634304823513412,0.1,masked,masked
+SEPTIN6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA10,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA11,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA3-2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA3-3,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA3-5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA3-7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINA7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINC1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPIND1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINF1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINF2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPING1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SERPINH1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC14A1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC22A8,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC25A5,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC29A1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,2.495149058888881e-05,0.21903971280554624,0.1,rescued,rescued
+SLC2A1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC2A3,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC39A10,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC44A1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC44A2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC4A1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC4A7,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SLC9A3R1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SLFN14,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SMTN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SNX2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SORD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SPCS1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+SPN,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.3759895475453184e-07,0.0023699649037620695,0.1,masked,masked
+SPP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SREK1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ST3GAL5,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+STXBP2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SULT1A1,Tier1_soluble,False,False,False,urothelial cell,3,2.031034771527909e-05,0.18219847668819777,0.1,masked,rescued
+SULT1C4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+SULT1E1,Tier1_soluble,False,False,False,urothelial cell,3,9.997391395575542e-06,0.09349400715358251,0.1,masked,masked
+SUSD1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+TALDO1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TAOK2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+TAP1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+TES,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TF,Tier1_soluble,False,False,False,urothelial cell,3,3.039373182393285e-07,0.0030331250867789857,0.1,masked,masked
+TFRC,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,0.00012361875998753334,0.8018371157399903,0.1,rescued,rescued
+TG,Tier1_soluble,False,False,False,urothelial cell,3,6.54354753751052e-06,0.06280365177878279,0.1,masked,masked
+TGFBI,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+THBS1,Tier1_soluble,False,False,True,urothelial cell,3,5.079836225511044e-05,0.4085597278703406,0.1,masked,rescued
+THBS4,Tier1_soluble,False,False,True,urothelial cell,3,6.867531024817117e-07,0.006839350945065627,0.1,masked,masked
+THY1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,2.2683857040220326e-07,0.002263672105566933,0.1,masked,masked
+TKT,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TLN1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TMBIM1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+TNC,Tier1_soluble,False,False,True,urothelial cell,3,6.464627703814292e-06,0.06217876914892678,0.1,masked,masked
+TPD52L2,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TRMT5,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TRRAP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TSPAN7,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+TTR,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TUBA1C,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TUBA1D,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TUBB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+TUBB6,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UBA1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UBA7,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UBASH3B,Tier1_soluble,False,False,False,urothelial cell,3,5.2419380535037e-05,0.4100851296367165,0.1,masked,rescued
+UBR4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UGDH,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UMPS,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UNC13D,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UPB1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UROC1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UROD,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+USO1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+USP19,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+USP8,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+UTRN,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+VASN,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,3.980388283690905e-06,0.039005359846675546,0.1,masked,masked
+VASP,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+VCAM1,Tier2_membrane_coreEV,True,False,True,urothelial cell,3,1.6735018006122836e-06,0.0164810689213363,0.1,masked,masked
+VCL,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+VNN1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+VNN2,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+VTN,Tier1_soluble,False,False,True,urothelial cell,3,4.7861698476236696e-08,0.00047827373630971484,0.1,masked,masked
+VWF,Tier1_soluble,False,False,True,urothelial cell,3,1.5500878788715836e-05,0.1427132933467141,0.1,masked,rescued
+WASHC4,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+WDR1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+XPNPEP1,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+XYLB,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+ZDHHC1,Tier2_membrane_coreEV,True,False,False,urothelial cell,3,,,0.1,masked,masked
+ZYX,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+gypb,Tier1_soluble,False,False,False,urothelial cell,3,,,0.1,masked,masked
+A1BG,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+A2M,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AAK1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AARS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ABCB4,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ABCC1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ACAT2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ACE2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ACLY,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ACO1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ACOT2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ACSL4,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ACSS2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ADAMTS13,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ADAMTSL4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ADGRE5,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,1.0570925667354256e-05,0.10048749561631654,0.1,rescued,rescued
+ADGRG6,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0003542842425165,1.5136910562004198,0.1,rescued,rescued
+ADH4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ADH5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ADIPOQ,Tier1_soluble,False,False,True,hepatocyte,1,0.0,0.0,0.1,masked,masked
+ADK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ADSL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AFDN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AFP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AGL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AGRN,Tier1_soluble,False,False,True,hepatocyte,1,1.0489620510556045e-05,0.09975189645802766,0.1,masked,masked
+AGT,Tier1_soluble,False,False,True,hepatocyte,1,0.0006844736043093,2.060141373153657,0.1,masked,rescued
+AHCY,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AHNAK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AHSG,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AKR1A1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AKR1B1,Tier1_soluble,False,False,False,hepatocyte,1,2.610329236080013e-06,0.025768449699233253,0.1,masked,masked
+AKR1D1,Tier1_soluble,False,False,False,hepatocyte,1,0.0001833914989758,1.0417184853149395,0.1,masked,rescued
+AKR7A2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ALB,Tier1_soluble,False,False,False,hepatocyte,1,0.0267433001001562,5.605953209198291,0.1,masked,rescued
+ALDH16A1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ALDH1A1,Tier1_soluble,False,False,False,hepatocyte,1,0.0003343591217674,1.468830172293715,0.1,masked,rescued
+ALDH1L1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ALDH8A1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ALDH9A1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ALOX12,Tier1_soluble,False,False,False,hepatocyte,1,5.521173616967666e-07,0.005505989323729307,0.1,masked,masked
+ALOX15,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ALPL,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+AMBP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AMDHD1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AMY2B,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ANGPTL6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ANXA1,Tier1_soluble,False,False,True,hepatocyte,1,5.977884072959848e-06,0.05806041413159915,0.1,masked,masked
+ANXA11,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ANXA5,Tier1_soluble,False,False,False,hepatocyte,1,6.697399244024709e-05,0.5126813123991998,0.1,masked,rescued
+ANXA6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AOC3,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+AOX1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AP1G2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AP3B1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APAF1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APEH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APLP1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+APOA1,Tier1_soluble,False,False,True,hepatocyte,1,0.0094028620696251,4.558833834125355,0.1,masked,rescued
+APOA2,Tier1_soluble,False,False,True,hepatocyte,1,0.0133385270874068,4.907337988250197,0.1,masked,rescued
+APOA4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APOB,Tier1_soluble,False,False,True,hepatocyte,1,0.0019942744332767,3.042741958901108,0.1,masked,rescued
+APOC3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APOC4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APOD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APOE,Tier1_soluble,False,False,True,hepatocyte,1,0.0016395544144204,2.8569868650389716,0.1,masked,rescued
+APOF,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APOH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APOM,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APON,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+APRT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+AQP1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ARHGAP45,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ARL2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ARSG,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ART5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ASL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ASPN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ASS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ATIC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ATP1A2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ATP1A4,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ATP6V1E2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+B2M,Tier1_soluble,False,False,False,hepatocyte,1,0.0006633237830639,2.032800344928691,0.1,masked,rescued
+BHMT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BLVRA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BLVRB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BMP2K,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BNIP3,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+BOLA-A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BPGM,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BPIFB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+BTK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C1QA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C1QB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C1QC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C1R,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C1S,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C25H16orf54,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C3,Tier1_soluble,False,False,True,hepatocyte,1,0.0015567373622853,2.8081668156596047,0.1,masked,rescued
+C4A,Tier1_soluble,False,False,True,hepatocyte,1,3.5180989855868798e-06,0.03457634063740046,0.1,masked,masked
+C4BPA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C5,Tier1_soluble,False,False,True,hepatocyte,1,0.0004671918847946,1.7357199043972678,0.1,masked,rescued
+C5AR1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,3.2435030231517224e-05,0.28092597321953655,0.1,rescued,rescued
+C6,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+C7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C8A,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+C8B,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+C8G,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+C9,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CACNA2D1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CAD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CALU,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAP1,Tier1_soluble,False,False,True,hepatocyte,1,4.572134094243239e-05,0.37653316111339064,0.1,masked,rescued
+CAPN2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAPN5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAPNS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAPS2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAPZA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAPZA2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAPZB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CASP6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CAT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CATHL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CATHL4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CBR1,Tier1_soluble,False,False,False,hepatocyte,1,5.792534156824974e-05,0.4569628369947538,0.1,masked,rescued
+CCDC50,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CCT5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CCT6A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CCT7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CCT8,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CD226,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,9.496430789103108e-06,0.09072217900941223,0.1,masked,masked
+CD37,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CD48,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,5.603950911448345e-06,0.054525747207499975,0.1,masked,masked
+CD55,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,1.407065774124858e-05,0.13164874296867368,0.1,rescued,rescued
+CD58,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,9.405962969238176e-06,0.08989561296252584,0.1,masked,masked
+CD5L,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CD63,Tier2_membrane_coreEV,True,True,False,hepatocyte,1,0.0001609063141183,0.9590408257128151,0.1,rescued,rescued
+CD82,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CD9,Tier2_membrane_coreEV,True,True,False,hepatocyte,1,1.770914994376681e-05,0.16304789695916666,0.1,rescued,rescued
+CFB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CFH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CFHR5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CFI,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CGN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CHD9,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CHIA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CIAO3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CIT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CL43,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CLASP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CLDN5,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CLEC11A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CLIC1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CLIC3,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CLU,Tier1_soluble,False,False,False,hepatocyte,1,0.0006825135790898,2.0576387596194583,0.1,masked,rescued
+CMTM3,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+CNDP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CNP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CNTN1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,4.53721628969495e-07,0.004526955177846457,0.1,masked,masked
+CNTNAP5,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+COL10A1,Tier1_soluble,False,False,False,hepatocyte,1,3.12022843688079e-06,0.030725435099538418,0.1,masked,masked
+COL1A1,Tier1_soluble,False,False,True,hepatocyte,1,2.3303060649088324e-06,0.023035716599170843,0.1,masked,masked
+COL1A2,Tier1_soluble,False,False,True,hepatocyte,1,1.4085281654636056e-06,0.013987015610305997,0.1,masked,masked
+COL6A1,Tier1_soluble,False,False,True,hepatocyte,1,7.63386833785122e-06,0.07356544443122302,0.1,masked,masked
+COL6A2,Tier1_soluble,False,False,True,hepatocyte,1,1.0093832668361471e-05,0.09616330316618854,0.1,masked,masked
+COL6A3,Tier1_soluble,False,False,True,hepatocyte,1,1.6885919519974596e-06,0.01674495126446835,0.1,masked,masked
+COL6A5,Tier1_soluble,False,False,True,hepatocyte,1,6.113944568819403e-07,0.006095332100158447,0.1,masked,masked
+COL6A6,Tier1_soluble,False,False,True,hepatocyte,1,3.4623346888573133e-06,0.03403750236716876,0.1,masked,masked
+COLEC10,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+COLEC11,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+COLEC12,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,0.0,0.0,0.1,masked,masked
+COMP,Tier1_soluble,False,False,True,hepatocyte,1,1.976235263972921e-07,0.00197428527487934,0.1,masked,masked
+CORO1A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CORO1B,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CPB2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CPN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CPN2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CREG1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CRYZ,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CSAD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CSN1S1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CSN2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CSN3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CTPS2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CTRB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CTSC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CTSD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+CTSF,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DCXR,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DERA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DHFR,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DNM3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DNPEP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DOK2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DPP3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DPYD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DPYS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DPYSL2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DPYSL3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DTD1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+DYNC1H1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ECM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EEF1D,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EEF2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EHD2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EHD3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EMILIN3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EML2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ENAH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ENO1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ENO3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EPHX2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EPRS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ESD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+EXT2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+EZR,Tier1_soluble,False,False,False,hepatocyte,1,3.840139286350076e-05,0.32499324874195495,0.1,masked,rescued
+F10,Tier1_soluble,False,False,False,hepatocyte,1,9.444534871872396e-05,0.6650038914354091,0.1,masked,rescued
+F11,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+F11R,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,2.0485127381093013e-05,0.18635787657389605,0.1,rescued,rescued
+F13A1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+F13B,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+F2,Tier1_soluble,False,False,True,hepatocyte,1,0.0004581312916168,1.719612073501063,0.1,masked,rescued
+F5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+F7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+F8,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+F9,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FAM20C,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+FAP,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+FBL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FBLN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FBP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FBXO30,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FCER1G,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+FCGBP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FCN2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FCSK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FDPS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FERMT3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FETUB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FGA,Tier1_soluble,False,False,False,hepatocyte,1,0.0019254771959712,3.0093057938765413,0.1,masked,rescued
+FGB,Tier1_soluble,False,False,False,hepatocyte,1,0.0032596871743433,3.516014759493485,0.1,masked,rescued
+FGG,Tier1_soluble,False,False,False,hepatocyte,1,0.0021025794667488,3.0932180110089287,0.1,masked,rescued
+FGR,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FKBP4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FLNA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FLOT1,Tier2_membrane_coreEV,False,True,False,hepatocyte,1,3.2880324473647885e-05,0.2842827892102774,0.1,rescued,rescued
+FLOT2,Tier2_membrane_coreEV,False,True,False,hepatocyte,1,4.9528716737616426e-05,0.40232647645128117,0.1,rescued,rescued
+FMNL2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FN1,Tier1_soluble,False,False,True,hepatocyte,1,0.0006375939134728,1.9984988307730842,0.1,masked,rescued
+FN3KRP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FNBP1L,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FRG1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FRY,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FRYL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FSCN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FSTL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FTCD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+FTH1,Tier1_soluble,False,False,False,hepatocyte,1,0.0016341894441857,2.8538953189979424,0.1,masked,rescued
+FTL,Tier1_soluble,False,False,False,hepatocyte,1,0.0081202825890167,4.413203242328814,0.1,masked,rescued
+FUCA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+G6PD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GAA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GAK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GALE,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GALK1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GALK2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GAMT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GANAB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GAPDH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GFUS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GGH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GIMAP7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GMPPB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GP1BA,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0,0.0,0.1,masked,masked
+GP1BB,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0,0.0,0.1,masked,masked
+GP5,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0,0.0,0.1,masked,masked
+GP9,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,6.818877691749882e-07,0.006795736602805555,0.1,masked,masked
+GPI,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GPLD1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GPM6B,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+GPRC5C,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+GPX1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GPX3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTA2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTM3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTT2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GSTZ1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GUCY1A1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+GYS2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+H2BC15,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+H2BC8,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+H2BE1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HABP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HAL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HBA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HBB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HECTD3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HECTD4,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+HEXA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HGD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HGFAC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HMGCS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HNRNPAB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HNRNPH2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HPCAL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HPX,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HRG,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HSP90AB1,Tier2_membrane_coreEV,False,True,False,hepatocyte,1,,,0.1,masked,masked
+HSPA1A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HSPA6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+HSPB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+IARS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+IDH1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+IGF2R,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0001564092099579,0.941652164719786,0.1,rescued,rescued
+IGFALS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ILK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+INPP5B,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+IQGAP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+IQGAP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ISYNA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ITGA2,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,4.500655884399724e-06,0.0440232587205472,0.1,masked,masked
+ITGA2B,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,9.59398385608775e-07,0.009548258407444346,0.1,masked,masked
+ITGA6,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,2.126351519708254e-05,0.19279766744709959,0.1,rescued,rescued
+ITGAM,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,2.309679718315346e-07,0.002307016774217903,0.1,masked,masked
+ITGB1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0001799752089476,1.0295887219142061,0.1,rescued,rescued
+ITGB2,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,7.270791833504835e-06,0.07018646268738757,0.1,masked,masked
+ITGB3,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,1.2844800124152193e-07,0.0012836558560892985,0.1,masked,masked
+ITIH1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ITIH2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ITIH3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ITIH4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+JAK3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+JCHAIN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+KCNAB2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+KCNN2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+KIAA1522,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+KIF5C,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+KLKB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+KNG1,Tier1_soluble,False,False,True,hepatocyte,1,0.000452494650777,1.7094588734733687,0.1,masked,rescued
+KNG2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+KRT14,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LAMB1,Tier1_soluble,False,False,True,hepatocyte,1,6.043230426239693e-05,0.47271326942078806,0.1,masked,rescued
+LAMP2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+LANCL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LAP3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LAPTM4A,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+LBP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LCAT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LCN2,Tier1_soluble,False,False,False,hepatocyte,1,6.85180363122626e-06,0.0662728953490359,0.1,masked,masked
+LDHA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LDHB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LGALS3BP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LGALSL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LGB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LIPC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC100336868,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC100847119,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC100848700,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC101907989,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC107131209,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC107131333,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC112441545,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC112445029,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC506828,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC508098,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC512672,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC518080,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC521568,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC524236,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC525863,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC528040,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC530653,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC613363,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC613401,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC616254,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC781224,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC784932,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC785216,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LOC790886,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LRG1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LRP1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,0.0001142403201923,0.7619586496366235,0.1,rescued,rescued
+LTA4H,Tier1_soluble,False,False,False,hepatocyte,1,2.60004032349158e-05,0.2311176038693321,0.1,masked,rescued
+LTF,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+LUM,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MADD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MAMDC2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MAN1A1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+MANBA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MAP4K4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MARK2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MASP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MASP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MAT1A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MBL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MBL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MFGE8,Tier1_soluble,False,False,False,hepatocyte,1,6.712933511792583e-06,0.06497238991147461,0.1,masked,masked
+MICAL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MINK1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MMP19,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MMRN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MPIG6B,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+MPO,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MPST,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MRI1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MSN,Tier2_membrane_coreEV,False,True,False,hepatocyte,1,,,0.1,masked,masked
+MST1,Tier1_soluble,False,False,False,hepatocyte,1,0.0002346877406633,1.2081100799427718,0.1,masked,rescued
+MTAP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MTHFD1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MTPAP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MYCT1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MYH9,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MYLK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MYO10,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MYO1F,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+MYO1G,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NAALAD2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+NADSYN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NAP1L4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NAPRT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NARS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NAT1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NCKAP1L,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+NDRG2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NHSL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NID1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NID2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NIT2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NMRAL1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NPEPPS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NPL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NSF,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+NUMA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+OGN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+OIT3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+OLA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+OLFM4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+OLFML3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ORM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+P4HA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+P4HA2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PAPSS2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PARVB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PBLD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PCYOX1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PDE3A,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+PDE5A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PDGFC,Tier1_soluble,False,False,True,hepatocyte,1,0.0001075475135917,0.7302179738719893,0.1,masked,rescued
+PDLIM3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PDXK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PECAM1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,2.171787558520803e-06,0.021485425467883682,0.1,masked,masked
+PFAS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PFKP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PFN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PGAM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PGD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PGK1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PGLYRP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PGM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PGM2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PHGDH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PHKA2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PHPT1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PI4KB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PIK3CG,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PIK3R6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PKHD1L1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+PKLR,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PKM,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PKN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PLAA,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PLCG2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PLEK,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PLG,Tier1_soluble,False,False,True,hepatocyte,1,0.0008671152368703,2.2695362362636873,0.1,masked,rescued
+PLSCR3,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+PLTP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PM20D1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+POSTN,Tier1_soluble,False,False,True,hepatocyte,1,6.02907008971773e-07,0.00601096977609916,0.1,masked,masked
+PPA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PPIC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PPP1R7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRDX2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRDX6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PREP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRG4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRKACB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRKAR2B,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRKCB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRKDC,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PROC,Tier1_soluble,False,False,True,hepatocyte,1,0.0001472372428593,0.9052220303659606,0.1,masked,rescued
+PROS1,Tier1_soluble,False,False,True,hepatocyte,1,0.0002894560331853,1.3596883638404678,0.1,masked,rescued
+PROZ,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PRPS1L1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PSAT1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PSMB6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PSMD1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PSMD6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PSMD7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PTER,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PTGR1,Tier1_soluble,False,False,False,hepatocyte,1,0.0005632793509048,1.8922652534876954,0.1,masked,rescued
+PTGR2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PTPN6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PTPRC,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,1.3660546218773472e-05,0.128046976509959,0.1,rescued,rescued
+PTPRS,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,8.266909646345641e-06,0.07942969351724502,0.1,masked,masked
+PTX3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PUM2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PYCR3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PYGB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PYGL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+PYGM,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+QARS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+QDPR,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+QPCT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+QSOX1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+RAC1,Tier1_soluble,False,False,False,hepatocyte,1,9.029803707403125e-05,0.6434426973668351,0.1,masked,rescued
+RASA3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RASGRP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RBM8A,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RBP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RBP4,Tier1_soluble,False,False,True,hepatocyte,1,0.0025035627401076,3.2606698665766425,0.1,masked,rescued
+RDH14,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RENBP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RGN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RHAG,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+RPL10,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RPL6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RPS4Y1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+RRM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+S100A9,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SAA4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SAMHD1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SARM1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SARS1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SCIN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SDCBP,Tier2_membrane_coreEV,False,True,False,hepatocyte,1,,,0.1,masked,masked
+SELENBP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SELL,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,6.393216990215445e-07,0.006372869097417809,0.1,masked,masked
+SELP,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,6.70117614068776e-08,0.0006698932079550321,0.1,masked,masked
+SEPTIN6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA10,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA11,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA3-2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA3-3,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA3-5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA3-7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINA7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINC1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPIND1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINF1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINF2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPING1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SERPINH1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC14A1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC22A8,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC25A5,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC29A1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,1.6138826960932e-05,0.1496171950322614,0.1,rescued,rescued
+SLC2A1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC2A3,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC39A10,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC44A1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC44A2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC4A1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC4A7,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SLC9A3R1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SLFN14,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SMTN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SNX2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SORD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SPCS1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+SPN,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,3.547506944191947e-06,0.03486038646713517,0.1,masked,masked
+SPP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SREK1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ST3GAL5,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+STXBP2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SULT1A1,Tier1_soluble,False,False,False,hepatocyte,1,5.8997976199858814e-05,0.4637322339329636,0.1,masked,rescued
+SULT1C4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+SULT1E1,Tier1_soluble,False,False,False,hepatocyte,1,9.67152336321276e-05,0.6766107579807223,0.1,masked,rescued
+SUSD1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+TALDO1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TAOK2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+TAP1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+TES,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TF,Tier1_soluble,False,False,False,hepatocyte,1,0.0022629111889367,3.1635633083698393,0.1,masked,rescued
+TFRC,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,2.931262866264093e-05,0.2570660868167181,0.1,rescued,rescued
+TG,Tier1_soluble,False,False,False,hepatocyte,1,3.055818366520496e-06,0.030100626647004178,0.1,masked,masked
+TGFBI,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+THBS1,Tier1_soluble,False,False,True,hepatocyte,1,3.248794626244588e-05,0.28132546698642996,0.1,masked,rescued
+THBS4,Tier1_soluble,False,False,True,hepatocyte,1,9.365123305441223e-06,0.08952225438185946,0.1,masked,masked
+THY1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,2.9871235796762776e-07,0.0029826714356046254,0.1,masked,masked
+TKT,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TLN1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TMBIM1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+TNC,Tier1_soluble,False,False,True,hepatocyte,1,3.042104683421839e-06,0.0299675469525566,0.1,masked,masked
+TPD52L2,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TRMT5,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TRRAP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TSPAN7,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+TTR,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TUBA1C,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TUBA1D,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TUBB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+TUBB6,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UBA1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UBA7,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UBASH3B,Tier1_soluble,False,False,False,hepatocyte,1,8.055830211922003e-06,0.07747815426387554,0.1,masked,masked
+UBR4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UGDH,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UMPS,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UNC13D,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UPB1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UROC1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UROD,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+USO1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+USP19,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+USP8,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+UTRN,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+VASN,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,8.109903915736142e-06,0.07797845673678411,0.1,masked,masked
+VASP,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+VCAM1,Tier2_membrane_coreEV,True,False,True,hepatocyte,1,1.879663235985734e-05,0.17224436045899172,0.1,rescued,rescued
+VCL,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+VNN1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+VNN2,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+VTN,Tier1_soluble,False,False,True,hepatocyte,1,0.0012493472136921,2.602784475792325,0.1,masked,rescued
+VWF,Tier1_soluble,False,False,True,hepatocyte,1,2.8824221400050165e-06,0.02841665795356645,0.1,masked,masked
+WASHC4,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+WDR1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+XPNPEP1,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+XYLB,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+ZDHHC1,Tier2_membrane_coreEV,True,False,False,hepatocyte,1,,,0.1,masked,masked
+ZYX,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked
+gypb,Tier1_soluble,False,False,False,hepatocyte,1,,,0.1,masked,masked

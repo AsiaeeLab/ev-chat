@@ -170,30 +170,7 @@ exp_bov_df = pd.DataFrame({
     "Explant_AN_Rank": qh_exp_all.loc[det_bov_exp, ex_an_cols].mean(axis=1).values,
 }).sort_values("Bladder_EV_Rank", ascending=False)
 
-pla_rows = []
-for lab, drop_set in [("All detected proteins", set()), ("Bovine-serum homolog exclusion (642)", bovine)]:
-    ep = q_pla.drop(index=[g for g in drop_set if g in q_pla.index])
-    zp, _ = et.score_groups(ep, ref_h, lr_all, "Z")
-    bcp = et.to_categories(zp, gm_h)
-    cases = bcp.index[pla_meta.loc[bcp.index, "group"].isin(["epithelioid", "biphasic", "sarcomatoid"])]
-    ctrls = bcp.index[pla_meta.loc[bcp.index, "group"] == "healthy control"]
-    sub = []
-    for c in bcp.columns:
-        _, pv = stats.ttest_ind(bcp.loc[cases, c], bcp.loc[ctrls, c])
-        sub.append({"cell_type": c, "diff": float(bcp.loc[cases, c].mean() - bcp.loc[ctrls, c].mean()), "p": float(pv)})
-    sp = pd.DataFrame(sub)
-    sp["Test_Status"] = np.where(np.isfinite(sp["p"]), "estimated", "undefined")
-    sp["p_bh"] = bh_preserve_family(sp["p"].values)
-    pla_rows.append({
-        "Filter": lab,
-        "Genes_Scored": int(len(ep)),
-        "Tested_Samples": f"{len(cases)} MM vs {len(ctrls)} Ctrl",
-        "Recipient_Family_Size": int(len(sp)),
-        "Undefined_Tests": int((~np.isfinite(sp["p"])).sum()),
-        "BH5_Discoveries": int((sp["p_bh"] < 0.05).sum()),
-        "Min_BH_q": round(float(np.nanmin(sp["p_bh"])), 4),
-    })
-pla_flip_df = pd.DataFrame(pla_rows)
+pla_flip_df = pd.read_csv(os.path.join(r.RESULTS_DIR, "plasma_test_sensitivity.csv"))
 ```
 
 ```{r show-bovine-tables}
@@ -241,14 +218,14 @@ print(f"PXD015210 full PC1 var={pc1_stats['pc1_var_pct']:.1f}%, r_runs={pc1_stat
 pc1_r <- py$pc1_df |>
   mutate(Tropism = recode(tropism_group, "parental" = "Parental", "bone" = "Bone-tropic", "lung" = "Lung-tropic", "brain" = "Brain-tropic"))
 
-p_pc1 <- ggplot(pc1_r, aes(x = core_ev_marker_mean_rank, y = pc1_score, color = Tropism)) +
+p_pc1 <- ggplot(pc1_r, aes(x = detected_proteins, y = pc1_score, color = Tropism)) +
   geom_smooth(method = "lm", se = FALSE, color = GRAY, linetype = "dashed", aes(group = 1)) +
   geom_point(size = 2.8, alpha = 0.9) +
   scale_color_manual(values = c("Parental" = GRAY, "Bone-tropic" = LBLUE, "Lung-tropic" = TEAL, "Brain-tropic" = ORANGE)) +
-  labs(title = sprintf("A. Rodrigues PC1 (%.1f%% var) vs core-EV marker enrichment", py$pc1_stats$pc1_var_pct),
-       subtitle = sprintf("Full r = +%.2f; non-marker PCA r = +%.2f (n = 18); sublines r = +%.2f (n = 6)",
-                          py$pc1_stats$r_pc1_core, py$pc1_stats$r_pc1_nonmarker_core, py$pc1_stats$r_pc1_subline),
-       x = "Core-EV marker enrichment rank (16 markers)", y = "Proteome PC1 score", color = "Subline") +
+  labs(title = sprintf("A. Rodrigues PC1 (%.1f%% var) vs proteome detection depth", py$pc1_stats$pc1_var_pct),
+       subtitle = sprintf("PC1 correlations: detection depth %.3f, core-EV marker rank %.3f",
+                          py$pc1_stats$r_pc1_depth, py$pc1_stats$r_pc1_core),
+       x = "Detected proteins per run", y = "Proteome PC1 score", color = "Subline") +
   theme_report()
 
 h108 <- py$h108_df
@@ -272,7 +249,7 @@ show_tbl(py$rod_checks_df, caption = "Table 5.5: Run-level (n = 18), core-EV-mar
 
 # Manuscript Figure 4 & Study Synthesis
 
-```{r embed-fig4, out.width="92%", fig.cap="Publication Figure 4: Bovine-serum homolog exclusion and core-EV marker enrichment PC1."}
+```{r embed-fig4, out.width="92%", fig.cap="Publication Figure 4: Serum-homolog exclusion, proteome detection depth / core-EV axis and organotropism models."}
 f4 <- find_fig("fig4_two_confounders.png")
 if (!is.null(f4) && file.exists(f4)) knitr::include_graphics(f4)
 ```

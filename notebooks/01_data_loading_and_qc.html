@@ -11,7 +11,7 @@
 
 <meta name="author" content="Amir Asiaee, James P. Long, and Heather H. Pua" />
 
-<meta name="date" content="2026-11-20" />
+<meta name="date" content="2026-12-04" />
 
 <title>01. Public Data Provenance, Stepwise Filtering &amp; Quality Control</title>
 
@@ -3091,7 +3091,7 @@ Filtering &amp; Quality Control</h1>
 <h3 class="subtitle">Raw File Audits, Stepwise Lourenco Filter
 Reconciliation, Embedded FASTA Checks, and Donor Provenance</h3>
 <h4 class="author">Amir Asiaee, James P. Long, and Heather H. Pua</h4>
-<h4 class="date">November 20, 2026</h4>
+<h4 class="date">December 04, 2026</h4>
 
 </div>
 
@@ -3823,7 +3823,7 @@ lou_cascade = pd.DataFrame([
     {&quot;Stage&quot;: &quot;3. After # Unique Peptides &gt;= 2&quot;, &quot;Count&quot;: int(log_lou_bov[&quot;after_2peptide&quot;]), &quot;Notes&quot;: &quot;Baseline sensitivity stop: collapses to 6,889 genes (6,444 after serum-homolog mask)&quot;},
     {&quot;Stage&quot;: &quot;4a. Positive MS1 entries flagged &#39;Peak Found&#39;&quot;, &quot;Count&quot;: int(ev_pf + ce_pf),
      &quot;Notes&quot;: f&quot;EV: {ev_pf:,}/{ev_pos_tot:,} ({100*positive_ratio(ev_pf, ev_pos_tot, &#39;EV Peak Found&#39;):.1f}%); Cell: {ce_pf:,}/{ce_pos_tot:,} ({100*positive_ratio(ce_pf, ce_pos_tot, &#39;Cell Peak Found&#39;):.1f}%)&quot;},
-    {&quot;Stage&quot;: &quot;4b. Total non-High positive entries zeroed (&#39;Peak Found&#39; + &#39;n/a&#39;)&quot;, &quot;Count&quot;: int(log_lou_bov[&quot;positive_values_zeroed_psm&quot;]),
+    {&quot;Stage&quot;: &quot;4b. Total non-High positive entries zeroed (&#39;Peak Found&#39; + &#39;n/a&#39;)&quot;, &quot;Count&quot;: int(log_lou_bov[&quot;positive_values_zeroed_non_high&quot;]),
      &quot;Notes&quot;: f&quot;Adds {ev_na} EV &amp; {ce_na} cell &#39;n/a&#39; entries -&gt; EV: {100*positive_ratio(ev_pf+ev_na, ev_pos_tot, &#39;EV non-High&#39;):.1f}%, Cell: {100*positive_ratio(ce_pf+ce_na, ce_pos_tot, &#39;Cell non-High&#39;):.1f}%&quot;},
     {&quot;Stage&quot;: &quot;5. After 3/3 replicate completeness (protein -&gt; gene)&quot;, &quot;Count&quot;: int(log_lou_bov[&quot;genes_retained&quot;]),
      &quot;Notes&quot;: f&quot;{len(d_prot_comp):,} protein rows ({int((~valid_g).sum())} without HGNC, {int(g_comp[valid_g].duplicated().sum())} shared-symbol isoforms; source text reports 6,613 proteins) -&gt; 6,616 human genes&quot;},
@@ -3851,7 +3851,7 @@ def _cohort_row(name, acc, bio_units, q, comp_desc):
 
 cohort_audit = pd.DataFrame([
     _cohort_row(&quot;Lourenco bladder (primary)&quot;, &quot;PXD071837&quot;, &quot;6 cell lines&quot;, qb, &quot;18 EV + 18 cell&quot;),
-    _cohort_row(&quot;Lourenco bladder (unfilt. PSM)&quot;, &quot;PXD071837&quot;, &quot;6 cell lines&quot;, qb_unfilt, &quot;18 EV + 18 cell&quot;),
+    _cohort_row(&quot;Lourenco bladder (without High flag and completeness)&quot;, &quot;PXD071837&quot;, &quot;6 cell lines&quot;, qb_unfilt, &quot;18 EV + 18 cell&quot;),
     _cohort_row(&quot;Heck colorectal (clean)&quot;, &quot;PXD037651&quot;, &quot;3 cell lines&quot;, qh, &quot;9 EV + 9 cell&quot;),
     _cohort_row(&quot;Blochl AML SEC&quot;, &quot;PXD061404&quot;, &quot;1 line (3 paired preps)&quot;, bq, &quot;3 SEC-EV + 3 CM + 3 cell&quot;),
     _cohort_row(&quot;Rodrigues MDA-MB-231&quot;, &quot;PXD015210&quot;, &quot;6 sublines&quot;, rq, &quot;18 EV runs&quot;),
@@ -4305,7 +4305,7 @@ PXD071837
 </tr>
 <tr>
 <td style="text-align:left;">
-Lourenco bladder (unfilt. PSM)
+Lourenco bladder (without High flag and completeness)
 </td>
 <td style="text-align:left;">
 PXD071837

@@ -20,6 +20,8 @@ from scipy import stats
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 from src import controls as ctl  # noqa: E402
+from src import audit_controls as audit
+from src import paired_controls
 from src import evtropism as et  # noqa: E402
 from src.paths import ProjectPaths  # noqa: E402
 from src.report_utils import bh_preserve_family, checked_ols_group_contrast, tcell_conditions  # noqa: E402
@@ -115,12 +117,15 @@ def main() -> int:
     # 1. Lourenco bladder & Heck colorectal paired comparisons (Data S1 & Data S2)
     print("[1/8] Scoring Lourenco bladder and Heck colorectal paired panels...")
     qb_allp, mb, _ = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=False)
-    qb, _, _ = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=True)
-    qb_unfilt, _, _ = et.load_lourenco_bladder(paths, source_rule=False, completeness=False, exclude_bovine=True)
+    qb, _, log_bladder = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=True)
+    qb_unfiltered_all, _, _ = et.load_lourenco_bladder(paths, source_rule=False, completeness=False, exclude_bovine=False)
+    qb_unfilt = qb_unfiltered_all.drop(index=qb_unfiltered_all.index.intersection(bovine))
     qb_comm = ctl.common_gene_ranks(qb, mb)
     qh, mh, _ = et.load_heck_colorectal(paths, qc=True, exclude_bovine=True)
 
+    qb_strict = et._ranks(qb.loc[qb.gt(0).all(axis=1)])
     configs = [
+        ("bladder", "complete_cases", "Z", qb_strict, mb, lr_all, "bladder_complete_cases_categories.csv"),
         ("bladder", "all_proteins", "Z", qb_allp, mb, lr_all, "bladder_all_proteins_categories.csv"),
         ("bladder", "bovine_excluded", "Z", qb, mb, lr_all, "bladder_exact_z_categories.csv"),
         ("bladder", "common_genes", "Z", qb_comm, mb, lr_all, "bladder_common_genes_categories.csv"),
@@ -171,21 +176,10 @@ def main() -> int:
     dn_df.to_csv(res / "TableS5_downsampling_runs.csv", index=False)
     sign_flip_summary = ctl.run_sign_flip_exact(bladder_z_cat_mat, mb)
 
-    dock_rows = []
-    for restr, mode, lrs, ev_mol in [
-        ("None", "signal", lr_all, "Ligand"),
-        ("None", "dock", lr_all, "Receptor"),
-        ("Membrane-anchored", "signal", lr_memb, "Ligand"),
-        ("Membrane-anchored", "dock", lr_memb_rec, "Receptor"),
-    ]:
-        M_grp, pairs = et.score_groups(qb, ref_h, lrs, "Z", mode=mode)
-        t = et.line_tests(et.to_categories(M_grp, gm_h), mb, f"dock_control_{mode}_{restr}")
-        dock_rows.append({
-            "restriction": restr, "ev_side_molecule": ev_mol, "mode": mode,
-            "interactions": int(len(pairs)), "categories_bh5": int((t["p_adjusted"] < 0.05).sum()),
-            "median_abs_delta": float(t["scaled_effect"].abs().median()),
-        })
-    pd.DataFrame(dock_rows).to_csv(res / "dock_vs_signal_exact.csv", index=False)
+    for sender, filename in [(qb, "dock_vs_signal_exact.csv"),
+                             (qb_unfilt, "dock_vs_signal_without_high.csv")]:
+        docking = paired_controls.docking_summary(sender, mb, ref_h, gm_h, lr_all, lr_memb, lr_memb_rec)
+        docking.to_csv(res / filename, index=False)
 
     mnull_summ, mnull_draws = ctl.run_mapping_null(paths, ref_h, gm_h, n_draws=args.n_perm)
     mnull_summ.to_csv(res / "mapping_null_summary.csv", index=False)
@@ -245,6 +239,8 @@ def main() -> int:
             ex_rows.append({
                 "gene": g,
                 "bovine": g in bovine,
+                "tumor_detected": int(qh_exp_all.loc[g, ex_tum_cols].gt(0).sum()),
+                "adj_normal_detected": int(qh_exp_all.loc[g, ex_nrm_cols].gt(0).sum()),
                 "explant_mean_rank": float(qh_exp_all.loc[g, ex_tum_cols].mean()),
                 "explant_adj_normal_mean_rank": float(qh_exp_all.loc[g, ex_nrm_cols].mean()),
             })
@@ -258,25 +254,31 @@ def main() -> int:
         bc_p = et.to_categories(Zp, gm_h)
         case = bc_p.index[pla_meta.loc[bc_p.index, "group"].isin(["epithelioid", "biphasic", "sarcomatoid"])]
         ctrl = bc_p.index[pla_meta.loc[bc_p.index, "group"] == "healthy control"]
-        sub_p = []
-        for c in bc_p.columns:
-            t_v, p_v = stats.ttest_ind(bc_p.loc[case, c], bc_p.loc[ctrl, c])
-            sub_p.append({
-                "filter": label, "cell_type": c,
-                "mesothelioma": float(bc_p.loc[case, c].mean()),
-                "control": float(bc_p.loc[ctrl, c].mean()),
-                "t": float(t_v) if np.isfinite(t_v) else np.nan,
-                "p": float(p_v) if np.isfinite(p_v) else np.nan,
-                "status": "estimated" if np.isfinite(p_v) else "undefined",
-            })
-        rp = pd.DataFrame(sub_p)
-        rp["p_bh"] = bh_preserve_family(rp["p"].values)
-        pla_rows.append(rp)
-    pd.concat(pla_rows, ignore_index=True).to_csv(res / "plasma_flip_mesothelioma_vs_control.csv", index=False)
+        for test, equal_var in [("equal_variance", True), ("Welch", False)]:
+            t, p = stats.ttest_ind(bc_p.loc[case], bc_p.loc[ctrl], axis=0, equal_var=equal_var)
+            pla_rows.append(pd.DataFrame({
+                "filter": label, "test": test, "cell_type": bc_p.columns,
+                "n_cases": len(case), "n_controls": len(ctrl),
+                "mesothelioma": bc_p.loc[case].mean().to_numpy(),
+                "control": bc_p.loc[ctrl].mean().to_numpy(), "t": t, "p": p,
+                "status": np.where(np.isfinite(p), "estimated", "undefined"),
+                "p_bh": bh_preserve_family(p),
+            }))
+    plasma = pd.concat(pla_rows, ignore_index=True)
+    plasma.to_csv(res / "plasma_flip_mesothelioma_vs_control.csv", index=False)
+    plasma.assign(hit=plasma.p_bh < .05).groupby(
+        ["test", "filter", "n_cases", "n_controls"], as_index=False
+    ).agg(labels=("p_bh", "size"), BH_hits=("hit", "sum"), min_q=("p_bh", "min")).to_csv(
+        res / "plasma_test_sensitivity.csv", index=False)
+
 
     q_sub_raw, sub_grp = et.load_rodrigues_sublines(paths, resid=False)
     pc1_df, pc1_stats = ctl.compute_rodrigues_pc1_diagnostic(q_sub_raw, sub_grp)
     pc1_df.to_csv(res / "TableS14_core_vesicle_pc1.csv", index=False)
+
+    pd.DataFrame([{
+        k: v for k, v in pc1_stats.items() if not k.startswith(("brain_de", "min_q", "subline_allocations"))
+    }]).to_csv(res / "TableS14_variance_decomposition.csv", index=False)
 
     # Subline-level (n=6) alongside run-level (n=18) organotropic EVChat Z checks
     q_sub_bov = q_sub_raw.drop(index=[g for g in bovine if g in q_sub_raw.index])
@@ -285,10 +287,17 @@ def main() -> int:
     Zr_sub6 = Zr_cat.groupby(sub_grp.values).mean()
     core_rod = q_sub_bov.loc[[c for c in et.CORE_EV_MARKERS if c in q_sub_bov.index]].mean(axis=0)
     rod_check_rows = [
-        {"outcome": "Gene_rank_differential_abundance", "contrast": "Brain-tropic (831, 231BR) vs other sublines", "unit": "run_level_unadjusted", "n_units": 18, "n_features_or_categories": int(len(q_sub_raw)), "bh5_discoveries": pc1_stats["brain_de_raw18"], "min_bh_q": np.nan},
-        {"outcome": "Gene_rank_differential_abundance", "contrast": "Brain-tropic (831, 231BR) vs other sublines", "unit": "run_level_core_EV_adjusted_OLS", "n_units": 18, "n_features_or_categories": int(len(q_sub_raw)), "bh5_discoveries": pc1_stats["brain_de_joint18"], "min_bh_q": np.nan},
-        {"outcome": "Gene_rank_differential_abundance", "contrast": "Brain-tropic (831, 231BR) vs other sublines", "unit": "subline_means_t_test", "n_units": 6, "n_features_or_categories": int(len(q_sub_raw)), "bh5_discoveries": pc1_stats["brain_de_subline6"], "min_bh_q": np.nan},
+        {"outcome": "Gene_rank_differential_abundance", "contrast": "Brain-tropic (831, 231BR) vs other sublines", "unit": "run_level_unadjusted", "n_units": 18, "n_features_or_categories": int(len(q_sub_raw)), "bh5_discoveries": pc1_stats["brain_de_raw18"], "min_bh_q": pc1_stats["min_q_raw18"]},
+        {"outcome": "Gene_rank_differential_abundance", "contrast": "Brain-tropic (831, 231BR) vs other sublines", "unit": "run_level_core_EV_adjusted_OLS", "n_units": 18, "n_features_or_categories": int(len(q_sub_raw)), "bh5_discoveries": pc1_stats["brain_de_joint18"], "min_bh_q": pc1_stats["min_q_adjusted18"]},
+        {"outcome": "Gene_rank_differential_abundance", "contrast": "Brain-tropic (831, 231BR) vs other sublines", "unit": "subline_means_t_test", "n_units": 6, "n_features_or_categories": int(len(q_sub_raw)), "bh5_discoveries": pc1_stats["brain_de_subline6"], "min_bh_q": pc1_stats["min_q_subline6"]},
     ]
+    rod_check_rows.append(dict(rod_check_rows[-1], unit="subline_means_core_EV_adjusted_OLS",
+                               bh5_discoveries=pc1_stats["brain_de_subline6_adjusted"],
+                               min_bh_q=pc1_stats["min_q_subline6_adjusted"]))
+    for row in rod_check_rows:
+        if row["n_units"] == 6:
+            row["label_allocations"] = pc1_stats["subline_allocations"]
+            row["exact_label_p_floor"] = 1 / pc1_stats["subline_allocations"]
     for trop_lbl, grp_set in [
         ("Brain-tropic (831, 231BR) vs other sublines", {"831_brain_tropic", "Yoneda_brain_tropic"}),
         ("Lung-tropic (4173, 4175) vs other sublines", {"4173_lung_tropic", "4175_lung_tropic"}),
@@ -375,6 +384,7 @@ def main() -> int:
     d2_df = pd.DataFrame(d2_rows)
     d2_df["p_bh"] = bh_preserve_family(d2_df["p_raw"].values)
     d2_df["p_adj_bh"] = bh_preserve_family(d2_df["p_adj_raw"].values)
+    d2_df["same_sign_after_adjustment"] = np.sign(d2_df["diff"]) == np.sign(d2_df["adj_diff"])
     d2_df.to_csv(res / "DataS7b_luad_tme_engagement.csv", index=False)
 
     qh_luca, _ = et.load_hoshino_explants(paths, exclude_bovine=True)
@@ -399,6 +409,8 @@ def main() -> int:
     ex_tme_df["p_bh"] = bh_preserve_family(ex_tme_df["p_raw"].values)
     ex_tme_df.to_csv(res / "DataS8_surgical_explant_tme.csv", index=False)
 
+    audit.lung_checks(res, q_hosh_bov, qh_exp_all, exp_meta, LUAD7, NOR11, lr_all,
+                      ref_h, gm_h, ref_tme, luad_g, Z_h, d2_df, ex_tme_df)
     # 6. Hu primary human T-cell EVs: fixed-calibration 7-run, complete 7-run refit (115 profiles), and all-8-run
     print("[6/8] Scoring Hu primary human T-cell EVs (8-run, fixed-7-run, and complete 7-run refit)...")
     qt8, tcell_info = et.load_hu_tcell_ev(paths)
@@ -503,6 +515,10 @@ def main() -> int:
         tc_df["bh_Z7_refit_vs_tum52"] = bh_preserve_family(tc_df["p_Z7_refit_vs_tum52"].values)
         tc_df["bh_Z8_vs_tum52"] = bh_preserve_family(tc_df["p_Z8_vs_tum52"].values)
         tc_df["bh_S7_vs_tum52"] = bh_preserve_family(tc_df["p_S7_vs_tum52"].values)
+        tc_df["bh_AT_vs_NT_7"] = bh_preserve_family(tc_df["p_AT_vs_NT_7"].values)
+        if mode == "dock":
+            audit.activation_checks(res, comb8, qt8, ref_h, gm_h, lr_all, bovine, pairs_c,
+                                    Zc_cat, Ac_cat, tc_df, at3_ids, nt4_ids, at4_ids)
         tcell_results[mode] = tc_df
 
         drv = pairs_c.copy()
@@ -620,6 +636,9 @@ def main() -> int:
     ])
     port_df.to_csv(res / "TableS17_portability_and_baseline.csv", index=False)
 
+    paired_controls.paired_checks(log_bladder["psm_bound_genes"], res, qb, mb, qh, mh, bq, ref_h, gm_h, lr_all, lr_memb,
+                        frozen_ref, qb_comm, qb_strict, args.n_thin)
+    paired_controls.omitted_flag_controls(res, qb_unfiltered_all, mb, ref_h, gm_h, lr_all, lr_memb, bovine, args.n_thin)
     # 8. Save master summary JSON
     print("[8/8] Writing verified summary JSON...")
     summary_json = {
@@ -627,7 +646,7 @@ def main() -> int:
         "blochl_sec_ev_vs_cell_Z_med": round(float(blochl_df.query("comparison=='EV_minus_Cell' and score=='Z'")["scaled_effect"].abs().median()), 2),
         "blochl_sec_ev_vs_cm_Z_bh": int((blochl_df.query("comparison=='EV_minus_CM' and score=='Z'")["p_bh"] < 0.05).sum()),
         "blochl_sec_ev_vs_cm_Z_med": round(float(blochl_df.query("comparison=='EV_minus_CM' and score=='Z'")["scaled_effect"].abs().median()), 2),
-        "pxd015210_pc1_var_pct": round(pc1_stats["pc1_var_pct"], 2),
+        "pxd015210_pc1_var_pct": pc1_stats["pc1_var_pct"],
         "pxd015210_pc1_core_r": round(pc1_stats["r_pc1_core"], 4),
         "pxd015210_pc1_core_p": pc1_stats["p_pc1_core"],
         "pxd015210_pc1_subline_r": round(pc1_stats["r_pc1_subline"], 4),
@@ -642,6 +661,8 @@ def main() -> int:
         "hoshino_core_depth_p": float(p_hosh_depth),
         "luad_tme_unadj_bh5": int((d2_df["p_bh"] < 0.05).sum()),
         "luad_tme_core_adj_bh5": int((d2_df["p_adj_bh"] < 0.05).sum()),
+        "luad_tme_sign_agreement_n": int(d2_df["same_sign_after_adjustment"].sum()),
+        "luad_tme_sign_agreement_denominator": len(d2_df),
         "luad_tme_unadj_vs_adj_rho": round(float(stats.spearmanr(d2_df["diff"], d2_df["adj_diff"]).statistic), 4),
         "frozen_ref_bladder_rho": round(rho_froz_bl, 4),
         "frozen_ref_single_sample_max_diff": invariance_max_diff,

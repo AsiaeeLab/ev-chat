@@ -1,0 +1,25 @@
+filter,slots,ECM_slots_removed,non_ECM_slots_removed,lineage,median_delta
+all,455,0,0,B and plasma cells,-4.690075413151995
+all,455,0,0,Endothelial cells,6.2280703567111395
+all,455,0,0,Epithelial cells,5.955686791520982
+all,455,0,0,"Fibroblast, stromal and muscle",4.003532346522374
+all,455,0,0,Myeloid cells,-2.8480781614984823
+all,455,0,0,Neural and glial cells,3.660860250269566
+all,455,0,0,Other,2.916038528669725
+all,455,0,0,T and NK cells,-8.406915865096169
+omit ECM class,272,183,0,B and plasma cells,-3.5779766981435825
+omit ECM class,272,183,0,Endothelial cells,5.042195264775065
+omit ECM class,272,183,0,Epithelial cells,1.8676961315947902
+omit ECM class,272,183,0,"Fibroblast, stromal and muscle",5.29146810783121
+omit ECM class,272,183,0,Myeloid cells,0.36527697427408934
+omit ECM class,272,183,0,Neural and glial cells,5.14243465698873
+omit ECM class,272,183,0,Other,1.386677445401412
+omit ECM class,272,183,0,T and NK cells,-7.799528508196459
+membrane,144,183,128,B and plasma cells,-1.3686614680537335
+membrane,144,183,128,Endothelial cells,3.3109626865987956
+membrane,144,183,128,Epithelial cells,1.8023435176211136
+membrane,144,183,128,"Fibroblast, stromal and muscle",5.516565182448082
+membrane,144,183,128,Myeloid cells,0.8134347052419257
+membrane,144,183,128,Neural and glial cells,4.166302172934685
+membrane,144,183,128,Other,1.5135990933937378
+membrane,144,183,128,T and NK cells,-6.811289071876811

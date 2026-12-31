@@ -278,7 +278,7 @@ lou_cascade = pd.DataFrame([
     {"Stage": "3. After # Unique Peptides >= 2", "Count": int(log_lou_bov["after_2peptide"]), "Notes": "Baseline sensitivity stop: collapses to 6,889 genes (6,444 after serum-homolog mask)"},
     {"Stage": "4a. Positive MS1 entries flagged 'Peak Found'", "Count": int(ev_pf + ce_pf),
      "Notes": f"EV: {ev_pf:,}/{ev_pos_tot:,} ({100*positive_ratio(ev_pf, ev_pos_tot, 'EV Peak Found'):.1f}%); Cell: {ce_pf:,}/{ce_pos_tot:,} ({100*positive_ratio(ce_pf, ce_pos_tot, 'Cell Peak Found'):.1f}%)"},
-    {"Stage": "4b. Total non-High positive entries zeroed ('Peak Found' + 'n/a')", "Count": int(log_lou_bov["positive_values_zeroed_psm"]),
+    {"Stage": "4b. Total non-High positive entries zeroed ('Peak Found' + 'n/a')", "Count": int(log_lou_bov["positive_values_zeroed_non_high"]),
      "Notes": f"Adds {ev_na} EV & {ce_na} cell 'n/a' entries -> EV: {100*positive_ratio(ev_pf+ev_na, ev_pos_tot, 'EV non-High'):.1f}%, Cell: {100*positive_ratio(ce_pf+ce_na, ce_pos_tot, 'Cell non-High'):.1f}%"},
     {"Stage": "5. After 3/3 replicate completeness (protein -> gene)", "Count": int(log_lou_bov["genes_retained"]),
      "Notes": f"{len(d_prot_comp):,} protein rows ({int((~valid_g).sum())} without HGNC, {int(g_comp[valid_g].duplicated().sum())} shared-symbol isoforms; source text reports 6,613 proteins) -> 6,616 human genes"},
@@ -306,7 +306,7 @@ def _cohort_row(name, acc, bio_units, q, comp_desc):
 
 cohort_audit = pd.DataFrame([
     _cohort_row("Lourenco bladder (primary)", "PXD071837", "6 cell lines", qb, "18 EV + 18 cell"),
-    _cohort_row("Lourenco bladder (unfilt. PSM)", "PXD071837", "6 cell lines", qb_unfilt, "18 EV + 18 cell"),
+    _cohort_row("Lourenco bladder (without High flag and completeness)", "PXD071837", "6 cell lines", qb_unfilt, "18 EV + 18 cell"),
     _cohort_row("Heck colorectal (clean)", "PXD037651", "3 cell lines", qh, "9 EV + 9 cell"),
     _cohort_row("Blochl AML SEC", "PXD061404", "1 line (3 paired preps)", bq, "3 SEC-EV + 3 CM + 3 cell"),
     _cohort_row("Rodrigues MDA-MB-231", "PXD015210", "6 sublines", rq, "18 EV runs"),

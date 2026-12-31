@@ -1,0 +1,9 @@
+reference,model,score,cell_type,difference,p_raw,q_BH,n_tested,BH_positive,BH_negative,unadjusted_adjusted_sign_matches,unadjusted_adjusted_sign_pct
+LUAD lung,7 NSCLC vs 11 controls,Z,natural killer cell,7.390085355278547,0.002172426529389861,0.007854157452409498,47,13,13,42.0,89.36170212765957
+LUAD lung,7 NSCLC vs 11 controls,Z,"CD8-positive, alpha-beta T cell",6.715995677308196,0.005030970573308602,0.01390915393797084,47,13,13,42.0,89.36170212765957
+LUAD lung,"7 NSCLC vs 11 controls, core-EV adjusted",Z,natural killer cell,6.742265388405269,0.04681623574298714,0.12520851105434133,47,0,2,42.0,89.36170212765957
+LUAD lung,"7 NSCLC vs 11 controls, core-EV adjusted",Z,"CD8-positive, alpha-beta T cell",5.394562256702375,0.10738034851838868,0.19411063001401033,47,0,2,42.0,89.36170212765957
+healthy lung,7 NSCLC vs 11 controls,Z,natural killer cell,7.733393645262507,0.0019915591973908714,0.009564165621213622,191,67,58,,
+healthy lung,7 NSCLC vs 11 controls,Z,"CD8-positive, alpha-beta T cell",7.223524239606529,0.009264473349078086,0.01944521329311994,191,67,58,,
+LUAD lung,14 paired explants,S,natural killer cell,0.11028094022858581,0.263920958933565,0.47708788730298285,47,0,0,,
+LUAD lung,14 paired explants,S,"CD8-positive, alpha-beta T cell",0.08856569112822966,0.3609257585940483,0.5543141709798365,47,0,0,,

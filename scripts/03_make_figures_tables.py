@@ -27,7 +27,11 @@ def build_manuscript_tables(res: Path) -> None:
     dn = pd.read_csv(res / "TableS5_downsampling_runs.csv")
     dn_z = dn[dn["score"] == "Z"]
 
-    def _row(label: str, score_lbl: str, ds: str, lset: str, sc: str, unfilt_col: str | int = "-") -> dict:
+    without_flags = pd.read_csv(res / "bladder_without_flag_controls.csv")
+    omitted = without_flags[without_flags.control != "depth_thinning"].set_index(["control", "score"])
+    thin_omitted = without_flags.loc[without_flags.control == "depth_thinning", "discoveries"]
+
+    def _row(label: str, score_lbl: str, ds: str, lset: str, sc: str) -> dict:
         d = sens[(sens["dataset"] == ds) & (sens["ligand_set"] == lset) & (sens["score"] == sc)]
         return {
             "Analysis": label,
@@ -35,21 +39,21 @@ def build_manuscript_tables(res: Path) -> None:
             "Interactions": int(d["n_interactions"].iloc[0]),
             "Categories_BH5": int((d["p_adjusted"] < 0.05).sum()),
             "Median_Abs_Delta": round(float(d["scaled_effect"].abs().median()), 2),
-            "Unfiltered_PSM": unfilt_col,
+            "Without_High_flag_and_completeness": int(omitted.loc[(lset, sc), "discoveries"]),
         }
 
-    unfilt_z = sens[(sens["dataset"] == "bladder") & (sens["ligand_set"] == "unfiltered_psm") & (sens["score"] == "Z")]
     t1_rows = [
         _row("All detected proteins", "Standardized Z", "bladder", "all_proteins", "Z"),
-        _row("Bovine-reference exclusion", "Standardized Z", "bladder", "bovine_excluded", "Z", int((unfilt_z["p_adjusted"] < 0.05).sum())),
-        _row("Common detected genes", "Standardized Z", "bladder", "common_genes", "Z"),
+        _row("Bovine-reference exclusion", "Standardized Z", "bladder", "bovine_excluded", "Z"),
+        _row("Detected in all 36 runs", "Standardized Z", "bladder", "complete_cases", "Z"),
+        _row("Detected in each line and compartment (at least one replicate)", "Standardized Z", "bladder", "common_genes", "Z"),
         {
             "Analysis": f"Depth thinning ({len(dn_z)} draws)",
             "Score": "Standardized Z",
             "Interactions": f"{int(dn_z['n_interactions'].min())}--{int(dn_z['n_interactions'].max())}",
-            "Categories_BH5": f"{int(dn_z['n_sig_BH'].min())}--{int(dn_z['n_sig_BH'].max())} (med {int(dn_z['n_sig_BH'].median())})",
+            "Categories_BH5": f"{int(dn_z['n_sig_BH'].min())}--{int(dn_z['n_sig_BH'].max())} (med {dn_z['n_sig_BH'].median():g})",
             "Median_Abs_Delta": round(float(dn_z["median_abs_effect"].median()), 2),
-            "Unfiltered_PSM": "-",
+            "Without_High_flag_and_completeness": f"{thin_omitted.min()}--{thin_omitted.max()}",
         },
         _row("Bovine-reference exclusion", "Specificity S", "bladder", "bovine_excluded", "S"),
         _row("Membrane-anchored ligands", "Standardized Z", "bladder", "membrane", "Z"),
@@ -73,7 +77,7 @@ def build_manuscript_tables(res: Path) -> None:
     pd.DataFrame(t2_rows).to_csv(res / "Table2_cross_cohort_concordance.csv", index=False)
 
     mn = pd.read_csv(res / "mapping_null_summary.csv")
-    mn[mn["null"] == "within_class"].to_csv(res / "Table3_mapping_null.csv", index=False)
+    mn[mn["null"].isin(["within_class", "within_class_receptor_bundles"])].to_csv(res / "Table3_mapping_null.csv", index=False)
 
 
 def main() -> int:

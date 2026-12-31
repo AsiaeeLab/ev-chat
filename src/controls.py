@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 from itertools import product
+from math import comb
 import numpy as np
 import pandas as pd
 from scipy import stats
 
 from . import evtropism as et
 from .paths import ProjectPaths
+from .report_utils import bh_preserve_family, checked_ols_group_contrast
 
 
 def common_gene_ranks(q: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
@@ -21,7 +23,7 @@ def common_gene_ranks(q: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
     return qa.where(qa > 0).rank(axis=0, pct=True).fillna(0.0)
 
 
-def thin_to_ev_depth(q: pd.DataFrame, meta: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+def thin_to_ev_depth(q: pd.DataFrame, meta: pd.DataFrame, rng: np.random.Generator, *, rank_weighted: bool = False) -> pd.DataFrame:
     """Randomly thin each whole-cell sample to its cell line's mean EV depth and rerank."""
     qd = q.copy()
     depth = (q > 0).sum()
@@ -32,7 +34,12 @@ def thin_to_ev_depth(q: pd.DataFrame, meta: pd.DataFrame, rng: np.random.Generat
         for c in ce:
             d = q.index[q[c] > 0]
             if len(d) > target:
-                drop_genes = rng.choice(d, len(d) - target, replace=False)
+                if rank_weighted:
+                    ranks = q.loc[d, c]
+                    keep = rng.choice(d, target, replace=False, p=ranks / ranks.sum())
+                    drop_genes = d.difference(keep)
+                else:
+                    drop_genes = rng.choice(d, len(d) - target, replace=False)
                 qd.loc[drop_genes, c] = 0.0
     return qd.where(qd > 0).rank(axis=0, pct=True).fillna(0.0)
 
@@ -140,15 +147,31 @@ def run_mapping_null(
         }
         return (out, {"effect": eff, "mean": m, "p_adj": q}) if detail else out
 
-    def _permute(P, classes, rng, mode):
-        if mode == "unrestricted":
-            return rng.permutation(P)
-        p = np.arange(P)
-        for c in np.unique(classes):
-            ix = np.flatnonzero(classes == c)
-            p[ix] = rng.permutation(ix)
-        return p
+    def permutations(pairs, mode, rng):
+        classes = pairs["class"].to_numpy()
+        by_class = [np.flatnonzero(classes == c) for c in np.unique(classes)]
+        # Keep every repeated recipient complex together within its class. Only
+        # exchange whole bundles with the same number of slots.
+        bundles = {}
+        for i, key in enumerate(zip(classes, pairs["recipient_side"])):
+            bundles.setdefault(key, []).append(i)
+        pools = {}
+        for (cls, _), slots in bundles.items():
+            pools.setdefault((cls, len(slots)), []).append(slots)
+        blocks = [np.array(v) for v in pools.values() if len(v) > 1]
+        for _ in range(n_draws):
+            ix = np.arange(len(pairs))
+            if mode == "unrestricted":
+                ix = rng.permutation(ix)
+            elif mode == "within_class":
+                for group in by_class:
+                    ix[group] = rng.permutation(group)
+            else:
+                for block in blocks:
+                    ix[block.ravel()] = block[rng.permutation(len(block))].ravel()
+            yield ix
 
+    modes = ("unrestricted", "within_class", "within_class_receptor_bundles")
     data = {"bladder": _prep(qb, mb), "colorectal": _prep(qh, mh)}
     rows, draws = [], []
 
@@ -156,17 +179,15 @@ def run_mapping_null(
     a = data["bladder"]
     L, R = a["Lz"], a["Rz"]
     P = L.shape[1]
-    cls = a["pairs"]["class"].to_numpy()
     Z_obs, _ = et.exact_z(L, R)
     obs = _summarize(Z_obs, a["meta"])
-    for mode in ("unrestricted", "within_class"):
-        rng = np.random.default_rng(seed)
-        for k in range(n_draws):
-            ix = _permute(P, cls, rng, mode)
+    for mode in modes:
+        rng = np.random.default_rng(seed + (3 if mode == "within_class_receptor_bundles" else 0))
+        for k, ix in enumerate(permutations(a["pairs"], mode, rng)):
             Zk, _ = et.exact_z(L, R[:, ix])
             draws.append({"analysis": "bladder_own_interactions", "null": mode, "draw": k, **_summarize(Zk, a["meta"])})
     for metric, o in obs.items():
-        for mode in ("unrestricted", "within_class"):
+        for mode in modes:
             v = np.array([d[metric] for d in draws if d["analysis"] == "bladder_own_interactions" and d["null"] == mode], float)
             rows.append({
                 "analysis": "bladder_own_interactions", "null": mode, "metric": metric,
@@ -183,7 +204,6 @@ def run_mapping_null(
     l1, r1 = data["bladder"]["Lz"][:, pos["bladder"]], data["bladder"]["Rz"][:, pos["bladder"]]
     l2, r2 = data["colorectal"]["Lz"][:, pos["colorectal"]], data["colorectal"]["Rz"][:, pos["colorectal"]]
     Pc = len(common)
-    clsc = np.array([x[1] for x in common])
 
     def _cross(ix):
         Z1, _ = et.exact_z(l1, r1[:, ix])
@@ -199,12 +219,12 @@ def run_mapping_null(
         }
 
     obs_c = _cross(np.arange(Pc))
-    for mode in ("unrestricted", "within_class"):
-        rng = np.random.default_rng(seed + 1)
-        for k in range(n_draws):
-            draws.append({"analysis": "common_interactions", "null": mode, "draw": k, **_cross(_permute(Pc, clsc, rng, mode))})
+    for mode in modes:
+        rng = np.random.default_rng(seed + (3 if mode == "within_class_receptor_bundles" else 1))
+        for k, ix in enumerate(permutations(a["pairs"].iloc[pos["bladder"]], mode, rng)):
+            draws.append({"analysis": "common_interactions", "null": mode, "draw": k, **_cross(ix)})
     for metric, o in obs_c.items():
-        for mode in ("unrestricted", "within_class"):
+        for mode in modes:
             v = np.array([d[metric] for d in draws if d["analysis"] == "common_interactions" and d["null"] == mode], float)
             rows.append({
                 "analysis": "common_interactions", "null": mode, "metric": metric,
@@ -274,6 +294,7 @@ def compute_rodrigues_pc1_diagnostic(q_sub_raw: pd.DataFrame, sub_grp: pd.Series
 
     pc1_df = pd.DataFrame({
         "sample": q_sub_raw.columns,
+        "axis": "Proteome detection depth / core-EV axis",
         "subline": sub_grp.values,
         "tropism_group": [et.RODRIGUES_GROUPS.get(g, "other") for g in sub_grp.values],
         "pc1_score": pc1,
@@ -281,7 +302,45 @@ def compute_rodrigues_pc1_diagnostic(q_sub_raw: pd.DataFrame, sub_grp: pd.Series
         "core_ev_marker_mean_rank": core_mean,
         "detected_proteins": (q_sub_raw > 0).sum(axis=0).values,
     })
+    depth = pc1_df["detected_proteins"].to_numpy()
+    # Fraction of total centered rank sum of squares fitted across all genes.
+    def fitted_pct(design):
+        predictors = np.asarray(design).reshape(len(depth), -1)
+        centered = predictors - predictors.mean(0)
+        fitted = centered @ np.linalg.lstsq(centered, X_sub_c, rcond=None)[0]
+        return float(100 * np.sum(fitted ** 2) / np.sum(X_sub_c ** 2))
+
+    panel_rng = np.random.default_rng(76)
+    panel_hits = 0
+    for _ in range(5000):
+        index = panel_rng.choice(X_sub.shape[1], len(core_present), replace=False)
+        panel = X_sub[:, index].mean(1)
+        panel_hits += int(abs(np.corrcoef(pc1, panel)[0, 1]) >= abs(r_pc1_core))
+
+    sub_means = q_subline_means.T
+    sub_core = pd.Series(core_mean, index=sub_grp.index).groupby(sub_grp).mean()
+    _, _, p_sub_adj = checked_ols_group_contrast(
+        sub_means.loc[sub_brain], sub_core.loc[sub_means.index[sub_brain]],
+        sub_means.loc[~sub_brain], sub_core.loc[sub_means.index[~sub_brain]],
+    )
+    bh_sub_adj = bh_preserve_family(p_sub_adj)
+    marker_pct = fitted_pct(core_mean)
+    depth_pct = fitted_pct(depth)
+    joint_pct = fitted_pct(np.column_stack([core_mean, depth]))
     stats_dict = {
+        "rank_variance_marker_pct": marker_pct,
+        "rank_variance_depth_pct": depth_pct,
+        "rank_variance_joint_pct": joint_pct,
+        "unique_depth_pct": joint_pct - marker_pct,
+        "unique_marker_pct": joint_pct - depth_pct,
+        "shared_depth_marker_pct": marker_pct + depth_pct - joint_pct,
+        "residual_pct": 100.0 - joint_pct,
+        "r_pc1_depth": float(stats.pearsonr(pc1, depth).statistic),
+        "random_panel_seed": 76, "random_panels": 5000, "random_panel_hits": panel_hits,
+        "brain_de_subline6_adjusted": int((bh_sub_adj < 0.05).sum()),
+        "min_q_raw18": float(np.min(bh_raw)), "min_q_adjusted18": float(np.min(bh_joint)),
+        "min_q_subline6": float(np.min(bh_sub)), "min_q_subline6_adjusted": float(np.nanmin(bh_sub_adj)),
+        "subline_allocations": comb(len(sub_brain), int(sub_brain.sum())),
         "pc1_var_pct": float(var_exp[0] * 100.0),
         "r_pc1_core": float(r_pc1_core),
         "p_pc1_core": float(p_pc1_core),

@@ -1,0 +1,1341 @@
+recipient,scope,kind,lead,max_share_pct
+"Axl+ dendritic cell, human",global,ligand,ICAM1,8.921042534767935
+B cell,global,ligand,MIF,19.387338115041402
+B-1 B cell,global,ligand,MIF,12.569104921549487
+B-1a B cell,global,ligand,MIF,7.4857238417683
+B-1b B cell,global,ligand,MIF,6.601228595412452
+B-2 B cell,global,ligand,MIF,10.77545341330312
+BEST4+ colonocyte,global,ligand,CEACAM1,5.5927197398099135
+BEST4+ enterocyte,global,ligand,OCLN,5.184057266764137
+Be cell,global,ligand,BAG6,5.601281800357641
+Bergmann glial cell,global,ligand,FGF2,7.087157630923621
+"CD14-low, CD16-positive monocyte",global,ligand,ICAM1,17.052267639240203
+CD14-positive monocyte,global,ligand,ICAM1,10.81077374112262
+"CD14-positive, CD16-negative classical monocyte",global,ligand,ANGPTL2,10.789861747880476
+"CD14-positive, CD16-positive monocyte",global,ligand,ICAM1,12.207825660503682
+CD141-positive myeloid dendritic cell,global,ligand,ICAM1,7.738545442130008
+"CD16-negative, CD56-bright natural killer cell, human",global,ligand,HLA-E,14.344899771507302
+"CD16-positive, CD56-dim natural killer cell, human",global,ligand,HLA-E,8.24178512084998
+CD1c-positive myeloid dendritic cell,global,ligand,MIF,6.956401890707233
+"CD22-positive, CD38-low small pre-B cell",global,ligand,MPZL1,10.937595913898306
+"CD34-negative, CD117-positive innate lymphoid cell, human",global,ligand,HLA-E,9.631910448338513
+"CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human",global,ligand,BAG6,8.239263759992731
+"CD4-negative, CD8-negative, alpha-beta intraepithelial T cell",global,ligand,NECTIN2,6.794951411222957
+CD4-positive helper T cell,global,ligand,MIF,5.6476367941804755
+"CD4-positive, CD25-positive, alpha-beta regulatory T cell",global,ligand,NECTIN2,11.05886904175045
+"CD4-positive, alpha-beta T cell",global,ligand,NECTIN2,9.32877367650388
+"CD4-positive, alpha-beta cytotoxic T cell",global,ligand,ICAM1,10.620908523609858
+"CD4-positive, alpha-beta memory T cell",global,ligand,MIF,6.666133696851512
+"CD4-positive, alpha-beta thymocyte",global,ligand,NECTIN2,6.098488824532253
+"CD8-alpha alpha positive, gamma-delta intraepithelial T cell",global,ligand,HLA-C,11.901465125017413
+"CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell",global,ligand,HLA-E,9.994547874725985
+"CD8-alpha-beta-positive, alpha-beta intraepithelial T cell",global,ligand,HLA-E,12.953501974934406
+"CD8-positive, alpha-beta T cell",global,ligand,HLA-E,8.752358684668355
+"CD8-positive, alpha-beta cytotoxic T cell",global,ligand,HLA-E,8.324768393488768
+"CD8-positive, alpha-beta memory T cell",global,ligand,HLA-E,11.339668944564863
+"CD8-positive, alpha-beta memory T cell, CD45RO-positive",global,ligand,HLA-C,6.921321305176352
+"CD8-positive, alpha-beta regulatory T cell",global,ligand,HLA-C,7.8585746702913895
+"CD8-positive, alpha-beta thymocyte",global,ligand,HLA-C,8.824633074616285
+CD8aa(I) thymocyte,global,ligand,HLA-E,11.793190579580333
+Cajal-Retzius cell,global,ligand,SEMA3B,6.541447618674338
+GABAergic amacrine cell,global,ligand,TGFB1,4.333114267383635
+GABAergic interneuron,global,ligand,SEMA3B,5.966793210526042
+GABAergic neuron,global,ligand,NRXN1,5.5442408747423215
+H1 horizontal cell,global,ligand,TAX1BP3,5.856250836594149
+"ILC1, human",global,ligand,HLA-E,9.538819035412757
+IgA plasma cell,global,ligand,CD70,8.614905378339078
+IgG memory B cell,global,ligand,MIF,12.363325497836119
+IgG plasma cell,global,ligand,CD70,7.286266118309183
+IgG-negative class switched memory B cell,global,ligand,MIF,20.22663430405286
+IgM plasma cell,global,ligand,CD70,9.854109228068383
+Kupffer cell,global,ligand,SEMA6D,7.3120489842392224
+L2/3 intratelencephalic projecting glutamatergic neuron,global,ligand,TAX1BP3,5.518857933235182
+L2/3-6 intratelencephalic projecting glutamatergic neuron,global,ligand,NRXN1,6.044778513769822
+L3 intratelencephalic projecting glutamatergic neuron,global,ligand,NRXN1,6.179148994474295
+L4 intratelencephalic projecting glutamatergic neuron,global,ligand,NRXN1,6.725257114878584
+L4/5 intratelencephalic projecting glutamatergic neuron,global,ligand,NRXN1,7.095240335807718
+L5 extratelencephalic projecting glutamatergic cortical neuron,global,ligand,NRXN1,5.208671431852143
+L5 intratelencephalic projecting glutamatergic neuron,global,ligand,NRXN1,7.305707593215442
+L5/6 near-projecting glutamatergic neuron,global,ligand,NRXN1,5.416794291487177
+L5/6 near-projecting glutamatergic neuron of the primary motor cortex,global,ligand,TAX1BP3,5.836300340229241
+L6 corticothalamic-projecting glutamatergic cortical neuron,global,ligand,TAX1BP3,5.553150932366457
+L6 intratelencephalic projecting glutamatergic neuron,global,ligand,TAX1BP3,5.914597898586586
+L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,global,ligand,NRXN1,5.986082637767952
+L6b glutamatergic cortical neuron,global,ligand,NRXN1,7.144058504158503
+L6b glutamatergic neuron of the primary motor cortex,global,ligand,NRXN1,7.092381138081148
+Langerhans cell,global,ligand,MIF,7.974922243050209
+M cell of gut,global,ligand,MIF,4.273267342938167
+Merkel cell,global,ligand,TGFB1,5.084294420937659
+Mueller cell,global,ligand,TENM4,4.772170952131428
+"NKp44-negative group 3 innate lymphoid cell, human",global,ligand,BAG6,14.668449069543076
+"NKp44-positive group 3 innate lymphoid cell, human",global,ligand,BAG6,14.337125663639732
+OFF midget ganglion cell,global,ligand,TGFB1,3.8622136978611206
+P/D1 enteroendocrine cell,global,ligand,FGF2,6.252499084945594
+PP cell,global,ligand,RELN,4.3548870595348355
+Purkinje cell,global,ligand,RELN,6.257126994118538
+Schwann cell,global,ligand,LAMA1,4.882313409042465
+Schwann cell precursor,global,ligand,MIF,4.261615996531498
+T cell,global,ligand,HLA-E,7.15309290196573
+T follicular helper cell,global,ligand,NECTIN2,10.504841355491292
+T-helper 1 cell,global,ligand,MIF,5.974564165284555
+T-helper 17 cell,global,ligand,CLEC2B,5.402051836310201
+T-helper 22 cell,global,ligand,MIF,7.419601965094949
+TAC3-positive striatal interneuron,global,ligand,TAX1BP3,5.978137768744347
+TREM2-positive macrophage,global,ligand,SEMA6D,5.25983830108996
+Tc1 cell,global,ligand,HLA-E,7.086214799513274
+VIP GABAergic cortical interneuron,global,ligand,NRXN1,7.224294458374148
+acinar cell,global,ligand,IGFBP3,4.74120158985951
+"activated CD4-positive, alpha-beta T cell",global,ligand,NECTIN2,9.173454809766179
+"activated CD4-positive, alpha-beta T cell, human",global,ligand,HLA-C,6.009026954116222
+"activated CD8-positive, alpha-beta T cell",global,ligand,HLA-E,10.675555750311016
+activated type II NK T cell,global,ligand,HLA-C,6.915157780305996
+adipocyte,global,ligand,TGFB1,12.64265714561422
+adipocyte of breast,global,ligand,TGFB1,12.191847794488819
+adipocyte of omentum tissue,global,ligand,TGFB1,7.48495622952088
+adventitial cell,global,ligand,MPZL1,4.709598383294991
+adventitial fibroblast,global,ligand,MIF,8.196277047598715
+airway submucosal gland collecting duct epithelial cell,global,ligand,THBS3,7.7535817532136075
+airway submucosal gland duct basal cell,global,ligand,COL2A1,4.8625334322857015
+alpha-beta T cell,global,ligand,ICAM1,7.682840758892273
+alternatively activated macrophage,global,ligand,ICAM1,5.330644289331028
+alveolar adventitial fibroblast,global,ligand,MIF,4.625930631317033
+alveolar capillary type 1 endothelial cell,global,ligand,MIF,4.3865040345592385
+alveolar capillary type 2 endothelial cell,global,ligand,NAMPT,4.468605233977924
+alveolar macrophage,global,ligand,ICAM1,7.712910074698032
+alveolar type 1 fibroblast cell,global,ligand,SEMA3B,8.066020128368713
+antibody secreting cell,global,ligand,CD70,10.622838493432043
+arachnoid barrier cell,global,ligand,FGF2,6.498699961709457
+astrocyte,global,ligand,FGF2,4.697110971000566
+astrocyte of the cerebral cortex,global,ligand,FGF2,5.234916357709624
+basal cell,global,ligand,COL2A1,5.133789008350565
+basal cell of epidermis,global,ligand,LAMA1,4.320745242733295
+basal cell of epithelium of bronchus,global,ligand,THBS3,5.5079223970624955
+basal cell of epithelium of trachea,global,ligand,COL2A1,3.806088866050217
+basal cell of prostate epithelium,global,ligand,COL2A1,4.905559383943324
+basal cell of urothelium,global,ligand,COL2A1,3.936307593899978
+basal epithelial cell of prostatic duct,global,ligand,COL2A1,6.064141922905191
+basal-myoepithelial cell of mammary gland,global,ligand,COL2A1,5.982303460762468
+basophil,global,ligand,ICAM1,5.591864457681644
+basophil mast progenitor cell,global,ligand,ICAM1,11.054063709333779
+basophilic erythroblast,global,ligand,THBS3,7.404692011550547
+blood cell,global,ligand,HLA-C,7.445655902733845
+blood vessel endothelial cell,global,ligand,NAMPT,5.352916065560294
+blood vessel smooth muscle cell,global,ligand,ICAM1,4.339743184051933
+brain vascular cell,global,ligand,TGFB1,5.321047469956075
+brainstem motor neuron,global,ligand,SEMA3B,5.48202202271433
+bronchial epithelial cell,global,ligand,SEMA3B,5.770049448460153
+bronchial goblet cell,global,ligand,SEMA6D,9.045355128225054
+bronchial smooth muscle cell,global,ligand,GRN,4.043937942500339
+bronchiolar smooth muscle cell,global,ligand,MIF,4.828446445552649
+bronchus fibroblast of lung,global,ligand,FGF2,8.432457553485616
+brush cell of tracheobronchial tree,global,ligand,COL2A1,4.793196640230661
+capillary endothelial cell,global,ligand,MIF,5.068668824972105
+cardiac blood vessel endothelial cell,global,ligand,TGFB1,6.477243722338942
+cardiac endothelial cell,global,ligand,TGFB1,4.865692063155971
+cardiac mesenchymal cell,global,ligand,RELN,9.822865711241773
+cardiac muscle cell,global,ligand,TGFB1,5.101436630882844
+cardiac muscle myoblast,global,ligand,RELN,5.0875759611390325
+cardiac neuron,global,ligand,HLA-C,3.361586193674309
+caudal ganglionic eminence derived cortical interneuron,global,ligand,NRXN1,5.709685349103985
+cell,global,ligand,MIF,4.388127535688309
+cell of skeletal muscle,global,ligand,PSAP,10.581563465927156
+"central memory CD4-positive, alpha-beta T cell",global,ligand,MIF,6.993691807400445
+"central memory CD8-positive, alpha-beta T cell",global,ligand,HLA-C,8.685686501410391
+central nervous system macrophage,global,ligand,TGFB1,9.678305621183505
+central nervous system neuron,global,ligand,NRXN1,4.27273867646731
+centrilobular region hepatocyte,global,ligand,IL6,5.597590459197795
+cerebellar granule cell,global,ligand,NRXN1,5.543982397319794
+cerebellar granule cell precursor,global,ligand,MIF,3.7613754229326344
+cerebral cortex GABAergic interneuron,global,ligand,SEMA3B,8.49586100187507
+cerebral cortex endothelial cell,global,ligand,MIF,4.56741443274924
+chandelier cell,global,ligand,TAX1BP3,6.262545102799641
+chandelier pvalb GABAergic cortical interneuron,global,ligand,NRXN1,6.913909089867157
+cholangiocyte,global,ligand,FGF2,8.210518303529701
+chondrocyte,global,ligand,FGF2,9.65224709168396
+choroid plexus epithelial cell,global,ligand,FGF2,6.628476363538784
+choroid plexus macrophage,global,ligand,IL6,6.0330476063550975
+chromaffin cell,global,ligand,ADM,5.737425494626638
+ciliated cell,global,ligand,MIF,4.156098599261391
+ciliated epithelial cell,global,ligand,THBS3,4.862145399279032
+class switched memory B cell,global,ligand,MIF,15.491235791073803
+classical monocyte,global,ligand,ANGPTL2,8.948691736455231
+club cell,global,ligand,THBS3,5.2477532921172125
+colon endothelial cell,global,ligand,NAMPT,5.354678704186955
+colon epithelial cell,global,ligand,FGF2,7.059450722372003
+colon goblet cell,global,ligand,CEACAM1,4.431090201164581
+colon macrophage,global,ligand,IL6,5.675110400245726
+colonocyte,global,ligand,MIF,4.3296098669494985
+columnar/cuboidal epithelial cell,global,ligand,TNXB,6.019988441685422
+committed oligodendrocyte precursor,global,ligand,NRXN1,5.63370003140718
+common dendritic progenitor,global,ligand,MIF,10.175491109747913
+common lymphoid progenitor,global,ligand,ICAM1,11.010183607197972
+common myeloid progenitor,global,ligand,ICAM1,7.869586411118799
+connective tissue cell,global,ligand,TGFB1,9.392854384056202
+contractile cell,global,ligand,HLA-C,3.904919994214142
+conventional dendritic cell,global,ligand,MIF,8.358318529886015
+cord blood hematopoietic stem cell,global,ligand,TGFB1,7.340570555267792
+cortical cell of adrenal gland,global,ligand,FGF2,8.196202660755247
+cortical interneuron,global,ligand,TAX1BP3,5.610261347654519
+corticothalamic-projecting glutamatergic cortical neuron,global,ligand,NRXN1,5.8085137157639855
+cycling T cell,global,ligand,HLA-E,8.474117748704174
+cycling myeloid cell,global,ligand,HLA-C,8.190912766416481
+cycling plasma cell,global,ligand,CD70,8.564062187423282
+cytotoxic T cell,global,ligand,HLA-E,9.393001387194547
+decidual cell,global,ligand,SDC1,4.888690940275512
+"decidual natural killer cell, human",global,ligand,HLA-E,9.31068781175391
+dendritic cell,global,ligand,MIF,8.917312772644003
+"dendritic cell, human",global,ligand,MIF,7.015018006441237
+dermis microvascular lymphatic vessel endothelial cell,global,ligand,LAMA1,5.582817004966157
+deuterosomal cell,global,ligand,THBS3,5.163149177965429
+diffuse bipolar 1 cell,global,ligand,TAX1BP3,5.025636015675965
+diffuse bipolar 2 cell,global,ligand,NRXN1,5.1874455193587
+diffuse bipolar 4a cell,global,ligand,CADM1,5.399564326585826
+direct pathway medium spiny neuron,global,ligand,TAX1BP3,6.292491245354488
+dopaminergic neuron,global,ligand,NRXN1,6.378294133733461
+double negative T regulatory cell,global,ligand,NECTIN2,6.139653433941735
+double negative thymocyte,global,ligand,NECTIN2,8.699916628725497
+"double-positive, alpha-beta thymocyte",global,ligand,HLA-C,12.929927141143274
+duct epithelial cell,global,ligand,SEMA6D,6.377642027118056
+early colonocyte,global,ligand,SEMA3B,4.679705910074273
+early lymphoid progenitor,global,ligand,MIF,6.442002115749294
+early pro-B cell,global,ligand,CD99,5.8754668119675815
+early promyelocyte,global,ligand,MIF,11.699680834114561
+"effector CD4-positive, alpha-beta T cell",global,ligand,NECTIN2,6.875444292937345
+"effector CD8-positive, alpha-beta T cell",global,ligand,HLA-C,8.324513483038704
+"effector memory CD4-positive, alpha-beta T cell",global,ligand,MIF,6.408466703840404
+"effector memory CD4-positive, alpha-beta T cell, terminally differentiated",global,ligand,ICAM1,8.398280253215589
+"effector memory CD8-positive, alpha-beta T cell",global,ligand,HLA-C,7.484391374539012
+"effector memory CD8-positive, alpha-beta T cell, terminally differentiated",global,ligand,HLA-C,10.743614617482757
+elicited macrophage,global,ligand,MIF,9.210880137776384
+embryonic blood vessel endothelial progenitor cell,global,ligand,TGFB1,5.719141625296931
+endocardial cell,global,ligand,SEMA3B,4.822308422373352
+endocrine cell,global,ligand,PPIA,5.0384464227991925
+endothelial cell,global,ligand,HLA-E,4.151057779783936
+endothelial cell of arteriole,global,ligand,MIF,4.2976875282649525
+endothelial cell of artery,global,ligand,NAMPT,6.063055013290228
+endothelial cell of hepatic sinusoid,global,ligand,ANGPTL2,6.712279554756257
+endothelial cell of lymphatic vessel,global,ligand,LAMA1,4.851218715154023
+endothelial cell of pericentral hepatic sinusoid,global,ligand,SEMA3C,3.81757855666142
+endothelial cell of periportal hepatic sinusoid,global,ligand,NAMPT,8.475832679945515
+endothelial cell of respiratory system lymphatic vessel,global,ligand,LAMA1,3.9321532218796476
+endothelial cell of sinusoid,global,ligand,NAMPT,7.060692899703567
+endothelial cell of uterus,global,ligand,LAMA1,4.850736657050691
+endothelial cell of vascular tree,global,ligand,NAMPT,4.098248348541099
+endothelial cell of venule,global,ligand,LAMA1,4.89695436316245
+endothelial tip cell,global,ligand,NAMPT,9.404267756762804
+enteric neuron,global,ligand,SEMA3B,7.209430069610788
+enteric smooth muscle cell,global,ligand,MIF,5.666214336711619
+enterocyte,global,ligand,THBS3,4.345981541661505
+enterocyte of epithelium of large intestine,global,ligand,CEACAM1,5.441889779406804
+enterocyte of epithelium of small intestine,global,ligand,LAMA1,4.702457952472075
+enterocyte of epithelium proper of duodenum,global,ligand,IL6,4.748066931967077
+enterocyte of epithelium proper of ileum,global,ligand,IL6,4.996275180175506
+enterocyte of epithelium proper of jejunum,global,ligand,OCLN,5.131561028950007
+enterocyte of epithelium proper of small intestine,global,ligand,LAMA1,5.13914047991315
+enteroendocrine cell,global,ligand,ICAM1,4.844546502265076
+enteroendocrine cell of colon,global,ligand,DSC3,4.243494321531613
+enteroendocrine cell of small intestine,global,ligand,TGFB1,5.8772024708946375
+enteroglial cell,global,ligand,NCAM1,4.377733079322231
+enucleate erythrocyte,global,ligand,THBS3,8.905557140163701
+eosinophil,global,ligand,ICAM1,8.22504389217144
+ependymal cell,global,ligand,MIF,4.213633249370693
+epicardial adipocyte,global,ligand,TGFB1,7.948282514042301
+epidermal cell,global,ligand,COL2A1,5.3239427000563975
+epithelial cell,global,ligand,ICAM1,5.582048292570181
+epithelial cell of early distal convoluted tubule,global,ligand,TGFB1,12.722205576956158
+epithelial cell of esophagus,global,ligand,THBS3,6.98988254501505
+epithelial cell of exocrine pancreas,global,ligand,TNXB,7.684915262367759
+epithelial cell of lower respiratory tract,global,ligand,THBS3,6.177751507117931
+epithelial cell of lung,global,ligand,FGF2,6.584528525887593
+epithelial cell of nephron,global,ligand,PPIA,4.985268271992845
+epithelial cell of prostate,global,ligand,COL2A1,4.937909644553984
+epithelial cell of proximal tubule,global,ligand,FGF2,6.308923404912157
+epithelial cell of proximal tubule segment 1,global,ligand,TNXB,5.936962948680312
+epithelial cell of proximal tubule segment 3,global,ligand,FGF2,14.413910687320971
+epithelial cell of small intestine,global,ligand,IGFBP3,3.721068717062697
+epithelial cell of stratum germinativum of esophagus,global,ligand,TNXB,5.893877641609788
+epithelial cell of sweat gland,global,ligand,FGF2,5.016056681863379
+epithelial cell of urethra,global,ligand,THBS3,5.8133801208463645
+epithelial cell of uterus,global,ligand,COL2A1,4.391876115519748
+erythroblast,global,ligand,PPIA,8.719163122622211
+erythrocyte,global,ligand,PPIA,6.101917136986447
+erythroid lineage cell,global,ligand,PPIA,8.654395988406877
+erythroid progenitor cell,global,ligand,TGFB1,6.223245575622116
+eurydendroid cell,global,ligand,ANGPTL2,7.421095410631001
+exhausted T cell,global,ligand,HLA-C,7.207195995231673
+fenestrated endothelial cell,global,ligand,HLA-C,4.283586511060246
+fetal cardiomyocyte,global,ligand,TGFB1,4.089551245654087
+fibro/adipogenic progenitor cell,global,ligand,TGFB1,4.839298927784424
+fibroblast,global,ligand,FGF2,4.811357990473686
+fibroblast of breast,global,ligand,TGFB1,6.94629665315039
+fibroblast of cardiac tissue,global,ligand,TGFB1,10.96920247535091
+fibroblast of choroid plexus,global,ligand,TNXB,3.9820353192611866
+fibroblast of connective tissue of glandular part of prostate,global,ligand,MPZL1,5.994157473749307
+fibroblast of connective tissue of nonglandular part of prostate,global,ligand,FGF2,5.751982556719064
+fibroblast of gingiva,global,ligand,FGF2,4.7980956835752755
+fibroblast of lung,global,ligand,FGF2,7.9604888494101385
+fibroblast of mammary gland,global,ligand,NAMPT,5.780129247800027
+fibroblastic reticular cell,global,ligand,FGF2,6.743466912866866
+fibrocyte,global,ligand,MIF,12.322042073313066
+flat midget bipolar cell,global,ligand,RELN,5.1454323447923365
+follicular B cell,global,ligand,MIF,17.54130981805522
+follicular dendritic cell,global,ligand,TAX1BP3,5.874862086351486
+forebrain neuroblast,global,ligand,SEMA3B,7.364621913838058
+forebrain radial glial cell,global,ligand,ICAM1,3.7990006475802813
+foveolar cell of stomach,global,ligand,TNXB,5.754592963324132
+fraction A pre-pro B cell,global,ligand,MIF,5.740441785985759
+gamma-delta T cell,global,ligand,HLA-E,10.8944960773647
+gastrointestinal tract (lamina propria) macrophage,global,ligand,FGF2,9.246324956021283
+germinal center B cell,global,ligand,CD70,8.936332343958005
+glandular cell of esophagus,global,ligand,THBS3,4.978963878892945
+glandular secretory epithelial cell,global,ligand,MIF,4.0019726067465875
+glial cell,global,ligand,MIF,4.06791972986165
+glioblast,global,ligand,FGF2,5.400688912686514
+glioblast (sensu Vertebrata),global,ligand,NRXN1,4.2648810628751015
+glomerular capillary endothelial cell,global,ligand,ADM,8.202544653454842
+glomerular endothelial cell,global,ligand,MIF,4.246347700496482
+glutamatergic neuron,global,ligand,NRXN1,6.500390272122895
+glycinergic amacrine cell,global,ligand,NRXN1,4.644262884850151
+glycinergic neuron,global,ligand,SEMA3B,8.063224044214527
+goblet cell,global,ligand,MIF,4.217258580908898
+granular cell of epidermis,global,ligand,TGFB1,4.391822333555439
+granule cell,global,ligand,NRXN1,6.561620416788676
+granulocyte,global,ligand,ICAM1,8.522098285435046
+granulocyte monocyte progenitor cell,global,ligand,ICAM1,8.212307005115012
+granulosa cell,global,ligand,SEMA3B,5.480245756828896
+group 1 innate lymphoid cell,global,ligand,HLA-E,12.095736428727378
+group 2 innate lymphoid cell,global,ligand,BAG6,8.242414252856197
+group 3 innate lymphoid cell,global,ligand,MIF,11.52544771102632
+"group 3 innate lymphoid cell, human",global,ligand,MIF,8.224995535168146
+gut absorptive cell,global,ligand,MIF,4.65280612162656
+gut endothelial cell,global,ligand,NAMPT,4.091556434950143
+hair follicular keratinocyte,global,ligand,COL2A1,5.01768571234376
+helper T cell,global,ligand,NECTIN2,6.076805714299136
+hematopoietic cell,global,ligand,LAMA1,4.469912249202855
+hematopoietic multipotent progenitor cell,global,ligand,ICAM1,7.251090934241253
+hematopoietic oligopotent progenitor cell,global,ligand,MIF,8.656337327907009
+hematopoietic precursor cell,global,ligand,ICAM1,10.149971158302495
+hematopoietic stem cell,global,ligand,ICAM1,8.674658385062669
+hepatic pit cell,global,ligand,HLA-E,12.079851423656645
+hepatic stellate cell,global,ligand,FGF2,8.153630227888756
+hepatoblast,global,ligand,FGF2,10.975316886092813
+hepatocyte,global,ligand,TGFB1,6.308653444928418
+hippocampal astrocyte,global,ligand,SEMA3B,5.004061907804977
+hippocampal granule cell,global,ligand,SEMA3B,6.071749040327631
+hippocampal interneuron,global,ligand,SEMA3B,5.240452418900915
+hippocampal pyramidal neuron,global,ligand,SEMA3B,5.405681203249301
+immature B cell,global,ligand,MIF,12.377694215569331
+immature NK T cell,global,ligand,ICAM1,9.739883958865875
+immature T cell,global,ligand,TGFB1,8.72377185551777
+immature alpha-beta T cell,global,ligand,NECTIN2,10.622651969499133
+immature astrocyte,global,ligand,FGF2,4.059240044912958
+immature innate lymphoid cell,global,ligand,HLA-E,11.209991901644765
+indirect pathway medium spiny neuron,global,ligand,TAX1BP3,6.132032043530641
+inflammatory macrophage,global,ligand,MIF,8.600744569315651
+inhibitory interneuron,global,ligand,NRXN1,7.0342412758074015
+inhibitory motor neuron,global,ligand,NCAM1,6.0565047810145805
+innate lymphoid cell,global,ligand,ICAM1,10.872070465106255
+intermediate cell of urothelium,global,ligand,COL2A1,4.164392638073227
+intermediate monocyte,global,ligand,ICAM1,8.529047033676338
+interneuron,global,ligand,SEMA3B,6.239638549834997
+interstitial cell,global,ligand,COL2A1,5.7590098345110885
+interstitial cell of Cajal,global,ligand,ICAM1,4.0862744969920195
+intestinal crypt stem cell,global,ligand,SEMA3B,5.281511358611919
+intestinal crypt stem cell of colon,global,ligand,LAMA1,4.0050621186619235
+intestinal crypt stem cell of small intestine,global,ligand,OCLN,4.731280481621183
+intestinal enteroendocrine cell,global,ligand,LAMA1,5.234612602098837
+intestinal epithelial cell,global,ligand,FGF2,11.383577822486203
+intestinal tuft cell,global,ligand,FGF2,5.168980245260171
+intestine goblet cell,global,ligand,SEMA3B,4.215467166476177
+intraepithelial lymphocyte,global,ligand,HLA-E,11.246675586824965
+intrahepatic cholangiocyte,global,ligand,FGF2,10.592269885316078
+intratelencephalic-projecting glutamatergic cortical neuron,global,ligand,NRXN1,5.290611424014147
+invaginating midget bipolar cell,global,ligand,NRXN1,5.6318767790277136
+ionocyte,global,ligand,TGFB1,3.627407317627715
+keratinizing barrier epithelial cell,global,ligand,COL2A1,5.853409382426437
+keratinocyte,global,ligand,COL2A1,5.679579816119397
+kidney capillary endothelial cell,global,ligand,MIF,4.319479091597889
+kidney cell,global,ligand,FGF2,7.168705806500741
+kidney collecting duct alpha-intercalated cell,global,ligand,TGFB1,12.061356440987812
+kidney collecting duct cell,global,ligand,COL2A1,5.347548017894805
+kidney collecting duct intercalated cell,global,ligand,TGFB1,7.187793699326993
+kidney collecting duct principal cell,global,ligand,TGFB1,7.406049083650168
+kidney connecting tubule epithelial cell,global,ligand,TGFB1,6.873586081280436
+kidney connecting tubule principal cell,global,ligand,TGFB1,8.63339351600367
+kidney distal convoluted tubule epithelial cell,global,ligand,TGFB1,10.656055176507891
+kidney epithelial cell,global,ligand,TNXB,5.8668374959804055
+kidney interstitial alternatively activated macrophage,global,ligand,TGFB1,10.535094638284068
+kidney interstitial cell,global,ligand,SEMA3B,4.866857620360028
+kidney interstitial fibroblast,global,ligand,COL2A1,6.399336247193185
+kidney loop of Henle ascending limb epithelial cell,global,ligand,TGFB1,5.501279889991699
+kidney loop of Henle cortical thick ascending limb epithelial cell,global,ligand,TNXB,5.983454368456007
+kidney loop of Henle descending limb epithelial cell,global,ligand,IGFBP3,7.513477668430571
+kidney loop of Henle epithelial cell,global,ligand,COL2A1,5.5067400143750085
+kidney loop of Henle thick ascending limb epithelial cell,global,ligand,TGFB1,6.26681580857482
+kidney loop of Henle thin ascending limb epithelial cell,global,ligand,TGFB1,4.691720882250196
+kidney loop of Henle thin descending limb epithelial cell,global,ligand,TGFB1,5.296508113297772
+kidney proximal convoluted tubule epithelial cell,global,ligand,TGFB1,9.249614965236743
+lactocyte,global,ligand,THBS3,6.375500794722212
+lamp5 GABAergic cortical interneuron,global,ligand,NRXN1,5.793991505085467
+large intestine goblet cell,global,ligand,MIF,4.355489174647078
+large pre-B-II cell,global,ligand,MIF,6.904948826514821
+late pro-B cell,global,ligand,MIF,6.596140313355918
+late promyelocyte,global,ligand,MIF,14.092395955083301
+leptomeningeal cell,global,ligand,TGFB1,4.9415730867766205
+leukocyte,global,ligand,TGFB1,6.284890868543992
+liver dendritic cell,global,ligand,SEMA6D,6.589025099278385
+luminal adaptive secretory precursor cell of mammary gland,global,ligand,THBS3,6.5277042337391915
+luminal cell of prostate epithelium,global,ligand,COL2A1,5.212137739539907
+luminal endometrial multiciliated epithelial cell,global,ligand,THBS3,4.933077365540911
+luminal epithelial cell of mammary gland,global,ligand,COL2A1,6.361546392642954
+luminal hormone-sensing cell of mammary gland,global,ligand,COL2A1,5.785069351905108
+lung goblet cell,global,ligand,LAMA1,3.6937115271814154
+lung interstitial macrophage,global,ligand,ICAM1,6.079192312322392
+lung macrophage,global,ligand,ANGPTL2,6.864400289249074
+lung megakaryocyte,global,ligand,TGFB1,7.217132685804346
+lung microvascular endothelial cell,global,ligand,MIF,4.234642208584165
+lung multiciliated epithelial cell,global,ligand,THBS3,6.928950547809154
+lung perichondrial fibroblast,global,ligand,COL2A1,6.858765652995694
+lung pericyte,global,ligand,GRN,5.070340986726053
+"lung resident memory CD4-positive, alpha-beta T cell",global,ligand,HLA-E,6.956564798186799
+"lung resident memory CD8-positive, alpha-beta T cell",global,ligand,HLA-E,9.34700340858932
+lung secretory cell,global,ligand,COL2A1,5.469908733191152
+lymphocyte,global,ligand,HLA-E,6.721295633488977
+lymphoid lineage restricted progenitor cell,global,ligand,ICAM1,8.398281247170502
+macroglial cell,global,ligand,NRXN1,7.33842441912179
+macrophage,global,ligand,ANGPTL2,5.234575894563374
+macula densa epithelial cell,global,ligand,TGFB1,8.153188700547846
+malignant cell,global,ligand,LAMA1,4.773278748997744
+mammary gland epithelial cell,global,ligand,COL2A1,5.194376942351121
+mast cell,global,ligand,TGFB1,7.581064386115381
+mature B cell,global,ligand,MIF,10.768333261595203
+mature NK T cell,global,ligand,HLA-E,11.516121666554172
+mature alpha-beta T cell,global,ligand,NECTIN2,9.254836513425138
+mature astrocyte,global,ligand,SEMA3B,4.373603507874932
+mature conventional dendritic cell,global,ligand,MIF,12.141224901343623
+mature gamma-delta T cell,global,ligand,HLA-E,8.326119338814433
+mature microglial cell,global,ligand,TGFB1,9.45271823133775
+medial ganglionic eminence derived GABAergic cortical interneuron,global,ligand,NCAM1,5.209029887678026
+medial ganglionic eminence derived interneuron,global,ligand,NRXN1,7.248960250678869
+medium spiny neuron,global,ligand,TAX1BP3,6.97209547480239
+megakaryocyte,global,ligand,THBS3,9.092890886124462
+megakaryocyte progenitor cell,global,ligand,NAMPT,8.848535653925413
+megakaryocyte-erythroid progenitor cell,global,ligand,ICAM1,5.6601339458535405
+melanocyte,global,ligand,NCAM2,5.044873059982421
+melanocyte of skin,global,ligand,SEMA6D,4.856446447639486
+memory B cell,global,ligand,MIF,14.548028026274332
+memory CCR4-positive regulatory T cell,global,ligand,CD70,6.962016764145145
+memory T cell,global,ligand,HLA-E,8.195218568281577
+memory regulatory T cell,global,ligand,NECTIN2,13.515913056532911
+meningeal macrophage,global,ligand,SEMA3B,8.168983743111092
+mesangial cell,global,ligand,TGFB1,4.288661268367468
+mesenchymal cell,global,ligand,FGF2,8.181083906051212
+mesenchymal lymphangioblast,global,ligand,SEMA3B,8.589749822474486
+mesenchymal stem cell,global,ligand,LAMA1,3.6422760370315936
+mesenchymal stem cell of adipose tissue,global,ligand,SEMA3B,6.081829253225155
+mesenchyme condensation cell,global,ligand,SEMA3B,7.1635402749069526
+mesodermal cell,global,ligand,SEMA3B,4.973390889586665
+mesonephric nephron tubule epithelial cell,global,ligand,FGF2,4.410789177465527
+mesothelial cell,global,ligand,RELN,5.506853098387161
+mesothelial cell of dura mater,global,ligand,FGF2,6.46938431972732
+mesothelial cell of epicardium,global,ligand,MIF,3.991223002033448
+mesothelial cell of pleura,global,ligand,CLDN1,6.19631582626692
+metallothionein-positive alveolar macrophage,global,ligand,ICAM1,7.316759863731899
+metamyelocyte,global,ligand,IL6,8.148556734928428
+microcirculation associated smooth muscle cell,global,ligand,CD46,5.785893621579743
+microglial cell,global,ligand,TGFB1,9.317769930032187
+midzonal region hepatocyte,global,ligand,IL6,5.553446986184758
+migratory enteric neural crest cell,global,ligand,COL2A1,4.082331483824229
+monocyte,global,ligand,MIF,8.086691663473601
+monocyte-derived dendritic cell,global,ligand,MIF,13.338009468540982
+mononuclear leukocyte,global,ligand,MIF,11.62950784625142
+mononuclear phagocyte,global,ligand,MIF,10.418532722229497
+motor neuron,global,ligand,SEMA3B,9.512510391675074
+mucosa-associated lymphoid tissue macrophage,global,ligand,IL6,6.272422104041213
+mucosal invariant T cell,global,ligand,BAG6,6.823524152247182
+mucous neck cell of gastric gland,global,ligand,TNXB,5.889182740157214
+mucus secreting cell,global,ligand,IGFBP3,5.341124332707168
+mucus secreting cell of bronchus submucosal gland,global,ligand,THBS3,4.8882112845431545
+mucus secreting cell of tracheobronchial tree submucosal gland,global,ligand,FGF2,4.640704745509899
+multiciliated columnar cell of tracheobronchial tree,global,ligand,MIF,4.499303784146095
+multiciliated epithelial cell,global,ligand,TAX1BP3,6.047528324806318
+mural cell,global,ligand,MIF,4.2270452651417445
+muscle cell,global,ligand,TGFB1,8.977013219904826
+muscle precursor cell,global,ligand,FGF2,9.564300485049559
+myelinating Schwann cell,global,ligand,LAMA1,6.574606188042504
+myelocyte,global,ligand,ICAM1,14.328344928917469
+myeloid cell,global,ligand,ICAM1,8.997691857415374
+myeloid dendritic cell,global,ligand,MIF,9.518750632794266
+"myeloid dendritic cell, human",global,ligand,ANGPTL2,6.470051383305166
+myeloid leukocyte,global,ligand,GAS6,6.170145587526736
+myeloid lineage restricted progenitor cell,global,ligand,ICAM1,7.496053725215951
+myoepithelial cell,global,ligand,LAMA1,5.183657844941523
+myofibroblast cell,global,ligand,ICAM1,4.9353430496392505
+myometrial cell,global,ligand,COL2A1,5.580210613559555
+naive B cell,global,ligand,MIF,17.180195535992233
+naive T cell,global,ligand,HLA-C,6.3792809627202445
+naive regulatory T cell,global,ligand,NECTIN2,15.357762497112008
+"naive thymus-derived CD4-positive, alpha-beta T cell",global,ligand,CD70,8.489944764752194
+"naive thymus-derived CD8-positive, alpha-beta T cell",global,ligand,HLA-C,10.46408340447551
+nasal mucosa goblet cell,global,ligand,THBS3,5.249692844723242
+natural T-regulatory cell,global,ligand,NECTIN2,7.303274639098658
+natural killer cell,global,ligand,HLA-E,8.929406493407248
+near-projecting glutamatergic cortical neuron,global,ligand,NRXN1,5.81051564989853
+neoplastic cell,global,ligand,LAMA1,4.3484505282566595
+neural cell,global,ligand,SEMA3B,5.8461681185633845
+neural crest cell,global,ligand,MIF,3.9726391138979773
+neural progenitor cell,global,ligand,FGF2,4.649691232240503
+neuroblast (sensu Nematoda and Protostomia),global,ligand,SEMA3B,6.57379440140554
+neuroblast (sensu Vertebrata),global,ligand,SEMA3B,6.619519680482846
+neuroendocrine cell,global,ligand,TGFB1,6.794526018859487
+neuron,global,ligand,SEMA3B,6.245056382886291
+neuron associated cell,global,ligand,MIF,4.47142005915671
+neuron associated cell (sensu Vertebrata),global,ligand,NRXN1,8.507887441304787
+neuronal receptor cell,global,ligand,LAMA1,3.9993441924071185
+neuronal-restricted precursor,global,ligand,TAX1BP3,4.876279023370586
+neuroplacodal cell,global,ligand,NCAM1,6.671053375000692
+neutrophil,global,ligand,IL1B,7.08763684377576
+neutrophil progenitor cell,global,ligand,MIF,8.151930837964331
+non-classical monocyte,global,ligand,ICAM1,14.835126603330687
+non-myelinating Schwann cell,global,ligand,LAMA1,4.308122010924367
+noradrenergic cell,global,ligand,SEMA3B,8.12825757975048
+oligodendrocyte,global,ligand,PSAP,5.819949765283455
+oligodendrocyte precursor cell,global,ligand,NRXN1,5.922803102273688
+orthochromatic erythroblast,global,ligand,PPIA,10.974188097210448
+osteoblast,global,ligand,SEMA3B,6.467074957827551
+osteoclast,global,ligand,SEMA6D,6.342696756329827
+ovarian surface epithelial cell,global,ligand,CLDN1,6.305100919656029
+pancreatic A cell,global,ligand,CD99,8.37732247313668
+pancreatic D cell,global,ligand,TGFB1,7.834422441436853
+pancreatic PP cell,global,ligand,SEMA3B,5.599638822674949
+pancreatic acinar cell,global,ligand,TGFB1,9.52070075751004
+pancreatic ductal cell,global,ligand,FGF2,5.285485089903137
+pancreatic epsilon cell,global,ligand,RELN,4.737917193407119
+pancreatic stellate cell,global,ligand,SEMA3B,5.751398372976985
+paneth cell,global,ligand,TGFB1,6.852914305024223
+paneth cell of colon,global,ligand,CEACAM1,6.250736424926936
+paneth cell of epithelium of small intestine,global,ligand,LAMA1,4.561580361492813
+papillary tips cell,global,ligand,TGFB1,4.000537246343197
+parietal cell,global,ligand,THBS3,7.493958389556562
+parietal epithelial cell,global,ligand,MIF,4.8125808888076005
+peptic cell,global,ligand,IGFBP3,7.608041850944241
+pericyte,global,ligand,ICAM1,4.563290504533308
+peripheral blood mononuclear cell,global,ligand,ICAM1,11.15119307004252
+peripheral nervous system neuron,global,ligand,SEMA3B,6.6339227533613485
+periportal region hepatocyte,global,ligand,IL6,5.799907031584361
+peritubular capillary endothelial cell,global,ligand,MIF,4.935505333596675
+perivascular cell,global,ligand,TGFB1,5.016251167752258
+perivascular macrophage,global,ligand,TGFB1,6.076243624582968
+pinealocyte,global,ligand,PPIA,4.442310726126026
+plasma cell,global,ligand,CD70,10.576440439174759
+plasmablast,global,ligand,CD70,9.517623580247337
+plasmacytoid dendritic cell,global,ligand,MIF,9.37069258007617
+"plasmacytoid dendritic cell, human",global,ligand,MIF,9.447180358422084
+platelet,global,ligand,NECTIN2,8.617264470821066
+podocyte,global,ligand,MIF,4.1482166040380015
+polychromatophilic erythroblast,global,ligand,PPIA,9.353742286063119
+pre-B-I cell,global,ligand,MIF,5.799511672266496
+pre-conventional dendritic cell,global,ligand,ICAM1,9.727149499683547
+preadipocyte,global,ligand,TGFB1,8.025736410211564
+precursor B cell,global,ligand,MIF,9.713194720157151
+precursor cell,global,ligand,MIF,6.3397956595951515
+preosteoblast,global,ligand,FGF2,7.16893097025187
+primary sensory neuron (sensu Teleostei),global,ligand,SEMA3B,9.128863430827623
+primitive red blood cell,global,ligand,PPIA,6.485730995611445
+primordial germ cell,global,ligand,TAX1BP3,5.82868084096274
+pro-B cell,global,ligand,CD99,5.6648159671243095
+proerythroblast,global,ligand,MDK,7.745261844004574
+professional antigen presenting cell,global,ligand,ICAM1,8.09910993837262
+progenitor cell,global,ligand,ICAM1,7.382817115169235
+progenitor cell of mammary luminal epithelium,global,ligand,TNXB,7.462091248524226
+promonocyte,global,ligand,ICAM1,8.743258099738382
+promyelocyte,global,ligand,ICAM1,4.895182279256428
+prostate gland microvascular endothelial cell,global,ligand,CD46,4.395862854565835
+pulmonary alveolar epithelial cell,global,ligand,THBS3,6.128711430423239
+pulmonary alveolar type 1 cell,global,ligand,THBS3,7.160705457722259
+pulmonary alveolar type 2 cell,global,ligand,THBS3,6.553108826021278
+pulmonary artery endothelial cell,global,ligand,NAMPT,5.395400541856422
+pulmonary capillary endothelial cell,global,ligand,NAMPT,4.329259251556364
+pulmonary interstitial fibroblast,global,ligand,FGF2,7.046808720893849
+pulmonary ionocyte,global,ligand,ICAM1,3.896316389405591
+pulmonary neuroendocrine cell,global,ligand,MIF,4.851140204673263
+pvalb GABAergic cortical interneuron,global,ligand,NRXN1,6.8581584919475915
+radial glial cell,global,ligand,FGF2,4.580620314331661
+regular atrial cardiac myocyte,global,ligand,RELN,6.3472804359681945
+regular ventricular cardiac myocyte,global,ligand,RELN,3.7358348837173323
+regulatory T cell,global,ligand,NECTIN2,13.468157036672853
+renal alpha-intercalated cell,global,ligand,TGFB1,11.548325721937482
+renal beta-intercalated cell,global,ligand,MIF,5.52483750305178
+renal intercalated cell,global,ligand,ADM,10.026132483668066
+renal interstitial pericyte,global,ligand,MIF,4.099525878185913
+renal principal cell,global,ligand,TGFB1,7.370090047834064
+respiratory basal cell,global,ligand,COL2A1,4.475554760675646
+respiratory tract epithelial cell,global,ligand,THBS3,5.3576182898132165
+respiratory tract goblet cell,global,ligand,TNXB,4.575602801747168
+respiratory tract hillock cell,global,ligand,COL2A1,4.106936060117591
+respiratory tract multiciliated cell,global,ligand,IGFBP3,4.227195117815185
+respiratory tract suprabasal cell,global,ligand,COL2A1,4.962131072989221
+reticulocyte,global,ligand,TGFB1,5.238627906433706
+retinal astrocyte,global,ligand,MIF,4.7332411569198385
+retinal cone cell,global,ligand,NRXN1,5.984011979295688
+retinal ganglion cell,global,ligand,MIF,4.772647294961369
+retinal rod cell,global,ligand,NRXN1,5.212479017153354
+rod bipolar cell,global,ligand,NRXN1,5.335400288815132
+sebaceous gland cell,global,ligand,THBS3,5.0234251157425325
+sebocyte,global,ligand,COL2A1,6.91321387194388
+secondary crest myofibroblast,global,ligand,TGFB1,5.137320353685454
+secretory cell,global,ligand,COL2A1,4.037802006744168
+sensory neuron of dorsal root ganglion,global,ligand,SEMA3B,7.299918696850999
+serotonergic neuron,global,ligand,SEMA3B,8.099905627387162
+serous cell of epithelium of lobular bronchiole,global,ligand,THBS3,5.0682966027173615
+serous cell of epithelium of trachea,global,ligand,TGFB1,4.410900130096842
+serous secreting cell,global,ligand,IGFBP3,8.497149373236372
+serous secreting cell of bronchus submucosal gland,global,ligand,COL4A5,6.00041766186162
+skeletal muscle satellite cell,global,ligand,FGF2,9.90695607419899
+skin fibroblast,global,ligand,TGFB1,4.965654253799324
+small intestine goblet cell,global,ligand,LAMA1,4.740461949966647
+small pre-B-II cell,global,ligand,MIF,10.276438014374198
+smooth muscle cell,global,ligand,ICAM1,4.464177513694604
+smooth muscle cell of prostate,global,ligand,MIF,4.487267183205399
+smooth muscle cell of the brain vasculature,global,ligand,TGFB1,7.438758549178526
+smooth muscle cell of the pulmonary artery,global,ligand,COL2A1,4.196884589506677
+smooth muscle myoblast,global,ligand,TGFB1,4.88266173728998
+sncg GABAergic cortical interneuron,global,ligand,TAX1BP3,6.198539397451815
+spinous cell of epidermis,global,ligand,DSC3,5.533937855768184
+squamous epithelial cell,global,ligand,COL2A1,5.439995488611777
+sst GABAergic cortical interneuron,global,ligand,NRXN1,6.792673539187652
+stellate neuron,global,ligand,NRXN1,7.71110177711267
+stem cell,global,ligand,IGFBP3,5.911939388894354
+stem cell of epidermis,global,ligand,COL2A1,5.216995269080132
+stratified epithelial cell,global,ligand,THBS3,5.494344448142593
+stromal cell,global,ligand,FGF2,4.716259424401548
+stromal cell of bone marrow,global,ligand,FGF2,4.884344255581685
+stromal cell of endometrium,global,ligand,THBS3,4.284761035579451
+stromal cell of ovary,global,ligand,SEMA3B,5.030299851124917
+stromal cell of pancreas,global,ligand,TGFB1,7.01089492667358
+subcutaneous adipocyte,global,ligand,TGFB1,13.244756105036034
+supporting cell,global,ligand,MIF,4.333076836167205
+suprabasal keratinocyte,global,ligand,NECTIN2,6.710999218899142
+sympathetic neuron,global,ligand,ADM,4.756452057621974
+taste receptor cell,global,ligand,TGFB1,5.0249570363605365
+thalamic excitatory neuron,global,ligand,SEMA3B,6.500322287469988
+theca cell,global,ligand,CLDN11,5.027291451822253
+tip cell,global,ligand,THBS3,4.757559480658837
+tissue-resident macrophage,global,ligand,TGFB1,5.912342238100314
+tracheal goblet cell,global,ligand,THBS3,5.722444797250433
+tracheobronchial goblet cell,global,ligand,CEACAM1,5.587136807393545
+tracheobronchial serous cell,global,ligand,TGFB1,6.116386661204622
+tracheobronchial smooth muscle cell,global,ligand,MIF,4.096747857928158
+transit amplifying cell,global,ligand,MIF,4.2117374835752575
+transit amplifying cell of colon,global,ligand,IGFBP3,8.23256010801762
+transit amplifying cell of small intestine,global,ligand,TGFB1,4.9908284091759745
+transitional stage B cell,global,ligand,MIF,6.302033829553694
+tuft cell,global,ligand,FGF2,4.215381101473768
+tuft cell of colon,global,ligand,PRNP,4.308497021110564
+tuft cell of small intestine,global,ligand,LAMA1,5.626562535355706
+type A enteroendocrine cell,global,ligand,GRN,5.916553119888135
+type B pancreatic cell,global,ligand,TGFB1,7.007706225192095
+type EC enteroendocrine cell,global,ligand,LAMA1,3.851720099961002
+type G enteroendocrine cell,global,ligand,PPIA,5.531484797545027
+type I NK T cell,global,ligand,NECTIN2,6.239250098687246
+type I enteroendocrine cell,global,ligand,FGF2,9.556330662629765
+type L enteroendocrine cell,global,ligand,DSC3,5.279693567223824
+type X enteroendocrine cell,global,ligand,TGFB1,7.038948106252124
+umbrella cell of urothelium,global,ligand,COL4A5,4.53286096336584
+unipolar brush cell,global,ligand,NRXN1,5.55283194158641
+unknown,global,ligand,MIF,5.415011357087404
+unswitched memory B cell,global,ligand,MIF,16.12031811247456
+uterine smooth muscle cell,global,ligand,COL2A1,6.405073166776271
+vasa recta ascending limb cell,global,ligand,TGFB1,5.176235199522191
+vasa recta descending limb cell,global,ligand,MIF,4.261116577425653
+vascular associated smooth muscle cell,global,ligand,ICAM1,4.653342274042749
+vascular leptomeningeal cell,global,ligand,TGFB1,6.442137141129123
+vascular lymphangioblast,global,ligand,NAMPT,4.762086451557279
+vein endothelial cell,global,ligand,NAMPT,5.002946827578176
+vein endothelial cell of respiratory system,global,ligand,NAMPT,5.170794035885288
+ventricular cardiac muscle cell,global,ligand,SEMA6D,7.313635057715525
+visceromotor neuron,global,ligand,NRXN1,4.487849668821638
+"Axl+ dendritic cell, human",global,pair,GAS6_AXL,3.463323738896025
+B cell,global,pair,MIF_CD74_CXCR4,7.170253262407527
+B-1 B cell,global,pair,MIF_CD74_CXCR4,4.836357630163994
+B-1a B cell,global,pair,CDH1_ITGAE_ITGB7,4.408904047763089
+B-1b B cell,global,pair,CDH1_ITGAE_ITGB7,4.723252562535113
+B-2 B cell,global,pair,MIF_CD74_CXCR4,6.65396072875806
+BEST4+ colonocyte,global,pair,PPIA_BSG,2.526656621859419
+BEST4+ enterocyte,global,pair,OCLN_OCLN,2.8800110543455095
+Be cell,global,pair,BAG6_NCR3-PS,3.980547175287948
+Bergmann glial cell,global,pair,TAX1BP3_ADGRB1,1.9814721946320706
+"CD14-low, CD16-positive monocyte",global,pair,ANGPTL7_PIRB,3.571483605003503
+CD14-positive monocyte,global,pair,MIF_CD74_CD44,4.728237222472196
+"CD14-positive, CD16-negative classical monocyte",global,pair,MIF_CD74_CD44,3.62289974001257
+"CD14-positive, CD16-positive monocyte",global,pair,MIF_CD74_CD44,3.206357071001562
+CD141-positive myeloid dendritic cell,global,pair,L1CAM_ITGA4_ITGB7,3.4410327418838365
+"CD16-negative, CD56-bright natural killer cell, human",global,pair,NECTIN2_TIGIT,3.073456147941994
+"CD16-positive, CD56-dim natural killer cell, human",global,pair,BAG6_NCR3-PS,3.4388443219964593
+CD1c-positive myeloid dendritic cell,global,pair,ICAM1_ITGAX_ITGB2,3.2605531191395127
+"CD22-positive, CD38-low small pre-B cell",global,pair,MPZL1_MPZL1,7.214779913657288
+"CD34-negative, CD117-positive innate lymphoid cell, human",global,pair,IL18_IL18R1_IL18RAP,3.4011286641052663
+"CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human",global,pair,BAG6_NCR3-PS,4.922971905692517
+"CD4-negative, CD8-negative, alpha-beta intraepithelial T cell",global,pair,NECTIN2_TIGIT,4.000944959417403
+CD4-positive helper T cell,global,pair,MIF_CD74_CD44,2.8232289599340907
+"CD4-positive, CD25-positive, alpha-beta regulatory T cell",global,pair,NECTIN2_TIGIT,6.9811335045310745
+"CD4-positive, alpha-beta T cell",global,pair,NECTIN2_CD226,3.0039824421110457
+"CD4-positive, alpha-beta cytotoxic T cell",global,pair,ICAM1_ITGAL_ITGB2,2.6291625727824726
+"CD4-positive, alpha-beta memory T cell",global,pair,CD274_PDCD1,3.2686340107677805
+"CD4-positive, alpha-beta thymocyte",global,pair,CD70_CD27,3.622862149374426
+"CD8-alpha alpha positive, gamma-delta intraepithelial T cell",global,pair,NECTIN2_TIGIT,5.082913682268864
+"CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell",global,pair,CD70_CD27,4.189862492153517
+"CD8-alpha-beta-positive, alpha-beta intraepithelial T cell",global,pair,NECTIN2_TIGIT,6.676597127897596
+"CD8-positive, alpha-beta T cell",global,pair,HLA-C_CD8B,2.4798862619056927
+"CD8-positive, alpha-beta cytotoxic T cell",global,pair,BAG6_NCR3-PS,3.346881438112298
+"CD8-positive, alpha-beta memory T cell",global,pair,HLA-C_CD8A,2.640212117060424
+"CD8-positive, alpha-beta memory T cell, CD45RO-positive",global,pair,HLA-C_CD8B,2.497285311249429
+"CD8-positive, alpha-beta regulatory T cell",global,pair,NECTIN2_TIGIT,4.695326120344256
+"CD8-positive, alpha-beta thymocyte",global,pair,HLA-C_CD8B,3.703457239298981
+CD8aa(I) thymocyte,global,pair,BAG6_NCR3-PS,4.91995321984387
+Cajal-Retzius cell,global,pair,PSAP_GPR37,2.202868476371452
+GABAergic amacrine cell,global,pair,LAMA1_SV2A,1.2593740440937018
+GABAergic interneuron,global,pair,TAX1BP3_ADGRB1,1.4163761565326707
+GABAergic neuron,global,pair,TAX1BP3_ADGRB1,1.888099741781895
+H1 horizontal cell,global,pair,TAX1BP3_ADGRB1,3.7554402660874038
+"ILC1, human",global,pair,BAG6_NCR3-PS,3.918612146214944
+IgA plasma cell,global,pair,CD70_CD27,5.407518435678928
+IgG memory B cell,global,pair,MIF_CD74_CXCR4,4.43118860470629
+IgG plasma cell,global,pair,CD70_CD27,4.842604942163668
+IgG-negative class switched memory B cell,global,pair,MIF_CD74_CXCR4,8.970593720026914
+IgM plasma cell,global,pair,CD70_CD27,6.948407024203167
+Kupffer cell,global,pair,IL6_IL6R_IL6ST,2.8006150254756115
+L2/3 intratelencephalic projecting glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,1.956231850477844
+L2/3-6 intratelencephalic projecting glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,1.9601938374141048
+L3 intratelencephalic projecting glutamatergic neuron,global,pair,GRN_SORT1,2.9763907304685895
+L4 intratelencephalic projecting glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,1.9794770068371492
+L4/5 intratelencephalic projecting glutamatergic neuron,global,pair,NCAM1_NCAM2,2.502407498546849
+L5 extratelencephalic projecting glutamatergic cortical neuron,global,pair,TAX1BP3_ADGRB1,1.7510040966335565
+L5 intratelencephalic projecting glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,2.0448042366073245
+L5/6 near-projecting glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,1.4619780614076083
+L5/6 near-projecting glutamatergic neuron of the primary motor cortex,global,pair,TAX1BP3_ADGRB2,1.9483111183837012
+L6 corticothalamic-projecting glutamatergic cortical neuron,global,pair,TAX1BP3_ADGRB1,1.902282522740081
+L6 intratelencephalic projecting glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,1.9999377760954444
+L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex,global,pair,TAX1BP3_ADGRB1,1.9519358770157327
+L6b glutamatergic cortical neuron,global,pair,TAX1BP3_ADGRB1,2.0391748281837057
+L6b glutamatergic neuron of the primary motor cortex,global,pair,TAX1BP3_ADGRB1,2.202972772056537
+Langerhans cell,global,pair,MIF_CD74_CD44,3.3237271943047
+M cell of gut,global,pair,OCLN_OCLN,1.407828825501433
+Merkel cell,global,pair,THBS3_SDC1,1.921456865823501
+Mueller cell,global,pair,PSAP_GPR37,2.3927142743618965
+"NKp44-negative group 3 innate lymphoid cell, human",global,pair,BAG6_NCR3-PS,7.939645124827724
+"NKp44-positive group 3 innate lymphoid cell, human",global,pair,BAG6_NCR3-PS,8.848438711893342
+OFF midget ganglion cell,global,pair,RELN_LRP8,1.7325939285208143
+P/D1 enteroendocrine cell,global,pair,FGF2_FGFR4,3.0579797268216398
+PP cell,global,pair,TGFB1_ACVR1C_TGFBR2,2.974475407910554
+Purkinje cell,global,pair,RELN_LRP8,2.2557123903889402
+Schwann cell,global,pair,COL2A1_ITGAV_ITGB8,1.2064690120762538
+Schwann cell precursor,global,pair,PRNP_ADGRG6,2.6471339710330195
+T cell,global,pair,NECTIN2_TIGIT,2.516986350061759
+T follicular helper cell,global,pair,NECTIN2_TIGIT,5.758769417909592
+T-helper 1 cell,global,pair,IL18_IL18R1_IL18RAP,3.0516586341844
+T-helper 17 cell,global,pair,CLEC2B_KLRB1,3.9577147181894015
+T-helper 22 cell,global,pair,MIF_CD74_CD44,3.040724038459737
+TAC3-positive striatal interneuron,global,pair,TAX1BP3_ADGRB1,2.126892027657
+TREM2-positive macrophage,global,pair,SEMA6D_PLXNA1_TREM2,3.2503578030870193
+Tc1 cell,global,pair,HLA-E_KLRC1,1.7691807166937052
+VIP GABAergic cortical interneuron,global,pair,TAX1BP3_ADGRB1,1.6144022690461044
+acinar cell,global,pair,IGFBP3_TMEM219,2.6297081547384473
+"activated CD4-positive, alpha-beta T cell",global,pair,NECTIN2_TIGIT,3.494233342617157
+"activated CD4-positive, alpha-beta T cell, human",global,pair,CLEC2B_KLRB1,4.519234192876678
+"activated CD8-positive, alpha-beta T cell",global,pair,HLA-C_CD8B,2.8886628803763332
+activated type II NK T cell,global,pair,BAG6_NCR3-PS,4.139288250864665
+adipocyte,global,pair,TGFB1_ACVR1C_TGFBR2,2.8113414381891864
+adipocyte of breast,global,pair,TGFB1_ACVR1C_TGFBR2,2.598399620354222
+adipocyte of omentum tissue,global,pair,TGFB1_ACVR1C_TGFBR2,2.6540282225544978
+adventitial cell,global,pair,FGF2_FGFR1,3.4456511208039347
+adventitial fibroblast,global,pair,MIF_ACKR3,6.855384560691162
+airway submucosal gland collecting duct epithelial cell,global,pair,THBS3_SDC4,2.9028639176658135
+airway submucosal gland duct basal cell,global,pair,THBS3_SDC4,1.7754478286749924
+alpha-beta T cell,global,pair,LPAR1_ADGRE5,2.3256249477634996
+alternatively activated macrophage,global,pair,MIF_CD74_CD44,3.1808845427639993
+alveolar adventitial fibroblast,global,pair,MIF_ACKR3,4.316163303194872
+alveolar capillary type 1 endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,1.594610899020478
+alveolar capillary type 2 endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,2.30541324513887
+alveolar macrophage,global,pair,IGFBP3_TMEM219,3.454362634223828
+alveolar type 1 fibroblast cell,global,pair,FGF2_FGFR4,2.702985541411778
+antibody secreting cell,global,pair,CD70_CD27,7.956783027590456
+arachnoid barrier cell,global,pair,FGF2_FGFR2,2.7060519536488385
+astrocyte,global,pair,PSAP_GPR37L1,1.6791701454135044
+astrocyte of the cerebral cortex,global,pair,TAX1BP3_ADGRB1,1.8545962539132366
+basal cell,global,pair,COL2A1_ITGA2_ITGB1,1.3326459330720952
+basal cell of epidermis,global,pair,FGF2_FGFR3,1.811856943570701
+basal cell of epithelium of bronchus,global,pair,FGF2_FGFR3,2.7693575048166417
+basal cell of epithelium of trachea,global,pair,FGF2_FGFR3,2.0510979198149117
+basal cell of prostate epithelium,global,pair,COL2A1_ITGA2_ITGB1,1.5736038594557922
+basal cell of urothelium,global,pair,THBS3_ITGA3_ITGB1,1.0987918734981532
+basal epithelial cell of prostatic duct,global,pair,FGF2_FGFR2,1.0192473958422978
+basal-myoepithelial cell of mammary gland,global,pair,MPZL1_MPZL1,1.4760843894608733
+basophil,global,pair,COL2A1_CD44,3.318892585647596
+basophil mast progenitor cell,global,pair,ICAM1_SPN,5.854871358127869
+basophilic erythroblast,global,pair,PPIA_BSG,3.405169974116136
+blood cell,global,pair,BAG6_NCR3-PS,2.883532622519676
+blood vessel endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,2.8995696851258983
+blood vessel smooth muscle cell,global,pair,CD46_JAG1,1.9720240928956565
+brain vascular cell,global,pair,TGFB1_ACVR1_TGFBR1,1.8148512407730244
+brainstem motor neuron,global,pair,NCAM2_L1CAM,1.534706064220569
+bronchial epithelial cell,global,pair,FGF2_FGFR2,2.542262553842476
+bronchial goblet cell,global,pair,SEMA6D_PLXNA1_KDR,3.5484988021766264
+bronchial smooth muscle cell,global,pair,GRN_SORT1,2.0847759497831424
+bronchiolar smooth muscle cell,global,pair,LAMA1_ITGA7_ITGB1,1.8937281507644006
+bronchus fibroblast of lung,global,pair,FGF2_FGFR1,2.8453330642702475
+brush cell of tracheobronchial tree,global,pair,THBS3_ITGA3_ITGB1,1.4998765095525581
+capillary endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,2.260028781608599
+cardiac blood vessel endothelial cell,global,pair,TGFB1_ACVR1_TGFBR1,2.0417603290491697
+cardiac endothelial cell,global,pair,TGFB1_ACVR1_TGFBR1,1.5381107702110823
+cardiac mesenchymal cell,global,pair,RELN_VLDLR,2.545710350961371
+cardiac muscle cell,global,pair,RELN_VLDLR,1.5589132986098497
+cardiac muscle myoblast,global,pair,RELN_VLDLR,1.9247598504015657
+cardiac neuron,global,pair,TGFB1_ACVR1_TGFBR1,1.4228804749764683
+caudal ganglionic eminence derived cortical interneuron,global,pair,TAX1BP3_ADGRB2,1.8356522076054382
+cell,global,pair,LAMA1_ITGA6_ITGB1,1.3876700099875028
+cell of skeletal muscle,global,pair,PSAP_GPR37L1,4.902238461909635
+"central memory CD4-positive, alpha-beta T cell",global,pair,MIF_CD74_CD44,2.8108380921328533
+"central memory CD8-positive, alpha-beta T cell",global,pair,HLA-C_CD8B,3.0862853008470506
+central nervous system macrophage,global,pair,TGFB1_TGFBR1_TGFBR2,3.8849152564901157
+central nervous system neuron,global,pair,TAX1BP3_ADGRB1,1.5509817152875547
+centrilobular region hepatocyte,global,pair,IL6_IL6R_IL6ST,3.3984159806980205
+cerebellar granule cell,global,pair,TAX1BP3_ADGRB2,1.7206499346248856
+cerebellar granule cell precursor,global,pair,SEMA4C_PLXNB2,1.3349715688394281
+cerebral cortex GABAergic interneuron,global,pair,LAMA1_SV2A,2.981849884104442
+cerebral cortex endothelial cell,global,pair,GRN_SORT1,2.0361044297522066
+chandelier cell,global,pair,TAX1BP3_ADGRB1,2.234194497302962
+chandelier pvalb GABAergic cortical interneuron,global,pair,TAX1BP3_ADGRB1,2.3547852519805414
+cholangiocyte,global,pair,FGF2_FGFR2,1.7001956336437591
+chondrocyte,global,pair,FGF2_FGFR2,3.012123894142783
+choroid plexus epithelial cell,global,pair,FGF2_FGFR2,4.143171297728324
+choroid plexus macrophage,global,pair,IL6_IL6R_IL6ST,4.188250577574491
+chromaffin cell,global,pair,THBS3_CD47,1.3788618376955002
+ciliated cell,global,pair,IGFBP3_TMEM219,1.6118608319133236
+ciliated epithelial cell,global,pair,THBS3_SDC4,1.7277493299425486
+class switched memory B cell,global,pair,MIF_CD74_CXCR4,5.157793758958787
+classical monocyte,global,pair,MIF_CD74_CD44,4.319068864934991
+club cell,global,pair,THBS3_SDC1,1.9922739310264586
+colon endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,2.9388664340858526
+colon epithelial cell,global,pair,OCLN_OCLN,2.8133015192347552
+colon goblet cell,global,pair,OCLN_OCLN,1.901018884878035
+colon macrophage,global,pair,MIF_CD74_CD44,2.9291274033975503
+colonocyte,global,pair,OCLN_OCLN,1.7827538729944987
+columnar/cuboidal epithelial cell,global,pair,PPIA_BSG,2.437536937959067
+committed oligodendrocyte precursor,global,pair,PSAP_GPR37L1,1.851101840470782
+common dendritic progenitor,global,pair,MIF_CD74_CXCR4,3.425245136430794
+common lymphoid progenitor,global,pair,ICAM1_SPN,4.123202055837314
+common myeloid progenitor,global,pair,ICAM1_SPN,5.2189911917382785
+connective tissue cell,global,pair,MIF_ACKR3,4.322146002947609
+contractile cell,global,pair,GRN_SORT1,1.576603775370327
+conventional dendritic cell,global,pair,ICAM1_ITGAX_ITGB2,2.7883113236095456
+cord blood hematopoietic stem cell,global,pair,IGFBP3_TMEM219,4.254242285049928
+cortical cell of adrenal gland,global,pair,FGF2_FGFR4,2.676482205535812
+cortical interneuron,global,pair,TAX1BP3_ADGRB2,2.0413115839822495
+corticothalamic-projecting glutamatergic cortical neuron,global,pair,TAX1BP3_ADGRB1,1.7628660753709755
+cycling T cell,global,pair,NECTIN2_TIGIT,4.642576733315551
+cycling myeloid cell,global,pair,ICAM1_SPN,3.6003621102603285
+cycling plasma cell,global,pair,CD70_CD27,5.375240167344001
+cytotoxic T cell,global,pair,NECTIN2_TIGIT,2.672296412685007
+decidual cell,global,pair,SDC1_ADGRA2,2.8046832087776727
+"decidual natural killer cell, human",global,pair,BAG6_NCR3-PS,4.452636957290261
+dendritic cell,global,pair,MIF_CD74_CD44,3.160763967880732
+"dendritic cell, human",global,pair,MIF_CD74_CD44,2.9461370700547564
+dermis microvascular lymphatic vessel endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,1.499659234544804
+deuterosomal cell,global,pair,THBS3_SDC4,2.276954048545897
+diffuse bipolar 1 cell,global,pair,TAX1BP3_ADGRB1,2.632497267191911
+diffuse bipolar 2 cell,global,pair,RELN_LRP8,2.2656628930645604
+diffuse bipolar 4a cell,global,pair,LAMA1_SV2B,1.7299346516980754
+direct pathway medium spiny neuron,global,pair,TAX1BP3_ADGRB1,2.070843129163977
+dopaminergic neuron,global,pair,TAX1BP3_ADGRB1,1.3203515308054667
+double negative T regulatory cell,global,pair,NECTIN2_TIGIT,5.126162869799225
+double negative thymocyte,global,pair,NECTIN2_TIGIT,5.335368164993713
+"double-positive, alpha-beta thymocyte",global,pair,HLA-C_CD8B,4.084838445584904
+duct epithelial cell,global,pair,IGFBP3_TMEM219,2.7613602337886336
+early colonocyte,global,pair,DSC3_DSG2,1.9192377304823163
+early lymphoid progenitor,global,pair,L1CAM_ITGA4_ITGB7,3.357266733768939
+early pro-B cell,global,pair,CD99_CD99,4.819795572255858
+early promyelocyte,global,pair,NAMPT_ITGA5_ITGB1,4.407024596134733
+"effector CD4-positive, alpha-beta T cell",global,pair,NECTIN2_CD226,3.8079097510209117
+"effector CD8-positive, alpha-beta T cell",global,pair,NECTIN2_TIGIT,3.1786349305276267
+"effector memory CD4-positive, alpha-beta T cell",global,pair,MIF_CD74_CD44,2.90303580279213
+"effector memory CD4-positive, alpha-beta T cell, terminally differentiated",global,pair,CDH1_KLRG1,2.2911375872538335
+"effector memory CD8-positive, alpha-beta T cell",global,pair,NECTIN2_TIGIT,2.558519875223623
+"effector memory CD8-positive, alpha-beta T cell, terminally differentiated",global,pair,HLA-C_CD8A,2.169011651910412
+elicited macrophage,global,pair,MIF_CD74_CD44,4.70765706160682
+embryonic blood vessel endothelial progenitor cell,global,pair,TGFB1_ACVR1_TGFBR1,2.2568096111410436
+endocardial cell,global,pair,NAMPT_ITGA5_ITGB1,1.7095947611808087
+endocrine cell,global,pair,PPIA_BSG,2.839425696930552
+endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,1.9880330529656116
+endothelial cell of arteriole,global,pair,NAMPT_ITGA5_ITGB1,2.12920199753644
+endothelial cell of artery,global,pair,NAMPT_ITGA5_ITGB1,3.4544189813483483
+endothelial cell of hepatic sinusoid,global,pair,NAMPT_ITGA5_ITGB1,2.454205362191595
+endothelial cell of lymphatic vessel,global,pair,MIF_ACKR3,2.3783360734790833
+endothelial cell of pericentral hepatic sinusoid,global,pair,TGFB1_ACVR1B_TGFBR2,2.0514904745846727
+endothelial cell of periportal hepatic sinusoid,global,pair,NAMPT_ITGA5_ITGB1,5.315560662910377
+endothelial cell of respiratory system lymphatic vessel,global,pair,MIF_ACKR3,4.091083065729293
+endothelial cell of sinusoid,global,pair,NAMPT_ITGA5_ITGB1,4.217626290490708
+endothelial cell of uterus,global,pair,LAMA1_ITGA6_ITGB1,2.643938715461557
+endothelial cell of vascular tree,global,pair,NAMPT_ITGA5_ITGB1,2.309219558075739
+endothelial cell of venule,global,pair,LAMA1_ITGA6_ITGB4,1.8955574595584204
+endothelial tip cell,global,pair,NAMPT_ITGA5_ITGB1,4.325364517883199
+enteric neuron,global,pair,NCAM2_L1CAM,2.626360405495577
+enteric smooth muscle cell,global,pair,NAMPT_ITGA5_ITGB1,2.6591702090795746
+enterocyte,global,pair,IGFBP3_TMEM219,2.237761550748715
+enterocyte of epithelium of large intestine,global,pair,CDH1_CDH1,2.5275966162799017
+enterocyte of epithelium of small intestine,global,pair,CADM1_NECTIN3,1.904411517670252
+enterocyte of epithelium proper of duodenum,global,pair,IL6_IL6R_IL6ST,2.690979096128932
+enterocyte of epithelium proper of ileum,global,pair,IL6_IL6R_IL6ST,3.0939572629192575
+enterocyte of epithelium proper of jejunum,global,pair,OCLN_OCLN,2.9669806783688206
+enterocyte of epithelium proper of small intestine,global,pair,OCLN_OCLN,2.5707980445065908
+enteroendocrine cell,global,pair,IGFBP3_TMEM219,1.7748933725249554
+enteroendocrine cell of colon,global,pair,SEMA6D_PLXNA1,2.05301892988433
+enteroendocrine cell of small intestine,global,pair,LAMA1_ITGA6_ITGB1,2.546910252883449
+enteroglial cell,global,pair,NCAM2_L1CAM,2.3007478808921187
+enucleate erythrocyte,global,pair,THBS3_CD36,3.222316852924436
+eosinophil,global,pair,TGFB1_ACVR1B_TGFBR2,3.146339312792384
+ependymal cell,global,pair,COL2A1_ITGAV_ITGB8,1.2241251156147872
+epicardial adipocyte,global,pair,TGFB1_ACVR1C_TGFBR2,1.6758573957832918
+epidermal cell,global,pair,TGFB1_ACVR1B_TGFBR2,1.3617774746211615
+epithelial cell,global,pair,IGFBP3_TMEM219,2.410006263588194
+epithelial cell of early distal convoluted tubule,global,pair,TGFB1_ACVR1B_TGFBR2,3.0492916537111343
+epithelial cell of esophagus,global,pair,THBS3_SDC1,4.5377638800893445
+epithelial cell of exocrine pancreas,global,pair,RELN_VLDLR,3.8900073240355706
+epithelial cell of lower respiratory tract,global,pair,FGF2_FGFR2,1.5408243049353307
+epithelial cell of lung,global,pair,THBS3_SDC1,2.571565026717304
+epithelial cell of nephron,global,pair,PPIA_BSG,3.9746731503369848
+epithelial cell of prostate,global,pair,TGFB1_ACVR1B_TGFBR2,1.6026550566499025
+epithelial cell of proximal tubule,global,pair,IL6_IL6R_IL6ST,3.2638677400804874
+epithelial cell of proximal tubule segment 1,global,pair,IGFBP3_TMEM219,3.4075272790360613
+epithelial cell of proximal tubule segment 3,global,pair,FGF2_FGFR3,4.800180211149272
+epithelial cell of small intestine,global,pair,IGFBP3_TMEM219,1.9765110412071734
+epithelial cell of stratum germinativum of esophagus,global,pair,THBS3_SDC1,2.72401318967096
+epithelial cell of sweat gland,global,pair,FGF2_FGFR2,2.3573151357386117
+epithelial cell of urethra,global,pair,THBS3_SDC1,1.5992508766530151
+epithelial cell of uterus,global,pair,COL2A1_ITGAV_ITGB8,1.8540273119174178
+erythroblast,global,pair,PPIA_BSG,5.9306018016692335
+erythrocyte,global,pair,PPIA_BSG,3.8172093590088494
+erythroid lineage cell,global,pair,PPIA_BSG,5.5993081305983035
+erythroid progenitor cell,global,pair,ICAM1_SPN,2.208766929710617
+eurydendroid cell,global,pair,ANGPTL2_TLR4,4.845603335746434
+exhausted T cell,global,pair,NECTIN2_TIGIT,4.862211708217855
+fenestrated endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,1.5452621822373611
+fetal cardiomyocyte,global,pair,MIF_CD74_CD44,2.261015950750645
+fibro/adipogenic progenitor cell,global,pair,MIF_ACKR3,2.8439812127862583
+fibroblast,global,pair,FGF2_FGFR1,3.017859092760294
+fibroblast of breast,global,pair,MIF_ACKR3,2.475017220540117
+fibroblast of cardiac tissue,global,pair,TGFB1_ACVR1_TGFBR1,2.968942257645767
+fibroblast of choroid plexus,global,pair,TNXB_ITGA8_ITGB1,2.0607685365248543
+fibroblast of connective tissue of glandular part of prostate,global,pair,FGF2_FGFR1,3.778002265284158
+fibroblast of connective tissue of nonglandular part of prostate,global,pair,FGF2_FGFR1,3.858178397716669
+fibroblast of gingiva,global,pair,MIF_ACKR3,4.1565768644569765
+fibroblast of lung,global,pair,FGF2_FGFR4,4.172917415180696
+fibroblast of mammary gland,global,pair,NAMPT_ITGA5_ITGB1,3.2413456766552744
+fibroblastic reticular cell,global,pair,FGF2_FGFR4,2.5309706921195088
+fibrocyte,global,pair,MIF_CD74_CD44,3.6456646747147103
+flat midget bipolar cell,global,pair,RELN_LRP8,2.068560912547591
+follicular B cell,global,pair,MIF_CD74_CXCR4,9.629152519683416
+follicular dendritic cell,global,pair,TAX1BP3_ADGRB1,3.269773798520114
+forebrain neuroblast,global,pair,TAX1BP3_ADGRB2,2.3642365260752243
+forebrain radial glial cell,global,pair,COL2A1_ITGA2_ITGB1,1.746797590310755
+foveolar cell of stomach,global,pair,SEMA4C_PLXNB2,1.8157745000677188
+fraction A pre-pro B cell,global,pair,CD99_CD99,3.41902259264076
+gamma-delta T cell,global,pair,NECTIN2_TIGIT,2.893627446464635
+gastrointestinal tract (lamina propria) macrophage,global,pair,FGF2_FGFR4,3.6844631044072367
+germinal center B cell,global,pair,CD70_CD27,6.52931087959444
+glandular cell of esophagus,global,pair,THBS3_SDC4,2.735377826070651
+glandular secretory epithelial cell,global,pair,OCLN_OCLN,1.4552449100629539
+glial cell,global,pair,NCAM2_L1CAM,1.9451614694912684
+glioblast,global,pair,TAX1BP3_ADGRB2,2.3099868775389907
+glioblast (sensu Vertebrata),global,pair,CADM1_NECTIN3,2.2265913241292723
+glomerular capillary endothelial cell,global,pair,THBS3_ITGA3_ITGB1,1.37618758899768
+glomerular endothelial cell,global,pair,TNXB_ITGA8_ITGB1,1.8032808794075397
+glutamatergic neuron,global,pair,TAX1BP3_ADGRB1,1.5276184330575013
+glycinergic amacrine cell,global,pair,RELN_LRP8,1.6550786199747165
+glycinergic neuron,global,pair,RELN_LRP8,1.3365011349296252
+goblet cell,global,pair,FGF2_FGFR2,1.3559301733146698
+granular cell of epidermis,global,pair,THBS3_SDC1,3.4335714741165875
+granule cell,global,pair,THBS3_CD47,2.171439502528208
+granulocyte,global,pair,ICAM1_SPN,1.9535380306019496
+granulocyte monocyte progenitor cell,global,pair,ICAM1_SPN,4.225953044461553
+granulosa cell,global,pair,LAMA1_DAG1,2.3294942371515814
+group 1 innate lymphoid cell,global,pair,BAG6_NCR3-PS,3.7674687369685578
+group 2 innate lymphoid cell,global,pair,BAG6_NCR3-PS,5.235477163586091
+group 3 innate lymphoid cell,global,pair,BAG6_NCR3-PS,4.489985071391496
+"group 3 innate lymphoid cell, human",global,pair,BAG6_NCR3-PS,3.6838352392974754
+gut absorptive cell,global,pair,CDH1_CDH1,1.724184837027123
+gut endothelial cell,global,pair,LAMA1_ITGA6_ITGB1,2.1117798334336877
+hair follicular keratinocyte,global,pair,THBS3_SDC1,2.6505813875698214
+helper T cell,global,pair,TGFB1_ACVR1_TGFBR1,2.9053856462068364
+hematopoietic cell,global,pair,IGFBP3_TMEM219,3.052165410611542
+hematopoietic multipotent progenitor cell,global,pair,ICAM1_SPN,3.9783518450479227
+hematopoietic oligopotent progenitor cell,global,pair,ICAM1_SPN,4.749925659856263
+hematopoietic precursor cell,global,pair,ICAM1_SPN,4.415689462026896
+hematopoietic stem cell,global,pair,ICAM1_SPN,4.7432343333332625
+hepatic pit cell,global,pair,CLEC2B_KLRB1,3.7429153507480155
+hepatic stellate cell,global,pair,FGF2_FGFR2,1.9770865788210326
+hepatoblast,global,pair,FGF2_FGFR4,3.3020416190112334
+hepatocyte,global,pair,IL6_IL6R_IL6ST,3.5945811124154585
+hippocampal astrocyte,global,pair,PSAP_GPR37L1,1.5662687811643685
+hippocampal granule cell,global,pair,GRN_SORT1,1.8251877608782836
+hippocampal interneuron,global,pair,TAX1BP3_ADGRB1,1.9890424691238133
+hippocampal pyramidal neuron,global,pair,GRN_SORT1,1.9454717007610505
+immature B cell,global,pair,MIF_CD74_CXCR4,8.210886477676578
+immature NK T cell,global,pair,NECTIN2_CD226,3.3871170906858032
+immature T cell,global,pair,IL18_IL18R1_IL18RAP,3.285137926737072
+immature alpha-beta T cell,global,pair,NECTIN2_TIGIT,6.125622035751895
+immature astrocyte,global,pair,TAX1BP3_ADGRB1,1.9230131680746128
+immature innate lymphoid cell,global,pair,BAG6_NCR3-PS,2.829506057058598
+indirect pathway medium spiny neuron,global,pair,TAX1BP3_ADGRB1,2.031585458234576
+inflammatory macrophage,global,pair,MIF_CD74_CD44,3.8475487891026923
+inhibitory interneuron,global,pair,RELN_LRP8,1.8204688045998902
+inhibitory motor neuron,global,pair,NCAM2_L1CAM,4.239687031538791
+innate lymphoid cell,global,pair,MIF_CD74_CD44,3.6404031855121706
+intermediate cell of urothelium,global,pair,THBS3_ITGA3_ITGB1,1.2482617905776965
+intermediate monocyte,global,pair,MIF_CD74_CD44,3.6180965603949113
+interneuron,global,pair,NCAM2_L1CAM,2.300310401478402
+interstitial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.1897071554736987
+interstitial cell of Cajal,global,pair,FGF2_FGFR1,2.214278460602108
+intestinal crypt stem cell,global,pair,FGF2_FGFR4,2.7191830621060085
+intestinal crypt stem cell of colon,global,pair,TGFB1_ACVR1C_TGFBR2,1.8489891044880074
+intestinal crypt stem cell of small intestine,global,pair,OCLN_OCLN,2.959291033851394
+intestinal enteroendocrine cell,global,pair,LAMA1_SV2C,1.9109213676450287
+intestinal epithelial cell,global,pair,FGF2_FGFR3,3.992915469324147
+intestinal tuft cell,global,pair,FGF2_FGFR4,3.5896607539293317
+intestine goblet cell,global,pair,LAMA1_ITGA6_ITGB4,1.6661026739037113
+intraepithelial lymphocyte,global,pair,NECTIN2_TIGIT,5.535014395292448
+intrahepatic cholangiocyte,global,pair,FGF2_FGFR2,2.2753914711986796
+intratelencephalic-projecting glutamatergic cortical neuron,global,pair,NCAM1_NCAM1,1.477551019596997
+invaginating midget bipolar cell,global,pair,LAMA1_SV2B,1.9979528314719017
+ionocyte,global,pair,TGFB1_ACVR1B_TGFBR2,1.5276938933717046
+keratinizing barrier epithelial cell,global,pair,THBS3_SDC1,1.9478283843864685
+keratinocyte,global,pair,THBS3_SDC1,2.609633827217325
+kidney capillary endothelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,1.9298806622310916
+kidney cell,global,pair,CD46_JAG1,2.712324605532055
+kidney collecting duct alpha-intercalated cell,global,pair,TGFB1_ACVR1B_TGFBR2,3.0737555373247716
+kidney collecting duct cell,global,pair,THBS3_SDC4,2.1962527739077116
+kidney collecting duct intercalated cell,global,pair,ANGPTL3_ITGAV_ITGB3,1.8590660145524864
+kidney collecting duct principal cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.0783004463072956
+kidney connecting tubule epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.258020182150992
+kidney connecting tubule principal cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.6966810690325196
+kidney distal convoluted tubule epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.8677855428655428
+kidney epithelial cell,global,pair,MMP2_INTEGRIN_AVB3_COMPLEX,2.380969056390816
+kidney interstitial alternatively activated macrophage,global,pair,TGFB1_TGFBR1_TGFBR2,3.125735173608129
+kidney interstitial cell,global,pair,SDC1_ADGRA2,2.4701446594175276
+kidney interstitial fibroblast,global,pair,TGFB1_ACVR1_TGFBR1,1.8790024208188014
+kidney loop of Henle ascending limb epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.588677155190308
+kidney loop of Henle cortical thick ascending limb epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.4687777217703175
+kidney loop of Henle descending limb epithelial cell,global,pair,IGFBP3_TMEM219,4.294474162077204
+kidney loop of Henle epithelial cell,global,pair,THBS3_SDC4,1.2821022023201913
+kidney loop of Henle thick ascending limb epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.1605842692112316
+kidney loop of Henle thin ascending limb epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.0863799150652134
+kidney loop of Henle thin descending limb epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,1.8373379366630995
+kidney proximal convoluted tubule epithelial cell,global,pair,IL6_IL6R_IL6ST,3.878238282118417
+lactocyte,global,pair,THBS3_SDC4,4.524844466653274
+lamp5 GABAergic cortical interneuron,global,pair,TAX1BP3_ADGRB1,2.0823775463297673
+large intestine goblet cell,global,pair,OCLN_OCLN,2.0230406831321486
+large pre-B-II cell,global,pair,MIF_CD74_CXCR4,5.0178784336910125
+late pro-B cell,global,pair,MIF_CD74_CXCR4,5.334706537351428
+late promyelocyte,global,pair,MIF_CD74_CXCR4,7.281905070072901
+leptomeningeal cell,global,pair,TGFB1_ACVR1_TGFBR1,2.8884749986079856
+leukocyte,global,pair,TGFB1_TGFBR1_TGFBR2,2.3942295874285366
+liver dendritic cell,global,pair,SEMA6D_PLXNA1_TREM2,3.8791626028514408
+luminal adaptive secretory precursor cell of mammary gland,global,pair,THBS3_SDC4,2.4174781010548636
+luminal cell of prostate epithelium,global,pair,THBS3_SDC1,1.665796987076417
+luminal endometrial multiciliated epithelial cell,global,pair,TNXB_ITGAV_ITGB6,1.967842793228676
+luminal epithelial cell of mammary gland,global,pair,COL2A1_ITGA2_ITGB1,1.9327629669706623
+luminal hormone-sensing cell of mammary gland,global,pair,THBS3_SDC4,1.9382412833618912
+lung goblet cell,global,pair,FGF2_FGFR2,1.0719261646816294
+lung interstitial macrophage,global,pair,MIF_CD74_CD44,3.0871410949532234
+lung macrophage,global,pair,MIF_CD74_CD44,3.9880150678771367
+lung megakaryocyte,global,pair,TGFB1_TGFBR1_TGFBR2,1.977787262147259
+lung microvascular endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,1.95702824614622
+lung multiciliated epithelial cell,global,pair,THBS3_SDC4,1.741225694979175
+lung perichondrial fibroblast,global,pair,FGF2_FGFR1,1.9101364904266351
+lung pericyte,global,pair,GRN_SORT1,2.802870023369218
+"lung resident memory CD4-positive, alpha-beta T cell",global,pair,NECTIN2_CD226,2.978797192828017
+"lung resident memory CD8-positive, alpha-beta T cell",global,pair,NECTIN2_CD226,2.6490108217216153
+lung secretory cell,global,pair,OCLN_OCLN,1.7222584163852448
+lymphocyte,global,pair,BAG6_NCR3-PS,2.9767520487724055
+lymphoid lineage restricted progenitor cell,global,pair,ICAM1_SPN,2.9104789441989394
+macroglial cell,global,pair,PSAP_GPR37,2.4396438835303313
+macrophage,global,pair,IL6_IL6R_IL6ST,2.7937139933275716
+macula densa epithelial cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.7656457663156577
+malignant cell,global,pair,OCLN_OCLN,1.3865068095882653
+mammary gland epithelial cell,global,pair,THBS3_SDC4,2.402507304473276
+mast cell,global,pair,COL2A1_CD44,3.16842778990239
+mature B cell,global,pair,MIF_CD74_CXCR4,5.7947882932471915
+mature NK T cell,global,pair,BAG6_NCR3-PS,3.0845873055196913
+mature alpha-beta T cell,global,pair,NECTIN2_TIGIT,4.483063503907455
+mature astrocyte,global,pair,TAX1BP3_ADGRB1,1.0812146041055712
+mature conventional dendritic cell,global,pair,MIF_CD74_CD44,3.8412626953643496
+mature gamma-delta T cell,global,pair,BAG6_NCR3-PS,6.415727642082329
+mature microglial cell,global,pair,TGFB1_TGFBR1_TGFBR2,3.055785823810229
+medial ganglionic eminence derived GABAergic cortical interneuron,global,pair,RELN_LRP8,2.1807389984723633
+medial ganglionic eminence derived interneuron,global,pair,TAX1BP3_ADGRB1,2.2494273733256285
+medium spiny neuron,global,pair,TAX1BP3_ADGRB1,2.402313645928277
+megakaryocyte,global,pair,NECTIN2_CD226,3.8962746521265847
+megakaryocyte progenitor cell,global,pair,NAMPT_ITGA5_ITGB1,4.629753501795413
+megakaryocyte-erythroid progenitor cell,global,pair,ICAM1_SPN,4.251786637973194
+melanocyte,global,pair,NCAM2_L1CAM,3.122955353111232
+melanocyte of skin,global,pair,PSAP_GPR37L1,2.64345157058564
+memory B cell,global,pair,MIF_CD74_CXCR4,6.095832827291457
+memory CCR4-positive regulatory T cell,global,pair,THBS3_CD47,5.492994734103282
+memory T cell,global,pair,CD70_CD27,2.4845401315868485
+memory regulatory T cell,global,pair,NECTIN2_TIGIT,8.749461426288752
+meningeal macrophage,global,pair,FGF2_FGFR1,1.8851154264229164
+mesangial cell,global,pair,FGF2_FGFR1,2.0038654606532984
+mesenchymal cell,global,pair,FGF2_FGFR4,3.4030384515599437
+mesenchymal lymphangioblast,global,pair,SDC1_ADGRA2,2.514557957793816
+mesenchymal stem cell,global,pair,SDC1_ADGRA2,2.554895172546624
+mesenchymal stem cell of adipose tissue,global,pair,FGF2_FGFR1,1.8124623809355134
+mesenchyme condensation cell,global,pair,FGF2_FGFR2,1.8968534591173203
+mesodermal cell,global,pair,PSAP_GPR37,2.089817211864917
+mesonephric nephron tubule epithelial cell,global,pair,FGF2_FGFR1,3.015005743662264
+mesothelial cell,global,pair,THBS3_ITGA3_ITGB1,1.6150756659766237
+mesothelial cell of dura mater,global,pair,MIF_ACKR3,3.629125665946458
+mesothelial cell of epicardium,global,pair,THBS3_CD36,1.461399450697222
+mesothelial cell of pleura,global,pair,CLDN1_CLDN1,3.7678723046568203
+metallothionein-positive alveolar macrophage,global,pair,MIF_CD74_CD44,4.1243393332295435
+metamyelocyte,global,pair,IL6_IL6R_IL6ST,4.978661361434746
+microcirculation associated smooth muscle cell,global,pair,CD46_JAG1,2.958474232532772
+microglial cell,global,pair,TGFB1_TGFBR1_TGFBR2,2.9526854859423652
+midzonal region hepatocyte,global,pair,IL6_IL6R_IL6ST,3.456468471996742
+migratory enteric neural crest cell,global,pair,NCAM2_L1CAM,2.487036121671786
+monocyte,global,pair,MIF_CD74_CD44,4.051173367030738
+monocyte-derived dendritic cell,global,pair,MIF_CD74_CD44,5.649652541855498
+mononuclear leukocyte,global,pair,MIF_CD74_CD44,4.271379858484313
+mononuclear phagocyte,global,pair,MIF_CD74_CD44,4.070954865367778
+motor neuron,global,pair,NCAM2_L1CAM,3.8518682349579882
+mucosa-associated lymphoid tissue macrophage,global,pair,IL6_IL6R_IL6ST,4.310204744047633
+mucosal invariant T cell,global,pair,BAG6_NCR3-PS,5.713021090192108
+mucous neck cell of gastric gland,global,pair,IGFBP3_TMEM219,2.663659860917133
+mucus secreting cell,global,pair,IGFBP3_TMEM219,3.0367570319526247
+mucus secreting cell of bronchus submucosal gland,global,pair,THBS3_SDC4,3.2575857267897046
+mucus secreting cell of tracheobronchial tree submucosal gland,global,pair,FGF2_FGFR2,3.6377494536058492
+multiciliated columnar cell of tracheobronchial tree,global,pair,SEMA4C_PLXNB2,1.9097645180404195
+multiciliated epithelial cell,global,pair,TAX1BP3_ADGRB2,3.7255649479245463
+mural cell,global,pair,CD46_JAG1,1.5528821739471863
+muscle cell,global,pair,THBS3_CD47,2.5536107214866366
+muscle precursor cell,global,pair,FGF2_FGFR4,4.23280928662269
+myelinating Schwann cell,global,pair,GRN_SORT1,1.4074973829434494
+myelocyte,global,pair,MIF_CD74_CXCR4,3.5473668213587257
+myeloid cell,global,pair,IL6_IL6R_IL6ST,3.323770108405123
+myeloid dendritic cell,global,pair,ICAM1_ITGAX_ITGB2,3.332429871602522
+"myeloid dendritic cell, human",global,pair,IGFBP3_TMEM219,3.557991225750332
+myeloid leukocyte,global,pair,GAS6_AXL,3.179530838938823
+myeloid lineage restricted progenitor cell,global,pair,ICAM1_SPN,4.387103485081209
+myoepithelial cell,global,pair,THBS3_ITGA3_ITGB1,0.9403047379262732
+myofibroblast cell,global,pair,FGF2_FGFR1,1.585478766417899
+myometrial cell,global,pair,IL6_IL6R_IL6ST,2.6003712745692513
+naive B cell,global,pair,MIF_CD74_CXCR4,8.861137427508043
+naive T cell,global,pair,IL6_IL6R_IL6ST,3.474550919143719
+naive regulatory T cell,global,pair,NECTIN2_TIGIT,10.454720941129633
+"naive thymus-derived CD4-positive, alpha-beta T cell",global,pair,CD70_CD27,4.861096657554064
+"naive thymus-derived CD8-positive, alpha-beta T cell",global,pair,HLA-C_CD8B,3.942706267715399
+nasal mucosa goblet cell,global,pair,THBS3_SDC1,1.945444278280171
+natural T-regulatory cell,global,pair,CD274_PDCD1,3.345738375815744
+natural killer cell,global,pair,BAG6_NCR3-PS,3.5198585190818017
+near-projecting glutamatergic cortical neuron,global,pair,TAX1BP3_ADGRB1,1.55834483051584
+neoplastic cell,global,pair,LAMA1_ITGA6_ITGB4,2.6089768635456894
+neural cell,global,pair,NCAM2_L1CAM,2.3521267286370398
+neural crest cell,global,pair,PRNP_ADGRG6,2.4033136713891334
+neural progenitor cell,global,pair,FGF2_FGFR2,2.7189150432672893
+neuroblast (sensu Nematoda and Protostomia),global,pair,CDH2_CDH2,1.8178305660738945
+neuroblast (sensu Vertebrata),global,pair,NCAM2_L1CAM,3.17862090585514
+neuroendocrine cell,global,pair,TGFB1_ACVR1_TGFBR1,1.4716993228611264
+neuron,global,pair,NCAM2_L1CAM,2.107137756674737
+neuron associated cell,global,pair,CADM1_NECTIN3,1.632622643844547
+neuron associated cell (sensu Vertebrata),global,pair,LAMA1_SV2B,1.843074240103922
+neuronal receptor cell,global,pair,TGFB1_ACVR1_TGFBR1,1.4687191459291584
+neuronal-restricted precursor,global,pair,TAX1BP3_ADGRB2,3.098054781643904
+neuroplacodal cell,global,pair,CADM1_CADM1,2.3304409503526218
+neutrophil,global,pair,MIF_CD74_CXCR2,4.317369605463309
+neutrophil progenitor cell,global,pair,ICAM1_SPN,3.6174055809981143
+non-classical monocyte,global,pair,MIF_CD74_CD44,3.5191487101447336
+non-myelinating Schwann cell,global,pair,GRN_SORT1,1.214336980191592
+noradrenergic cell,global,pair,NCAM2_L1CAM,1.322465045119523
+oligodendrocyte,global,pair,GRN_SORT1,2.7312959737755755
+oligodendrocyte precursor cell,global,pair,TAX1BP3_ADGRB1,1.988875830664159
+orthochromatic erythroblast,global,pair,PPIA_BSG,7.095465029591164
+osteoblast,global,pair,COL2A1_ITGA10_ITGB1,3.637687287440449
+osteoclast,global,pair,MMP2_INTEGRIN_AVB3_COMPLEX,3.923123217736328
+ovarian surface epithelial cell,global,pair,CLDN1_CLDN1,3.1061238761243266
+pancreatic A cell,global,pair,RELN_VLDLR,3.723901415772001
+pancreatic D cell,global,pair,RELN_VLDLR,3.326339400524357
+pancreatic PP cell,global,pair,FGF2_FGFR1,3.1911057858171707
+pancreatic acinar cell,global,pair,FGF2_FGFR1,3.4347469796030703
+pancreatic ductal cell,global,pair,TGFB1_ACVR1B_TGFBR2,1.5779093675807025
+pancreatic epsilon cell,global,pair,RELN_VLDLR,2.6811574558815754
+pancreatic stellate cell,global,pair,MMP2_INTEGRIN_AVB3_COMPLEX,1.7277881043314827
+paneth cell,global,pair,THBS3_CD47,2.405373001653741
+paneth cell of colon,global,pair,CDH1_CDH1,2.749761820995129
+paneth cell of epithelium of small intestine,global,pair,COL2A1_ITGA2_ITGB1,1.9606778083337255
+papillary tips cell,global,pair,TGFB1_ACVR1B_TGFBR2,1.367466854225684
+parietal cell,global,pair,PPIA_BSG,2.597198965461202
+parietal epithelial cell,global,pair,IL6_IL6R_IL6ST,1.5101046378702208
+peptic cell,global,pair,IGFBP3_TMEM219,4.2781453849779645
+pericyte,global,pair,CD46_JAG1,2.0176876160510897
+peripheral blood mononuclear cell,global,pair,ANGPTL7_PIRB,3.381030557673569
+peripheral nervous system neuron,global,pair,NCAM2_L1CAM,3.4944502252994303
+periportal region hepatocyte,global,pair,IL6_IL6R_IL6ST,3.419059923536722
+peritubular capillary endothelial cell,global,pair,FGF2_FGFR1,1.9138265321971843
+perivascular cell,global,pair,CD46_JAG1,1.8492855251509424
+perivascular macrophage,global,pair,TGFB1_TGFBR1_TGFBR2,2.9693128852897965
+pinealocyte,global,pair,PPIA_BSG,2.5806432938284876
+plasma cell,global,pair,CD70_CD27,6.024405220765972
+plasmablast,global,pair,CD70_CD27,6.439716252717783
+plasmacytoid dendritic cell,global,pair,MIF_CD74_CXCR4,4.658027519297471
+"plasmacytoid dendritic cell, human",global,pair,MIF_CD74_CXCR4,4.6079206843407094
+platelet,global,pair,NECTIN2_CD226,5.968178717902498
+podocyte,global,pair,ANGPTL3_ITGAV_ITGB3,1.3794258817539675
+polychromatophilic erythroblast,global,pair,PPIA_BSG,6.484005115622751
+pre-B-I cell,global,pair,MIF_CD74_CXCR4,5.064993728974755
+pre-conventional dendritic cell,global,pair,MIF_CD74_CD44,2.85229048724451
+preadipocyte,global,pair,MIF_ACKR3,2.8397739259766515
+precursor B cell,global,pair,MIF_CD74_CXCR4,6.419428613785742
+precursor cell,global,pair,IGFBP3_TMEM219,2.2995572123622168
+preosteoblast,global,pair,FGF2_FGFR3,3.310143589779188
+primary sensory neuron (sensu Teleostei),global,pair,NCAM2_L1CAM,3.534319757907435
+primitive red blood cell,global,pair,PPIA_BSG,3.989014163601534
+primordial germ cell,global,pair,TAX1BP3_ADGRB2,2.9445644598349254
+pro-B cell,global,pair,CD99_CD99,3.7950120706046286
+proerythroblast,global,pair,ICAM1_SPN,4.363890257900094
+professional antigen presenting cell,global,pair,ANGPTL7_PIRB,3.2172243852036377
+progenitor cell,global,pair,ICAM1_SPN,3.590364624151528
+progenitor cell of mammary luminal epithelium,global,pair,THBS3_SDC4,3.318288832429757
+promonocyte,global,pair,IL6_IL6R_IL6ST,4.171162411785131
+promyelocyte,global,pair,ICAM1_SPN,2.870223185817544
+prostate gland microvascular endothelial cell,global,pair,COL2A1_ITGA2_ITGB1,2.4175886960380284
+pulmonary alveolar epithelial cell,global,pair,THBS3_SDC4,1.5036336969705835
+pulmonary alveolar type 1 cell,global,pair,THBS3_ITGA3_ITGB1,1.3519659653545306
+pulmonary alveolar type 2 cell,global,pair,FGF2_FGFR2,1.9589411587969625
+pulmonary artery endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,3.2352835012589356
+pulmonary capillary endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,2.330643186492527
+pulmonary interstitial fibroblast,global,pair,FGF2_FGFR4,4.209481680309689
+pulmonary ionocyte,global,pair,THBS3_SDC4,1.5839989253198947
+pulmonary neuroendocrine cell,global,pair,PRNP_ADGRG6,1.7766235494925227
+pvalb GABAergic cortical interneuron,global,pair,TAX1BP3_ADGRB1,2.4013585131832826
+radial glial cell,global,pair,CDH2_CDH2,2.1016047229521284
+regular atrial cardiac myocyte,global,pair,GRN_SORT1,2.219355189402497
+regular ventricular cardiac myocyte,global,pair,THBS3_CD36,1.9795849863769386
+regulatory T cell,global,pair,NECTIN2_TIGIT,7.354092782747515
+renal alpha-intercalated cell,global,pair,TGFB1_ACVR1_TGFBR1,2.230708464784204
+renal beta-intercalated cell,global,pair,OCLN_OCLN,2.5422841122567874
+renal intercalated cell,global,pair,PPIA_BSG,2.2057530137403423
+renal interstitial pericyte,global,pair,GRN_SORT1,1.7523493996827566
+renal principal cell,global,pair,TGFB1_ACVR1B_TGFBR2,2.7108819056208464
+respiratory basal cell,global,pair,THBS3_SDC1,1.6735088737477417
+respiratory tract epithelial cell,global,pair,THBS3_SDC1,1.9965446895715382
+respiratory tract goblet cell,global,pair,THBS3_SDC4,2.294847254452309
+respiratory tract hillock cell,global,pair,THBS3_SDC1,1.4789246789369257
+respiratory tract multiciliated cell,global,pair,IGFBP3_TMEM219,2.4033184268854666
+respiratory tract suprabasal cell,global,pair,THBS3_SDC1,1.5959954234178029
+reticulocyte,global,pair,PPIA_BSG,3.0459202960631173
+retinal astrocyte,global,pair,TAX1BP3_ADGRB1,1.8730497660600833
+retinal cone cell,global,pair,LAMA1_SV2B,2.560048182335767
+retinal ganglion cell,global,pair,LAMA1_SV2C,1.9164605349958095
+retinal rod cell,global,pair,GRN_SORT1,2.8332228261461276
+rod bipolar cell,global,pair,PSAP_GPR37,2.2899912289330215
+sebaceous gland cell,global,pair,FGF2_FGFR2,1.971714976874978
+sebocyte,global,pair,MPZL1_MPZL1,2.076822166238015
+secondary crest myofibroblast,global,pair,TGFB1_TGFBR1_TGFBR2,1.8438678033380445
+secretory cell,global,pair,THBS3_SDC4,1.3342884517596707
+sensory neuron of dorsal root ganglion,global,pair,NCAM2_L1CAM,1.446732030414188
+serotonergic neuron,global,pair,NCAM2_L1CAM,1.3245263091179464
+serous cell of epithelium of lobular bronchiole,global,pair,THBS3_SDC4,2.5682364959396096
+serous cell of epithelium of trachea,global,pair,TGFB1_ACVR1_TGFBR1,1.4503120924302901
+serous secreting cell,global,pair,IGFBP3_TMEM219,5.111986002453655
+serous secreting cell of bronchus submucosal gland,global,pair,FGF2_FGFR2,3.4196352999154493
+skeletal muscle satellite cell,global,pair,FGF2_FGFR4,5.395046969714819
+skin fibroblast,global,pair,MPZL1_MPZL1,2.2056836973774767
+small intestine goblet cell,global,pair,COL2A1_ITGA2_ITGB1,1.8692026440207492
+small pre-B-II cell,global,pair,MIF_CD74_CXCR4,7.671871596038303
+smooth muscle cell,global,pair,CD46_JAG1,1.8225204887644426
+smooth muscle cell of prostate,global,pair,NAMPT_ITGA5_ITGB1,1.9128767943983507
+smooth muscle cell of the brain vasculature,global,pair,TGFB1_ACVR1B_TGFBR2,1.7336090714087482
+smooth muscle cell of the pulmonary artery,global,pair,COL2A1_ITGA1_ITGB1,1.59341946968189
+smooth muscle myoblast,global,pair,TGFB1_ACVR1B_TGFBR2,1.567883078571431
+sncg GABAergic cortical interneuron,global,pair,TAX1BP3_ADGRB1,2.136789701624154
+spinous cell of epidermis,global,pair,THBS3_SDC1,3.7315971193403774
+squamous epithelial cell,global,pair,THBS3_SDC1,1.8765927433423202
+sst GABAergic cortical interneuron,global,pair,TAX1BP3_ADGRB1,2.3358095455078374
+stellate neuron,global,pair,THBS3_CD47,2.0064521358732197
+stem cell,global,pair,IGFBP3_TMEM219,3.253520809899076
+stem cell of epidermis,global,pair,THBS3_SDC4,1.7061302466925043
+stratified epithelial cell,global,pair,THBS3_SDC4,2.1929000434794106
+stromal cell,global,pair,FGF2_FGFR1,2.9653532828118454
+stromal cell of bone marrow,global,pair,FGF2_FGFR1,2.7330490643801046
+stromal cell of endometrium,global,pair,SDC1_ADGRA2,1.9620537413672967
+stromal cell of ovary,global,pair,RELN_VLDLR,3.0539334637167177
+stromal cell of pancreas,global,pair,FGF2_FGFR1,2.3565337366714822
+subcutaneous adipocyte,global,pair,TGFB1_ACVR1C_TGFBR2,2.91777179746852
+supporting cell,global,pair,CD46_JAG1,2.516268538895703
+suprabasal keratinocyte,global,pair,NECTIN2_CD226,4.758210344871859
+sympathetic neuron,global,pair,RELN_VLDLR,1.9740676323793276
+taste receptor cell,global,pair,TGFB1_ACVR1B_TGFBR2,1.527341943909462
+thalamic excitatory neuron,global,pair,TAX1BP3_ADGRB2,2.779380070827937
+theca cell,global,pair,CLDN11_CLDN11,3.173919435053828
+tip cell,global,pair,TGFB1_ACVR1_TGFBR1,1.923974664763385
+tissue-resident macrophage,global,pair,MIF_ACKR3,3.4224388726557002
+tracheal goblet cell,global,pair,THBS3_SDC1,2.496759968698883
+tracheobronchial goblet cell,global,pair,CEACAM1_CEACAM6,2.4522140175849323
+tracheobronchial serous cell,global,pair,THBS3_SDC4,2.02326094787702
+tracheobronchial smooth muscle cell,global,pair,COL2A1_ITGA1_ITGB1,1.5995538874285211
+transit amplifying cell,global,pair,LAMA1_ITGA6_ITGB1,1.788604281980736
+transit amplifying cell of colon,global,pair,IGFBP3_TMEM219,4.439329456773837
+transit amplifying cell of small intestine,global,pair,CADM1_NECTIN3,1.9260532147181209
+transitional stage B cell,global,pair,BAG6_NCR3-PS,3.2241866021658105
+tuft cell,global,pair,FGF2_FGFR4,2.202002859496997
+tuft cell of colon,global,pair,FGF2_FGFR4,3.162464569255125
+tuft cell of small intestine,global,pair,FGF2_FGFR4,3.441893205031897
+type A enteroendocrine cell,global,pair,GRN_SORT1,3.930947205374846
+type B pancreatic cell,global,pair,CD99_CD99,3.5896134947046603
+type EC enteroendocrine cell,global,pair,NAMPT_ITGA5_ITGB1,2.4423260355558982
+type G enteroendocrine cell,global,pair,PPIA_BSG,2.6211404728985794
+type I NK T cell,global,pair,MIF_CD74_CD44,3.1704763175014
+type I enteroendocrine cell,global,pair,FGF2_FGFR3,3.0783108071299474
+type L enteroendocrine cell,global,pair,CDH1_CDH1,2.361242140857203
+type X enteroendocrine cell,global,pair,FGF2_FGFR4,2.3166424350716657
+umbrella cell of urothelium,global,pair,THBS3_SDC1,1.71800078513613
+unipolar brush cell,global,pair,RELN_LRP8,1.3263853781167148
+unknown,global,pair,MIF_CD74_CD44,1.6309738319561122
+unswitched memory B cell,global,pair,MIF_CD74_CXCR4,5.510855704704796
+uterine smooth muscle cell,global,pair,COL2A1_ITGA11_ITGB1,1.670960504196136
+vasa recta ascending limb cell,global,pair,NAMPT_ITGA5_ITGB1,2.32711164077404
+vasa recta descending limb cell,global,pair,ANGPTL3_ITGAV_ITGB3,1.8993265489919369
+vascular associated smooth muscle cell,global,pair,CD46_JAG1,2.4201245613826408
+vascular leptomeningeal cell,global,pair,TGFB1_ACVR1_TGFBR1,2.14979835263696
+vascular lymphangioblast,global,pair,NAMPT_ITGA5_ITGB1,2.586932133452263
+vein endothelial cell,global,pair,NAMPT_ITGA5_ITGB1,2.85116564932631
+vein endothelial cell of respiratory system,global,pair,NAMPT_ITGA5_ITGB1,2.9729784681090745
+ventricular cardiac muscle cell,global,pair,SEMA6D_PLXNA1_KDR,3.4701966434878715
+visceromotor neuron,global,pair,SEMA6D_PLXNA1,1.4182144146815758
+urinary bladder | T cell | normal,local,ligand,HLA-E,11.031707640576176
+urinary bladder | macrophage | normal,local,ligand,TGFB1,7.850581368370303
+urinary bladder | dendritic cell | normal,local,ligand,TGFB1,8.959725489081292
+urinary bladder | monocyte | normal,local,ligand,TGFB1,7.127526403086549
+urinary bladder | vascular associated smooth muscle cell | normal,local,ligand,TNXB,4.41953251380357
+urinary bladder | endothelial cell of artery | normal,local,ligand,NAMPT,4.583204011949266
+urinary bladder | vein endothelial cell | normal,local,ligand,HLA-C,3.568526251761871
+urinary bladder | fibroblast | normal,local,ligand,SEMA3B,3.9085074560263724
+urinary bladder | smooth muscle cell | normal,local,ligand,MIF,4.034244534195831
+urinary bladder | endothelial cell | normal,local,ligand,LAMA1,3.8663208908307003
+urinary bladder | endothelial cell of lymphatic vessel | normal,local,ligand,LAMA1,5.368914865610962
+urinary bladder | umbrella cell of urothelium | normal,local,ligand,COL4A5,4.53286096336584
+urinary bladder | intermediate cell of urothelium | normal,local,ligand,COL2A1,4.164392638073227
+urinary bladder | basal cell of urothelium | normal,local,ligand,COL2A1,3.936307593899978
+urinary bladder | T cell | normal,local,pair,ULBP2_KLRK1,3.3903958431189207
+urinary bladder | macrophage | normal,local,pair,IL6_IL6R_IL6ST,2.8653253926546918
+urinary bladder | dendritic cell | normal,local,pair,TGFB1_TGFBR1_TGFBR2,4.398296520982051
+urinary bladder | monocyte | normal,local,pair,MIF_CD74_CD44,3.4757320307562907
+urinary bladder | vascular associated smooth muscle cell | normal,local,pair,MIF_ACKR3,2.768646228265246
+urinary bladder | endothelial cell of artery | normal,local,pair,NAMPT_ITGA5_ITGB1,2.590922918233036
+urinary bladder | vein endothelial cell | normal,local,pair,TGFB1_ACVR1B_TGFBR2,1.9058750824231543
+urinary bladder | fibroblast | normal,local,pair,FGF2_FGFR1,2.511761359243748
+urinary bladder | smooth muscle cell | normal,local,pair,NAMPT_ITGA5_ITGB1,2.1669964241554283
+urinary bladder | endothelial cell | normal,local,pair,NAMPT_ITGA5_ITGB1,2.0156517837986723
+urinary bladder | endothelial cell of lymphatic vessel | normal,local,pair,MIF_ACKR3,1.729410305387077
+urinary bladder | umbrella cell of urothelium | normal,local,pair,THBS3_SDC1,1.71800078513613
+urinary bladder | intermediate cell of urothelium | normal,local,pair,THBS3_ITGA3_ITGB1,1.2482617905776965
+urinary bladder | basal cell of urothelium | normal,local,pair,THBS3_ITGA3_ITGB1,1.0987918734981532

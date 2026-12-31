@@ -1,0 +1,257 @@
+---
+title: "03. Depth Thinning, Receptor-Slot Nulls, Membrane Topology & Ligand Decomposition"
+subtitle: "Testing Whether EV-vs-Cell Divergence Reflects True Vesicular Signaling Rather Than Measurement Depth or Soluble Carryover (Figure 3, Tables 1 & 3)"
+author: "Amir Asiaee, James P. Long, and Heather H. Pua"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+Sys.setenv(OMP_NUM_THREADS = "1", MKL_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1")
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  py_bin <- Sys.which("python3")
+  if (nzchar(py_bin)) Sys.setenv(RETICULATE_PYTHON = unname(py_bin))
+}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = TRUE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 9.4,
+  fig.height = 5.2,
+  dpi = 150
+)
+
+library(reticulate)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+library(patchwork)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(forcats)
+
+NAVY   <- "#1B4F72"
+ORANGE <- "#D96B27"
+TEAL   <- "#148F77"
+PURPLE <- "#5B4B8A"
+LBLUE  <- "#85C1E9"
+GRAY   <- "#7F8C8D"
+
+theme_report <- function(base_size = 11) {
+  theme_bw(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(color = "#EEEEEE"),
+      strip.background = element_rect(fill = "#F4F6F7", color = "#D5DBDB"),
+      strip.text       = element_text(face = "bold", color = "#1F2D35"),
+      plot.title       = element_text(face = "bold", color = NAVY, size = base_size + 1.2),
+      legend.position  = "bottom"
+    )
+}
+
+show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
+  displayed <- as.data.frame(df, check.names = FALSE)
+  for (nm in names(displayed)) {
+    values <- displayed[[nm]]
+    if (is.numeric(values)) {
+      small <- is.finite(values) & values != 0 & abs(values) < 10^(-digits)
+      if (any(small)) {
+        txt <- formatC(values, format = "f", digits = digits, big.mark = ",")
+        txt[small] <- formatC(values[small], format = "e", digits = 2)
+        txt[is.na(values)] <- "NA"
+        displayed[[nm]] <- txt
+      }
+    }
+  }
+  kbl(displayed, caption = caption, digits = digits, format = "html",
+      format.args = list(big.mark = ",")) |>
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = full_width,
+      position = "left"
+    )
+}
+
+EDA_DIR     <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(Sys.getenv("EV_CODE_ROOT", file.path(EDA_DIR, "..")), mustWork = TRUE)
+DATA_DIR    <- Sys.getenv("EV_DATA_DIR", Sys.getenv("DATA_CACHE", file.path(PACKAGE_DIR, "data")))
+RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
+FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
+DERIVED_DIR <- file.path(RESULTS_DIR, "derived")
+EDA_FIG_DIR <- file.path(DERIVED_DIR, "eda_figures")
+dir.create(DERIVED_DIR, recursive = TRUE, showWarnings = FALSE)
+dir.create(EDA_FIG_DIR, recursive = TRUE, showWarnings = FALSE)
+```
+
+> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | [01. Data Download & QC](01_data_download_and_qc.html) | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | **03. Depth, Topology & Nulls** | [04. Tumor TME & Explants](04_tumor_tme_and_explants.html) | [05. Primary Human T-Cell EVs](05_primary_human_tcell_ev.html)
+
+# Depth Thinning & Common-Gene Sensitivity (`Table 1`, `Table S5`)
+
+### Rationale / Thought
+
+In Report `01`, we discovered that Lourenço bladder whole-cell lysates detect `2.67x` more proteins than paired EV preparations (`4,361` vs `1,636` genes). Could the `478` bladder BH discoveries in Report `02` simply be a detection-depth artifact? We test two aggressive depth controls:
+
+1. **Whole-cell depth thinning (`20` random draws):** Randomly thin each whole-cell proteome down to its line-specific EV detection depth before re-ranking and re-scoring.
+2. **Strict common-gene restriction (`820` co-detected genes, `24` LR pairs):** Restrict both EVs and whole cells exclusively to proteins detected across every replicate.
+
+```{python depth-thinning-check}
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+CODE_ROOT = Path(r.PACKAGE_DIR).resolve()
+RESULTS_DIR = Path(r.RESULTS_DIR)
+DERIVED_DIR = Path(r.DERIVED_DIR)
+EDA_FIG_DIR = Path(r.EDA_FIG_DIR)
+
+sys.path.insert(0, str(CODE_ROOT))
+from src import figures_results as fr
+import matplotlib.pyplot as plt
+
+# Verify chained Stage-02 artifact exists
+step02_bc = pd.read_csv(DERIVED_DIR / "step02_bladder_colorectal.csv")
+
+t1_tbl = pd.read_csv(RESULTS_DIR / "Table1_bladder_summary.csv")
+dn_df = pd.read_csv(RESULTS_DIR / "TableS5_downsampling_runs.csv")
+dn_z = dn_df[dn_df["score"] == "Z"].copy()
+dn_s = dn_df[dn_df["score"] == "S"].copy()
+
+t1_tbl.to_csv(DERIVED_DIR / "step03_sensitivity_controls.csv", index=False)
+
+print(f"Depth thinning Z (20 draws): min={int(dn_z['n_sig_BH'].min())}, median={dn_z['n_sig_BH'].median():.1f}, max={int(dn_z['n_sig_BH'].max())}")
+print(f"Depth thinning S (20 draws): min={int(dn_s['n_sig_BH'].min())}, median={dn_s['n_sig_BH'].median():.1f}, max={int(dn_s['n_sig_BH'].max())}")
+```
+
+```{r show-depth-controls}
+show_tbl(py$t1_tbl, caption = "Table 3.1: Sensitivity of Lourenco bladder EV-vs-cell divergence across depth thinning, bovine exclusion, common-gene restriction, membrane topology, and specificity S (Table1_bladder_summary.csv).")
+```
+
+**What do we see?**
+
+Thinning whole-cell proteomes down to line-matched EV detection depth across `20` random draws still retains **`306` to `435`** BH-significant recipient cell types under $Z$ (median **`390.5`**) and a tight band under log-specificity $S$. Even restricting strictly to the `820` genes co-detected across all replicates (`24` LR pairs) preserves **`418`** BH discoveries (`63.7%` of all `656` categories).
+
+**Decision point:** Detection depth alone cannot explain the EV communication shift. Next we test whether the *specific biological ligand--receptor pairings* in `CellChatDB` drive the signal, or whether arbitrary receptor-slot wiring would produce the same shifts.
+
+---
+
+# 499-Draw Within-Class Receptor-Slot Permutation Null (`Table 3`)
+
+### Rationale / Thought
+
+Even if a ligand list differs between EVs and cells, could random pairings between EV ligands and recipient receptors within the same signaling class (`Secreted Signaling`, `Cell-Cell Contact`, `ECM-Receptor`) yield just as many discoveries and cross-cohort agreement? We inspect the empirical distribution of `499` within-class receptor-slot permutations from `mapping_null_draws.csv.gz` and `Table3_mapping_null.csv`.
+
+```{python mapping-null-eda}
+t3_tbl = pd.read_csv(RESULTS_DIR / "Table3_mapping_null.csv")
+mnull_draws = pd.read_csv(RESULTS_DIR / "mapping_null_draws.csv.gz")
+mnull_wc = mnull_draws[(mnull_draws["analysis"] == "bladder_own_interactions") & (mnull_draws["null"] == "within_class")].copy()
+t3_tbl.to_csv(DERIVED_DIR / "step03_mapping_nulls.csv", index=False)
+
+obs_bh = int(t3_tbl.loc[t3_tbl["metric"] == "n_significant_BH", "observed"].iloc[0])
+med_null_bh = float(mnull_wc["n_significant_BH"].median())
+print(f"Within-class slot null (499 draws): observed BH5={obs_bh} vs null median={med_null_bh:.1f} (95th pct={mnull_wc['n_significant_BH'].quantile(0.95):.1f})")
+```
+
+```{r plot-mapping-null, fig.width=9.2, fig.height=4.0}
+show_tbl(py$t3_tbl, caption = "Table 3.2: Individual-slot and receptor-bundle within-class nulls across 499 draws each (Table3_mapping_null.csv).")
+
+mn_r <- py$mnull_wc
+p_n1 <- ggplot(mn_r, aes(x = n_significant_BH)) +
+  geom_histogram(bins = 30, fill = LBLUE, color = "white") +
+  geom_vline(xintercept = 478, color = ORANGE, linewidth = 1.1, linetype = "dashed") +
+  labs(title = "499 within-class slot permutations: BH5 discoveries",
+       x = "BH-significant cell types (n of 656)", y = "Null draws (n)") +
+  theme_report()
+
+p_n2 <- ggplot(mn_r, aes(x = same_direction_all_lines)) +
+  geom_histogram(bins = 30, fill = LBLUE, color = "white") +
+  geom_vline(xintercept = 420, color = ORANGE, linewidth = 1.1, linetype = "dashed") +
+  labs(title = "499 within-class slot permutations: unanimous 6-line signs",
+       x = "Unanimous-sign cell types (n of 656)", y = "Null draws (n)") +
+  theme_report()
+
+(p_n1 + p_n2) + plot_annotation(tag_levels = "A", tag_suffix = ".")
+```
+
+**What do we see?**
+
+Shuffling receptor profiles within `CellChatDB` interaction classes (`499` permutations, Panels A–B and `Table 3.2`) collapses bladder BH discoveries from **`478`** to a null median of **`309`** ($p = 0.016$), unanimous six-line sign agreement from **`420`** to **`273`** ($p = 0.016$), and cross-cohort bladder-colorectal concordance across `168` shared pairs from **$\rho = +0.830$** to **`+0.623`** ($p = 0.008$).
+
+**Decision point:** Real curated ligand--receptor wiring significantly outperforms class-matched random wiring. Next we dissect *which* physical cargo classes (membrane-anchored surface proteins vs. soluble ECM proteins) and *how many* individual ligands drive the shift.
+
+---
+
+# Membrane Topology Restriction, Additive Ligand Decomposition & Reproducing Figure 3
+
+### Rationale / Thought
+
+Differential ultracentrifugation (`100,000 x g`) can co-isolate soluble extracellular-matrix (ECM) proteins alongside lipid-bilayer vesicles. We therefore:
+
+1. Restrict EVChat strictly to **`144` UniProt transmembrane / GPI-anchored ligands** (`bladder_membrane_categories.csv`) to separate vesicle-surface contacts from soluble ECM proteins.
+2. Compute the exact **additive ligand decomposition** of $Z$ across the `14` healthy urinary bladder cell groups (`DataS5_ligand_contributions.csv`) to verify that no single outlier protein dominates the score.
+3. Compare primary `ligand-signaling` vs. `receptor-docking` modes (`dock_vs_signal_exact.csv`) and reproduce publication **Figure 3** directly via `src/figures_results.py`.
+
+```{python topology-and-decomposition}
+dock_sig = pd.read_csv(RESULTS_DIR / "dock_vs_signal_exact.csv")
+ds5 = pd.read_csv(RESULTS_DIR / "DataS5_ligand_contributions.csv")
+memb_z = pd.read_csv(RESULTS_DIR / "bladder_membrane_categories.csv")
+bl_z = pd.read_csv(RESULTS_DIR / "bladder_exact_z_categories.csv")
+
+from src.paired_controls import ligand_shares
+top_lig_shares = ligand_shares(ds5)
+max_single_share = float(top_lig_shares["Max_Share_Pct"].iloc[0])
+assert max_single_share < 11.5, f"Unexpected single-ligand dominance: {max_single_share}%"
+
+memb_compare = (
+    bl_z.groupby("lineage", as_index=False)["scaled_effect"].median().rename(columns={"scaled_effect": "All_PostBovine_Med_dZ"})
+    .merge(
+        memb_z.groupby("lineage", as_index=False)["scaled_effect"].median().rename(columns={"scaled_effect": "Membrane_Only_Med_dZ"}),
+        on="lineage",
+    )
+    .sort_values("All_PostBovine_Med_dZ")
+)
+memb_tnk_med = float(memb_z.loc[memb_z["lineage"] == "T and NK cells", "scaled_effect"].median())
+
+top_lig_shares.to_csv(DERIVED_DIR / "step03_ligand_shares.csv", index=False)
+
+with plt.rc_context(fr.RC_STYLE):
+    fr._make_fig3(RESULTS_DIR, EDA_FIG_DIR)
+
+print(f"Membrane-anchored T/NK median shift: {memb_tnk_med:.2f} SD; Max single ligand share: {max_single_share:.2f}%")
+```
+
+```{r show-topology-tables}
+show_tbl(py$memb_compare, caption = "Table 3.3: Lineage median shifts before vs. after restricting to 144 interaction slots with transmembrane or GPI-anchored sender ligands.")
+show_tbl(py$dock_sig, caption = "Table 3.4: Ligand-signaling vs. receptor-docking direction in Lourenco bladder (dock_vs_signal_exact.csv).")
+show_tbl(py$top_lig_shares |> head(10), caption = "Table 3.5: Top 10 ligand complexes by maximum absolute share of the urinary bladder EV shift (signed slots summed within each ligand before normalization).")
+```
+
+### Reproducing Publication Figure 3 (`fig3_depth_and_topology.png`)
+
+```{r embed-fig3, out.width="92%", fig.cap="Figure 3 reproduced directly via src/figures_results.py: depth imbalance (A), control discovery counts vs 499-draw slot null (B), ECM-class deletion and membrane restriction (C), and additive ligand shares (D)."}
+fig3_png <- file.path(EDA_FIG_DIR, "png", "fig3_depth_and_topology.png")
+stopifnot(file.exists(fig3_png))
+knitr::include_graphics(fig3_png)
+```
+
+**What do we see?**
+
+1. **Soluble ECM vs. membrane-anchored biology (`Table 3.3`, Figure 3C):** Restricting to `144` UniProt transmembrane/GPI-anchored ligands attenuates soluble ECM-driven endothelial gains (`+6.23 -> +0.2` SD) while strongly preserving T/NK lymphocyte depletion (**`-6.80` SD**; `308` BH discoveries under $Z$ and `364` under $S$).
+2. **Polygenic breadth (`Table 3.5`, Figure 3D):** Exact additive decomposition of $Z$ across the `14` healthy urinary bladder cell groups confirms that the EV communication shift is distributed across dozens of ligands, with no single complex exceeding `11.0%` (`max =` `r py$max_single_share`%).
+
+**Decision point:** Paired EV-vs-cell divergence is robust to detection depth, beats `499`-draw within-class receptor-slot nulls, is polygenic, and cleanly separates membrane-anchored lymphocyte shifts from soluble ECM effects. Next we switch the biological comparator from *EVs vs. parent cells* to **tumor EVs vs. non-tumor EVs** across healthy tissues, the primary LUAD TME, and serum-free surgical lung explants in Report `04`.
+
+**Next step:** Proceed to [04. Tumor TME & Explants](04_tumor_tme_and_explants.html) to apply the core-EV and bovine-serum controls from Report `01` to cross-lineage tumor-vs-non-tumor EV comparisons (**Figures 4 and 5**).

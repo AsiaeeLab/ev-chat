@@ -1046,7 +1046,7 @@ def graphical_abstract(include_tcell):
     g.label(92, 78, "· 656 types", 7.9, color=PLUM, align="left")
     g.arrow((70.8, 88.5), (70.8, 94), PLUM, True, head=4.2, lw=0.9)
     rows = [
-        ("Carcinoma\nEVs", "T/NK", lymphocyte, ORANGE, 1),
+        ("Bladder\nEVs", "T/NK", lymphocyte, ORANGE, 1),
         ("Lung\nexplant EVs", "Macrophage", macrophage, BLUE, -1),
     ]
     rows.append(

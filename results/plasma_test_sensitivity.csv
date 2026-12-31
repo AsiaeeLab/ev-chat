@@ -1,0 +1,5 @@
+test,filter,n_cases,n_controls,labels,BH_hits,min_q
+Welch,all proteins,13,3,656,7,0.00017714736965356053
+Welch,minus bovine,13,3,656,4,0.038681790619099855
+equal_variance,all proteins,13,3,656,9,0.03755621410016475
+equal_variance,minus bovine,13,3,656,0,0.6098849912752917

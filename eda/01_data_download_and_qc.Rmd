@@ -1,6 +1,6 @@
 ---
-title: "01. Public Data Provenance, Proteome Depth & Preparation Confounders"
-subtitle: "Raw Ingestion & QC, Lourenco Filter Reconciliation, Bovine Serum Carryover, and Core-EV Marker PC1 (PXD015210)"
+title: "01. Public Data Provenance, Raw Schema Audit & Preparation Confounders"
+subtitle: "EV vs. Parent-Cell Table Exploration, Concrete Protein & Sample Walkthroughs, Depth Imbalance, Bovine Serum Carryover, and Core-EV PC1 (PXD015210)"
 author: "Amir Asiaee, James P. Long, and Heather H. Pua"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
@@ -86,7 +86,7 @@ show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
 }
 
 EDA_DIR     <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
-PACKAGE_DIR <- normalizePath(file.path(EDA_DIR, ".."), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(Sys.getenv("EV_CODE_ROOT", file.path(EDA_DIR, "..")), mustWork = TRUE)
 DATA_DIR    <- Sys.getenv("EV_DATA_DIR", Sys.getenv("DATA_CACHE", file.path(PACKAGE_DIR, "data")))
 RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
 FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
@@ -96,18 +96,17 @@ dir.create(DERIVED_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(EDA_FIG_DIR, recursive = TRUE, showWarnings = FALSE)
 ```
 
-> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | **01. Data Download & QC** | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | [03. Tumor TME & Explants](03_tumor_tme_and_explants.html) | [04. Primary Human T-Cell EVs](04_primary_human_tcell_ev.html)
+> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | **01. Data Download & QC** | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | [03. Depth, Topology & Nulls](03_depth_topology_and_nulls.html) | [04. Tumor TME & Explants](04_tumor_tme_and_explants.html) | [05. Primary Human T-Cell EVs](05_primary_human_tcell_ev.html)
 
 # Public Data Cache Check & Dual-Mode Execution
 
-### Rationale
+### Rationale / Thought
 
-Before touching any downstream model, we inspect what is present in `DATA_DIR` (`./data` by default). If `AUTO_DOWNLOAD_PUBLIC_DATA=1` is set in the environment and raw files are missing, we invoke `scripts/00_download_data.py` automatically. Otherwise, if `./data` has not been downloaded yet (as in a lightweight GitHub clone), we explicitly record `execution_mode = "derived_fast_verification"` (never faking a raw-file pass) and inspect the exact provenance, depth, bovine serum, and `PC1` diagnostics from `./results/` and `./metadata/`, alongside live recalculations whenever raw files are present.
+Before touching any downstream model, we inspect what is present in `DATA_DIR` (`./data` by default). If `AUTO_DOWNLOAD_PUBLIC_DATA=1` is set in the environment and raw files are missing, we invoke `scripts/00_download_data.py` automatically. Otherwise, when `./data` has not been downloaded yet (lightweight clone), we explicitly record `execution_mode = "derived_fast_verification"` (never faking a raw-file pass) and inspect the staged proteomics tables, provenance ledgers, bovine serum catalog, and `PC1` diagnostics directly from `./results/` and `./metadata/`.
 
 ```{python check-cache-and-provenance}
 import json
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -168,34 +167,167 @@ print(f"Execution mode: {EXECUTION_MODE} ({int(inv_df['Present_In_Cache'].sum())
 ```
 
 ```{r show-cache-status}
-show_tbl(py$inv_df, caption = "Table 1.1: Raw and reference cache status (metadata/morales_exposure.csv is bundled locally; full proteomics/Census files are fetched by scripts/00_download_data.py).")
+show_tbl(py$inv_df, caption = "Table 1.1: Raw and reference cache status (metadata/morales_exposure.csv is bundled locally; full proteomics and Census files are fetched by scripts/00_download_data.py).")
 ```
 
 **What do we see?**
 
-In the current run, `r py$EXECUTION_MODE` is active (`r sum(py$inv_df$Present_In_Cache)`/`r nrow(py$inv_df)` cache targets present on disk). When raw PRIDE workbooks are absent, `metadata/morales_exposure.csv` (`4,765` rows) and `metadata/hoshino_sender_annotation.csv` are present directly in the repository alongside the compact provenance ledgers in `./results/provenance/`.
+In this run, `r py$EXECUTION_MODE` is active (`r sum(py$inv_df$Present_In_Cache)`/`r nrow(py$inv_df)` raw cache targets on disk). `metadata/morales_exposure.csv` (`4,765` rows) and `metadata/hoshino_sender_annotation.csv` are bundled locally alongside the staged proteomics tables and provenance ledgers in `./results/`.
+
+**Decision point:** Regardless of whether raw PRIDE Excel workbooks are locally cached, we begin by opening the staged EV vs. parent-cell proteomics tables, sample ledger, and ligand rank tables from scratch—checking exact dimensions, column dictionaries, `head(10)` rows, missingness/zero fractions, and hand-traced concrete protein and sample records before any statistical modeling.
+
+---
+
+# Opening the Staged Proteomics Tables From Scratch (`dim`, Column Dictionary, `head(10)`, Missingness & Hand-Traced Records)
+
+### Rationale / Thought
+
+A careful human analyst never jumps straight into correlation scores. First we open the actual staged tables and ask:
+
+1. What are the exact dimensions (`nrow x ncol`), column types, missing-value counts, and zero-inflation rates of the single-sample EV proteome (`example_single_ev_proteome.tsv`), the paired EV-vs-cell ligand table (`TableS6_ligand_ranks.csv`), and the master sample ledger (`provenance/sample_ledger.csv`)?
+2. What do the first `10` rows look like?
+3. If we trace **concrete individual proteins** (one bovine-serum homolog, one genuine vesicle-enriched proteoglycan, one cell-retained cytokine) and **concrete sample records** (`253J_EV_0` vs `253J_cell_18`, `hATexo1` dropout vs `hATexo2`) by hand, do the numbers make immediate physical and biological sense?
+
+```{python raw-schema-and-records}
+ex_prot = pd.read_csv(RESULTS_DIR / "example_single_ev_proteome.tsv", sep="\t")
+lq = pd.read_csv(RESULTS_DIR / "TableS6_ligand_ranks.csv")
+sample_ledger = pd.read_csv(RESULTS_DIR / "provenance" / "sample_ledger.csv")
+shapes_df = pd.read_csv(RESULTS_DIR / "provenance" / "input_shapes.csv")
+filter_df = pd.read_csv(RESULTS_DIR / "provenance" / "filter_ledger_stepwise.csv")
+
+# Schema & missingness audit across core staged tables
+schema_rows = [
+    {
+        "Table": "example_single_ev_proteome.tsv",
+        "Rows": int(ex_prot.shape[0]),
+        "Cols": int(ex_prot.shape[1]),
+        "NA_Cells": int(ex_prot.isna().sum().sum()),
+        "Duplicate_IDs": int(ex_prot["gene_symbol"].duplicated().sum()),
+        "Zero_Entries_Pct": round(float((ex_prot["253J_EV_0"] == 0).mean() * 100.0), 1),
+        "Unit_and_Meaning": "Within-sample percentile rank [0, 1] of 6,177 non-bovine human genes in bladder EV run 253J_EV_0 (0 = undetected)",
+    },
+    {
+        "Table": "TableS6_ligand_ranks.csv",
+        "Rows": int(lq.shape[0]),
+        "Cols": int(lq.shape[1]),
+        "NA_Cells": int(lq.isna().sum().sum()),
+        "Duplicate_IDs": int(lq["gene"].duplicated().sum()),
+        "Zero_Entries_Pct": round(float(((lq["mean_rank_EV"] == 0) | (lq["mean_rank_cell"] == 0)).mean() * 100.0), 1),
+        "Unit_and_Meaning": "Mean within-sample percentile rank across 18 bladder EV runs vs 18 whole-cell runs for all 149 detected CellChatDB ligands",
+    },
+    {
+        "Table": "provenance/sample_ledger.csv",
+        "Rows": int(sample_ledger.shape[0]),
+        "Cols": int(sample_ledger.shape[1]),
+        "NA_Cells": int(sample_ledger.isna().sum().sum()),
+        "Duplicate_IDs": int(sample_ledger[["cohort", "sample_id"]].duplicated().sum()),
+        "Zero_Entries_Pct": 0.0,
+        "Unit_and_Meaning": "One row per MS run across all 6 cohorts (NA only in optional pairing_id / exclusion_rationale for retained unpaired runs)",
+    },
+]
+schema_df = pd.DataFrame(schema_rows)
+
+# Explicit column dictionary for sample_ledger + ligand rank table
+col_dict = pd.DataFrame([
+    {"Table": "example_single_ev_proteome.tsv", "Column": "gene_symbol", "Type": "string", "Meaning_and_Units": "HGNC human gene symbol (6,177 unique post-bovine-mask genes)"},
+    {"Table": "example_single_ev_proteome.tsv", "Column": "253J_EV_0", "Type": "float [0,1]", "Meaning_and_Units": "Within-sample abundance percentile rank in bladder EV replicate 0 (0.0 = below QC detection)"},
+    {"Table": "TableS6_ligand_ranks.csv", "Column": "gene", "Type": "string", "Meaning_and_Units": "CellChatDB human ligand gene symbol detected in Lourenco bladder cohort"},
+    {"Table": "TableS6_ligand_ranks.csv", "Column": "mean_rank_EV / mean_rank_cell", "Type": "float [0,1]", "Meaning_and_Units": "Mean percentile rank across 18 EV runs vs 18 paired whole-cell runs (6 cell lines x 3 replicates)"},
+    {"Table": "TableS6_ligand_ranks.csv", "Column": "bovine", "Type": "boolean", "Meaning_and_Units": "TRUE if symbol overlaps the 642-symbol Morales-Sanfrutos bovine serum homolog mask"},
+    {"Table": "sample_ledger.csv", "Column": "biological_material / condition", "Type": "string", "Meaning_and_Units": "Preparation type (EV_dUC, EV_SEC, Whole_cell, CM, Explant_EV) and contrast group"},
+    {"Table": "sample_ledger.csv", "Column": "retained_features", "Type": "integer", "Meaning_and_Units": "Number of retained human gene symbols after cohort-specific identification filters and serum-homolog exclusion"},
+])
+
+# Head(10) of non-zero top proteins in 253J_EV_0 and first 10 rows of TableS6_ligand_ranks
+ex_head10 = ex_prot.sort_values("253J_EV_0", ascending=False).head(10).reset_index(drop=True)
+lq_head10 = lq.head(10).copy()
+lq_head10["EV_minus_Cell"] = (lq_head10["mean_rank_EV"] - lq_head10["mean_rank_cell"]).round(3)
+
+# Hand-traced concrete protein walkthrough (4 distinct biological classes)
+trace_genes = ["THBS1", "C3", "HSPG2", "IGFBP3", "MIF", "PVR"]
+protein_trace = lq[lq["gene"].isin(trace_genes)].copy()
+protein_trace["EV_minus_Cell"] = (protein_trace["mean_rank_EV"] - protein_trace["mean_rank_cell"]).round(3)
+protein_trace["Rank_253J_EV_0"] = protein_trace["gene"].map(ex_prot.set_index("gene_symbol")["253J_EV_0"])
+role_map = {
+    "THBS1": "FBS carryover homolog (masked in primary analysis)",
+    "C3": "FBS complement homolog (masked in primary analysis)",
+    "HSPG2": "Genuine vesicle-enriched ECM proteoglycan (retained)",
+    "IGFBP3": "Genuine EV-enriched secreted signaling ligand (retained)",
+    "MIF": "Cell-retained cytokine absent in bladder EVs (retained)",
+    "PVR": "Cell-enriched adhesion/checkpoint ligand (retained)",
+}
+protein_trace["Biological_Role"] = protein_trace["gene"].map(role_map)
+protein_trace = protein_trace.sort_values("EV_minus_Cell", ascending=False).reset_index(drop=True)
+
+# Hand-traced concrete sample records across cohorts
+sample_examples = sample_ledger[
+    sample_ledger["sample_id"].isin(["253J_EV_0", "253J_cell_18", "HCT116_EV_0", "HCT116_cell_0", "hATexo1", "hATexo2"])
+][["cohort", "sample_id", "biological_material", "biological_unit_id", "condition", "excluded_in_primary", "retained_features"]].copy()
+
+print(f"example_single_ev_proteome: {ex_prot.shape[0]} genes, {(ex_prot['253J_EV_0'] > 0).sum()} detected ({(ex_prot['253J_EV_0'] > 0).mean()*100:.1f}%), {(ex_prot['253J_EV_0'] == 0).sum()} zero ({(ex_prot['253J_EV_0'] == 0).mean()*100:.1f}%)")
+print(f"TableS6_ligand_ranks: {lq.shape[0]} ligands ({int(lq['bovine'].sum())} bovine-mask, {int((~lq['bovine']).sum())} non-bovine)")
+print(f"sample_ledger: {sample_ledger.shape[0]} MS runs across {sample_ledger['cohort'].nunique()} cohorts")
+```
+
+```{r show-schema-and-traces}
+show_tbl(py$schema_df, caption = "Table 1.2: Dimensions, missingness, duplicate-ID audit, and zero fraction of staged proteomics tables.")
+show_tbl(py$col_dict, caption = "Table 1.3: Column dictionary and physical units for the primary staged input tables.")
+show_tbl(py$lq_head10, caption = "Table 1.4: First 10 rows (head(10)) of TableS6_ligand_ranks.csv showing raw EV vs. whole-cell ligand ranks.")
+show_tbl(py$protein_trace, caption = "Table 1.5: Hand-traced concrete protein records illustrating bovine carryover (THBS1, C3), EV enrichment (HSPG2, IGFBP3), and whole-cell retention (MIF, PVR).")
+show_tbl(py$sample_examples, caption = "Table 1.6: Hand-traced concrete sample records across bladder, colorectal, and primary human T-cell EV cohorts.")
+```
+
+### Univariate & Bivariate Exploratory Plots Before Any Modeling
+
+```{r eda-raw-distributions, fig.width=9.4, fig.height=4.4}
+ex_r <- py$ex_prot |> filter(`253J_EV_0` > 0)
+lq_r <- py$lq |>
+  mutate(
+    Class = ifelse(bovine, "Bovine-serum homolog (n = 37)", "Non-bovine human ligand (n = 112)"),
+    Diff = mean_rank_EV - mean_rank_cell
+  )
+
+p_u1 <- ggplot(ex_r, aes(x = `253J_EV_0`)) +
+  geom_histogram(bins = 30, fill = NAVY, color = "white", alpha = 0.85) +
+  labs(title = "Detected gene ranks in 253J_EV_0 (n = 1,462 non-zero)",
+       x = "Within-sample percentile rank", y = "Detected genes (n)") +
+  theme_report()
+
+p_b1 <- ggplot(lq_r, aes(x = mean_rank_cell, y = mean_rank_EV, color = Class)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dotted", color = GRAY) +
+  geom_point(size = 2.4, alpha = 0.85) +
+  scale_color_manual(values = c("Bovine-serum homolog (n = 37)" = ORANGE, "Non-bovine human ligand (n = 112)" = NAVY)) +
+  labs(title = "Raw EV vs. whole-cell ligand ranks (149 CellChatDB ligands)",
+       x = "Mean whole-cell percentile rank", y = "Mean EV percentile rank") +
+  theme_report()
+
+(p_u1 + p_b1) + plot_annotation(tag_levels = "A", tag_suffix = ".")
+```
+
+**What do we see?**
+
+1. **Zero-inflation and uniform rank normalization (Panel A):** In `253J_EV_0` (`6,177` non-bovine genes $\times$ `2` columns, `0` NAs, `0` duplicate IDs), **`1,462` genes (`23.7%`)** are detected (`> 0`) and **`4,715` (`76.3%`)** are zero; among detected proteins, within-sample percentile ranks distribute uniformly across `(0, 1]`.
+2. **Concrete protein walkthrough (`Table 1.5`) & raw bivariate scatter (Panel B):** Plotting raw EV rank against whole-cell rank immediately reveals three distinct biological regimes before running any model:
+   - **Bovine-serum homolog ceiling (orange points at top of Panel B):** `THBS1` (`0.993` EV vs `0.601` cell) and `C3` (`0.992` EV vs `0.148` cell) sit near rank `1.0` in EVs and are excluded by the 642-symbol bovine mask (`Rank_253J_EV_0 = NA` post-mask).
+   - **Genuine vesicle-enriched human ligands:** `HSPG2` (`0.989` EV vs `0.530` cell; `0.993` in `253J_EV_0`) and `IGFBP3` (`0.868` EV vs `0.160` cell) are strongly exported onto EVs.
+   - **Whole-cell-retained ligands:** `MIF` (`0.000` EV vs `0.485` cell) and `PVR` (`0.208` EV vs `0.650` cell) are abundant inside parent cells yet depleted or absent from bladder EVs.
+3. **Concrete sample walkthrough (`Table 1.6`):** `253J_EV_0` retains `1,462` genes versus `4,167` in paired `253J_cell_18` (`2.85x` deeper), `HCT116_EV_0` retains `2,302` versus `4,904` in `HCT116_cell_0`, and in `PXD075986` `hATexo1` is flagged (`excluded_in_primary = True`) as an extreme low-depth / marker-dropout run compared with `hATexo2`.
+
+**Decision point:** Two systematic hazards jump out from this raw inspection: (1) a >2.5-fold proteome depth imbalance between EVs and whole cells, and (2) a cluster of bovine-serum homologs pinned at the `0.99` EV rank ceiling. We audit the stepwise peptide/PSM filter ledger and depth gap next.
 
 ---
 
 # Cohort Dimensions, Sample Depth & Stepwise Filter Audit
 
-### Rationale
+### Rationale / Thought
 
-Before computing any communication score, a human analyst checks three foundational questions:
-
-1. How many proteins or transcripts are measured in each dataset (`dim()`, missingness, zero fraction)?
-2. How severe is the **proteome depth gap** between EV preparations and matched whole-cell lysates?
-3. What happens if we accept Proteome Discoverer's raw `Abundances (Normalized)` values verbatim without filtering low-confidence chromatographic peak transfers (`Found in Sample != High`, meaning `< 2` PSMs)?
+Before accepting normalized MS1 abundances from Proteome Discoverer, we check how many positive EV abundance entries are actually low-evidence chromatographic peak transfers (`Found in Sample != High`, i.e., `< 2` PSMs) and quantify the exact EV-versus-whole-cell proteome depth gap across all `36` bladder and `18` colorectal replicates.
 
 ```{python inspect-shapes-and-depth}
-shapes_df = pd.read_csv(RESULTS_DIR / "provenance" / "input_shapes.csv")
-filter_df = pd.read_csv(RESULTS_DIR / "provenance" / "filter_ledger_stepwise.csv")
-sample_ledger = pd.read_csv(RESULTS_DIR / "provenance" / "sample_ledger.csv")
 depth_bl = pd.read_csv(RESULTS_DIR / "provenance" / "TableS7_depth_per_sample_bladder.csv")
 depth_cr = pd.read_csv(RESULTS_DIR / "provenance" / "TableS7_depth_per_sample_colorectal.csv")
 
 if HAS_FULL_RAW:
-    # Live verification from raw Lourenco workbook and CELLxGENE reference
     ref_all, gm_all = et.reference(paths, healthy=False)
     qb_live, mb_live, log_lou = et.load_lourenco_bladder(paths, source_rule=True, completeness=True, exclude_bovine=True)
     assert qb_live.shape[0] == 6177, f"Expected 6,177 bladder genes, got {qb_live.shape[0]}"
@@ -204,26 +336,19 @@ else:
     raw_audit_note = "unassessed_in_lightweight_mode (raw PRIDE files absent; verified against results/provenance/ ledgers)"
 
 print(raw_audit_note)
-print("Sample ledger shape:", sample_ledger.shape)
 print("Bladder EV mean depth:", round(depth_bl.loc[depth_bl["compartment"] == "EV", "n"].mean(), 1),
       "vs Whole cell:", round(depth_bl.loc[depth_bl["compartment"] == "cell", "n"].mean(), 1))
 print("Colorectal EV mean depth:", round(depth_cr.loc[depth_cr["compartment"] == "EV", "n"].mean(), 1),
       "vs Whole cell:", round(depth_cr.loc[depth_cr["compartment"] == "cell", "n"].mean(), 1))
 
-# Concrete record walkthrough: inspect 253J EV vs whole-cell sample ledger and example proteome
-ex_prot = pd.read_csv(RESULTS_DIR / "example_single_ev_proteome.tsv", sep="\t")
-sample_examples = sample_ledger[sample_ledger["sample_id"].isin(["253J_EV_0", "253J_cell_18", "HCT116_EV_0", "HCT116_cell_0", "hATexo1", "hATexo2"])].copy()
-
-# Save step01 filter ledger artifact
+# Save chained Stage-01 filter ledger artifact
 filter_df.to_csv(DERIVED_DIR / "step01_filter_ledger.csv", index=False)
 ```
 
 ```{r show-shapes-and-ledger}
-show_tbl(py$shapes_df, caption = "Table 1.2: Dataset and reference dimensions across the study (provenance/input_shapes.csv).")
+show_tbl(py$shapes_df, caption = "Table 1.7: Study-wide dataset and CELLxGENE reference dimensions (provenance/input_shapes.csv).")
 show_tbl(py$filter_df |> filter(cohort == "PXD071837_Lourenco_bladder"),
-         caption = "Table 1.3: Stepwise Proteome Discoverer filtering ledger for Lourenco bladder carcinoma (PXD071837).")
-show_tbl(py$sample_examples |> select(cohort, sample_id, biological_material, biological_unit_id, condition, excluded_in_primary, retained_features),
-         caption = "Table 1.4: Concrete sample records traced across cohorts (sample_ledger.csv).")
+         caption = "Table 1.8: Stepwise Proteome Discoverer filtering ledger for Lourenco bladder carcinoma (PXD071837).")
 ```
 
 ### Exploratory Plot: EV vs. Whole-Cell Proteome Depth Imbalance
@@ -232,10 +357,7 @@ show_tbl(py$sample_examples |> select(cohort, sample_id, biological_material, bi
 d_bl <- py$depth_bl |> mutate(Cohort = "Lourenco Bladder (PXD071837)")
 d_cr <- py$depth_cr |> mutate(Cohort = "Heck Colorectal (PXD037651)")
 d_both <- bind_rows(d_bl, d_cr) |>
-  mutate(
-    Compartment = recode(compartment, "EV" = "EV preparation", "cell" = "Whole cell"),
-    line_comp = paste(line, Compartment, sep = " | ")
-  )
+  mutate(Compartment = recode(compartment, "EV" = "EV preparation", "cell" = "Whole cell"))
 
 p_dep1 <- ggplot(d_both, aes(x = line, y = n, color = Compartment, shape = Compartment)) +
   geom_jitter(width = 0.12, size = 2.6, alpha = 0.9) +
@@ -263,23 +385,22 @@ p_dep2 <- ggplot(d_both, aes(x = n_pre_bovine_mask, y = n, color = Compartment))
 
 **What do we see?**
 
-1. **Massive MS1 peak-transfer inflation in raw EV runs:** In Lourenço (`PXD071837`), `7,876` master protein rows drop to `7,736` non-contaminants and `6,902` with `# Unique Peptides >= 2`. Across those `6,902` rows, **`53.72%`** of positive EV abundance entries (`43,106 / 80,245`) are `Peak Found` (`< 2` PSMs) and **`54.55%`** (`43,770 / 80,245`) are non-`High` (`Peak Found` + `n/a`), versus `20.22%` (`22,948 / 113,507`) in whole-cell lysates. Zeroing these `66,718` low-evidence entries and enforcing `3/3` replicate completeness leaves `6,629` master rows (`6,616` unique human gene symbols) before bovine exclusion (`6,177` after).
-2. **2.7-fold detection depth gap:** After filtering, bladder EV preparations average **`1,636`** detected non-bovine genes per replicate (`1,246–2,224`) versus **`4,361`** in paired whole cells (`2.67x`), and colorectal EVs average **`1,908`** versus **`4,946`** in cells (`2.59x`).
+1. **Severe MS1 peak-transfer inflation in raw EV runs (`Table 1.8`):** In Lourenço (`PXD071837`), `7,876` master protein rows drop to `7,736` non-contaminants and `6,902` with `# Unique Peptides >= 2`. Across those `6,902` rows, **`53.72%`** of positive EV entries (`43,106 / 80,245`) are `Peak Found` (`< 2` PSMs) and **`54.55%`** (`43,770 / 80,245`) are non-`High`, versus `20.22%` (`22,948 / 113,507`) in whole-cell lysates. Zeroing these `66,718` low-evidence entries and enforcing `3/3` replicate completeness leaves `6,629` master rows (`6,616` unique human genes pre-mask; `6,177` post-bovine mask).
+2. **Consistent 2.6–2.7x detection depth gap (Panel A):** Post-filtering, bladder EV preparations average **`1,636.3`** detected non-bovine genes per replicate (`1,246–2,224`) versus **`4,360.8`** in paired whole cells (`2.67x`), and colorectal EVs average **`1,908.3`** versus **`4,946.4`** in cells (`2.59x`).
 
-**Decision point:** Because EV proteomes detect less than half as many genes as parent cells, we must both (a) rank abundances *within* each sample's detected proteome rather than comparing raw areas, and (b) test in Report `02` whether EV-vs-cell divergence survives aggressive whole-cell depth thinning (`20` random downsampling draws) and restriction to co-detected common genes.
+**Decision point:** Because EV proteomes detect less than half as many genes as parent cells, we must (a) rank abundances *within* each sample's detected proteome rather than comparing raw MS1 areas, and (b) explicitly test in Report `03` whether EV-vs-cell divergence survives aggressive whole-cell depth thinning (`20` random downsampling draws) and restriction to `820` co-detected common genes.
 
 ---
 
 # Confounder 1: Bovine Serum Carryover (`Morales-Sanfrutos 2026`)
 
-### Rationale
+### Rationale / Thought
 
-Cell lines cultured in EV-depleted FBS can carry residual bovine serum proteins (`THBS1`, `FN1`, `VTN`, `C3`, `APOE`, collagens) that share identical human gene symbols in standard tryptic database searches. Why do these symbols appear near rank `0.99` in EV preparations? Let's inspect `metadata/morales_exposure.csv` alongside `TableS6_ligand_ranks.csv`, `explant_bovine_ligand_ranks.csv` (serum-free human surgical lung explants), and `plasma_flip_mesothelioma_vs_control.csv`.
+We saw in `Table 1.5` and Panel B above that `THBS1` and `C3` sit at rank `0.99` in FBS-cultured bladder EVs. Does this same `0.99` ceiling appear in **serum-free human surgical lung explants** (`PXD018301`, `n = 14` paired patients), or is it specifically a fetal bovine serum carryover artifact? We also check what happens in shallow human plasma EVs (`13` mesothelioma vs `3` controls) when those `642` serum/plasma homologs are removed.
 
 ```{python bovine-serum-eda}
 mor = pd.read_csv(paths.morales_csv())
 bov_642 = pd.read_csv(RESULTS_DIR / "DataS3_bovine_serum_homolog_mask_642.tsv", sep="\t")
-lq = pd.read_csv(RESULTS_DIR / "TableS6_ligand_ranks.csv")
 ex_bov = pd.read_csv(RESULTS_DIR / "explant_bovine_ligand_ranks.csv")
 pla = pd.read_csv(RESULTS_DIR / "plasma_flip_mesothelioma_vs_control.csv")
 
@@ -290,7 +411,6 @@ bov_lig = lq[lq["bovine"]].copy()
 hum_lig = lq[~lq["bovine"]].copy()
 ex_bov_only = ex_bov[ex_bov["bovine"]].copy()
 
-# Merge FBS bladder ranks with serum-free explant ranks
 merged_lig = lq.merge(ex_bov[["gene", "explant_mean_rank", "explant_adj_normal_mean_rank"]], on="gene", how="left")
 merged_lig.to_csv(DERIVED_DIR / "step01_bovine_ligands.csv", index=False)
 
@@ -319,7 +439,7 @@ bov_summary = pd.DataFrame([
 ])
 
 pla_summary = (
-    pla.groupby("filter", as_index=False)
+    pla.groupby(["test", "filter"], as_index=False)
     .agg(
         Total_Categories=("cell_type", "count"),
         Defined_Tests=("status", lambda s: int((s == "estimated").sum())),
@@ -327,29 +447,28 @@ pla_summary = (
         Min_BH_q=("p_bh", "min"),
     )
 )
-print("Bovine ligand stats computed; saved derived/step01_bovine_ligands.csv")
+print("Saved derived/step01_bovine_ligands.csv")
 ```
 
 ```{r show-bovine-eda}
-show_tbl(py$bov_summary, caption = "Table 1.5: Mean within-sample percentile ranks of CellChatDB ligands overlapping vs outside the 642-symbol Morales-Sanfrutos bovine catalog.")
-show_tbl(py$bov_lig |> head(10), caption = "Table 1.6: Top 10 bovine-homolog ligands in Lourenco bladder EVs vs whole cells (sitting near the 0.99 EV rank ceiling).")
-show_tbl(py$pla_summary, caption = "Table 1.7: Hoshino plasma EV mesothelioma vs control sensitivity (13 cases vs 3 controls) before and after 642-symbol serum exclusion.")
+show_tbl(py$bov_summary, caption = "Table 1.9: Mean within-sample percentile ranks of CellChatDB ligands overlapping vs. outside the 642-symbol Morales-Sanfrutos bovine catalog.")
+show_tbl(py$pla_summary, caption = "Table 1.10: Hoshino plasma EV mesothelioma vs. control sensitivity (13 cases vs. 3 controls) before and after 642-symbol serum exclusion.")
 ```
 
 **What do we see?**
 
-1. **The `0.99` EV rank ceiling:** Across `149` detected `CellChatDB` ligands in Lourenço bladder preparations, the **`37` symbols matching the 642-symbol bovine serum catalog** average a within-sample EV rank of **`0.660`** versus **`0.202`** in whole cells (`33/37` higher in EVs). Abundant serum-homolog proteins (`THBS1 = 0.993`, `C3 = 0.992`, `FN1 = 0.992`, `VTN = 0.989`) sit at the very top of the EV abundance distribution because residual bovine serum proteins co-pellet at `100,000 x g` and occupy the top rank quantiles of a shallower EV proteome. By contrast, the `112` non-bovine ligands average `0.241` in EVs vs `0.202` in cells.
-2. **Validation in serum-free explants & plasma sensitivity:** In `14` paired human lung surgical explants conditioned in serum-free RPMI (`PXD018301`), **`32` endogenous human orthologs** remain detectable (`FN1`, `VTN`), but the artificial EV ceiling collapses (`0.387` in tumor explants vs `0.494` in adjacent-normal explants; only `8/32` higher in tumor). Meanwhile, in shallow human plasma EVs (`13` mesothelioma vs `3` controls), removing those `642` plasma/serum homologs drops nominal 5% BH calls from **`9` to `0`** (`min q = 0.038 -> 0.610`).
+1. **The `0.99` EV rank ceiling disappears in serum-free explants (`Table 1.9`):** Across `149` detected `CellChatDB` ligands in Lourenço bladder EVs, the **`37` bovine-homolog symbols** average **`0.660`** in EVs vs **`0.202`** in whole cells (`33/37` higher in EVs), whereas the `112` non-bovine ligands average `0.241` vs `0.202`. In `14` paired serum-free human lung surgical explants (`PXD018301`), **`32` endogenous human orthologs** remain detectable (`FN1`, `VTN`), yet artificial tumor EV inflation disappears (`0.387` tumor vs `0.494` adjacent normal; `8/32` higher in tumor).
+2. **Shallow human plasma sensitivity (`Table 1.10`):** In Hoshino plasma EVs (`13` mesothelioma vs `3` controls), removing the `642` plasma/serum homologs drops nominal 5% BH calls from **`9` to `0`** (`min q = 0.038 -> 0.610`).
 
-**Decision point:** Excluding the `642`-symbol bovine serum homolog mask (`exclude_bovine=True`) is essential as the primary filter for cell-culture EV panels so bovine serum carryover cannot masquerade as tumor-secreted `THBS1`/`FN1`/`VTN` signaling.
+**Decision point:** Excluding the `642`-symbol bovine-serum homolog mask (`exclude_bovine=True`) is required as the primary filter for all serum-cultured EV cohorts so residual FBS proteins cannot masquerade as tumor-secreted `THBS1`/`FN1`/`VTN` signaling, while serum-free surgical explants provide an orthogonal unmasked biological check in Report `04`.
 
 ---
 
 # Confounder 2: Core-EV Marker Enrichment Drives Proteome `PC1` (`PXD015210`)
 
-### Rationale
+### Rationale / Thought
 
-In the Rodrigues organotropic MDA-MB-231 breast cancer panel (`PXD015210`, `18` EV runs across `6` sublines: parental, bone-tropic `1833`, lung-tropic `4173`/`4175`, brain-tropic `831`/`231BR`), prior studies reported brain-tropic gene signatures from unadjusted `18`-run tests. Let's inspect whether proteome `PC1` actually tracks **overall core vesicle marker purity/enrichment** (`16` detected canonical markers: `CD9`, `CD81`, `CD63`, `SDCBP`, `PDCD6IP`, `TSG101`, `FLOT1/2`, `HSPA8`, `HSP90AB1`, etc.)—and critically, whether that correlation persists when we exclude all marker genes from the PCA input!
+In the Rodrigues organotropic MDA-MB-231 breast cancer panel (`PXD015210`, `18` EV runs across `6` sublines: parental, bone-tropic `1833`, lung-tropic `4173`/`4175`, brain-tropic `831`/`231BR`), prior work reported brain-tropic gene signatures from unadjusted `18`-run tests. Let's inspect whether proteome `PC1` actually tracks **overall core-EV marker enrichment** (`16` detected canonical markers: `CD9`, `CD81`, `CD63`, `SDCBP`, `PDCD6IP`, `TSG101`, `FLOT1/2`, `HSPA8`, `HSP90AB1`, etc.)—and critically, whether that correlation persists when we **exclude all 16 marker genes from the PCA input** so there is zero shared-feature circularity.
 
 ```{python rodrigues-pc1-eda}
 pc1_df = pd.read_csv(RESULTS_DIR / "TableS14_core_vesicle_pc1.csv")
@@ -364,16 +483,6 @@ if HAS_FULL_RAW:
     assert pc1_stats["brain_de_raw18"] == 81
     assert pc1_stats["brain_de_joint18"] == 8
     assert pc1_stats["brain_de_subline6"] == 0
-else:
-    pc1_stats = {
-        "pc1_var_pct": summ["pxd015210_pc1_var_pct"],
-        "r_pc1_core": summ["pxd015210_pc1_core_r"],
-        "p_pc1_core": summ["pxd015210_pc1_core_p"],
-        "r_pc1_subline": summ["pxd015210_pc1_subline_r"],
-        "pc1_nonmarker_var_pct": summ["pxd015210_pc1_nonmarker_var_pct"],
-        "r_pc1_nonmarker_core": summ["pxd015210_pc1_nonmarker_core_r"],
-        "p_pc1_nonmarker_core": summ["pxd015210_pc1_nonmarker_core_p"],
-    }
 
 r_h108, p_h108 = stats.pearsonr(h108_df["median_depth"], h108_df["core_ev_mean_rank"])
 subline_summary = (
@@ -396,16 +505,18 @@ from src import figures_results as fr
 import matplotlib.pyplot as plt
 with plt.rc_context(fr.RC_STYLE):
     fr._make_fig4(RESULTS_DIR, EDA_FIG_DIR)
+
+print(f"Hoshino 108 depth vs core-EV rank: r = {r_h108:.3f}, p = {p_h108:.2e}")
 ```
 
 ```{r show-rodrigues-tables}
-show_tbl(py$subline_summary, caption = "Table 1.8: Rodrigues MDA-MB-231 EV subline summary (PC1, non-marker PC1, core-EV marker rank, and detected protein depth).")
-show_tbl(py$rod_checks, caption = "Table 1.9: Brain-tropic and lung-tropic organotropism checks across run-level (n=18), core-EV-adjusted OLS (n=18), and subline-mean (n=6) units.")
+show_tbl(py$subline_summary, caption = "Table 1.11: Rodrigues MDA-MB-231 EV subline summary (PC1, non-marker PC1, core-EV marker rank, and detected protein depth).")
+show_tbl(py$rod_checks, caption = "Table 1.12: Brain-tropic and lung-tropic organotropism checks across run-level (n = 18), core-EV-adjusted OLS (n = 18), and subline-mean (n = 6) units.")
 ```
 
 ### Reproducing Publication Figure 4 (`fig4_two_confounders.png`)
 
-```{r embed-fig4, out.width="92%", fig.cap="Figure 4 reproduced directly via src/figures_results.py: bovine serum carryover in FBS EVs vs serum-free explants (A-B) and core-EV marker PC1 / Hoshino depth correlation / Rodrigues 81 -> 8 -> 0 DE collapse (C-D)."}
+```{r embed-fig4, out.width="92%", fig.cap="Figure 4 reproduced directly via src/figures_results.py: serum-homolog comparisons (A and B), Rodrigues PC1 versus proteome detection depth (C), Hoshino depth versus core-EV marker rank (D), and Rodrigues gene discoveries across four models (E)."}
 fig4_png <- file.path(EDA_FIG_DIR, "png", "fig4_two_confounders.png")
 stopifnot(file.exists(fig4_png))
 knitr::include_graphics(fig4_png)
@@ -413,9 +524,9 @@ knitr::include_graphics(fig4_png)
 
 **What do we see?**
 
-1. **Core-EV marker enrichment explains `PC1 = 42.0%` without circularity:** Across the `18` Rodrigues EV runs (`878` genes), proteome `PC1` captures **`42.0%`** of total variance and correlates with mean core-EV marker rank at **$r = +0.900$** ($p = 3.7 \times 10^{-7}$; $r = +0.906$ across the `6` subline means). Removing all `16` core-EV marker genes before running SVD yields `PC1 = 41.5%` variance and **$r = +0.888$** ($p = 8.6 \times 10^{-7}$)—proving that core-vesicle purity drives the global proteome axis rather than shared-feature circularity. Across `108` Hoshino EV profiles (`PXD018301`), core-EV marker enrichment also correlates with median detection depth ($r = +0.473$, $p = 2.4 \times 10^{-7}$).
-2. **Collapse of naive brain-tropic hits (`81 -> 8 -> 0`):** Brain-tropic sublines (`831`, `231BR`) show `81` BH-significant genes in a naive `18`-run test treating technical replicates as independent, dropping to **`8`** after adjusting for core-EV marker rank (`df = 15`), and **`0`** when properly aggregated to `6` independent subline means. Under EVChat $Z$ (`P = 151` interactions), brain-tropic contrasts yield **`0/656`** BH discoveries across all three models (`min q = 0.105` raw 18, `0.996` adjusted 18, `0.976` subline 6).
+1. **Core-EV marker enrichment explains `PC1 = 42.0%` without circularity (`Table 1.11`, Figure 4C):** Across the `18` Rodrigues EV runs (`878` genes), proteome `PC1` captures **`42.0%`** of total variance and correlates with mean core-EV marker rank at **$r = +0.900$** ($p = 3.7 \times 10^{-7}$; $r = +0.906$ across the `6` subline means). Removing all `16` core-EV marker genes before SVD still yields `PC1 = 41.5%` variance and **$r = +0.888$** ($p = 8.6 \times 10^{-7}$)—proving that vesicle purity drives the global proteome axis rather than shared-feature circularity. Across `108` Hoshino EV profiles (`PXD018301`), core-EV marker enrichment also correlates with median detection depth ($r = +0.473$, $p = 2.4 \times 10^{-7}$).
+2. **Collapse of naive brain-tropic hits (`81 -> 8 -> 0`, `Table 1.12`):** Brain-tropic sublines (`831`, `231BR`) show **`81`** BH-significant genes in a naive `18`-run test treating technical replicates as independent, dropping to **`8`** after adjusting for core-EV marker rank (`df = 15`), and **`0`** when properly aggregated to `6` independent subline means. Under EVChat $Z$ (`P = 151` interactions), brain-tropic contrasts yield **`0/656`** BH discoveries across all three models (`min q = 0.105` raw 18, `0.996` adjusted 18, `0.976` subline 6).
 
-**Decision point:** Whenever we compare EV proteomes across different cell lines or preparation batches (such as Hoshino tumor vs. non-tumor EVs in Report `03`), we must explicitly adjust for core-EV marker enrichment (`checked_ols_group_contrast`) and collapse replicate runs to biological source units.
+**Decision point:** Whenever we compare EV proteomes across distinct cell lines or preparation batches (as in the Hoshino `56` tumor vs. `11` non-tumor EV analysis in Report `04`), we must adjust for core-EV marker enrichment (`checked_ols_group_contrast`) and collapse replicate runs to independent biological sources.
 
-**Next step:** Proceed to [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) to examine paired EV-versus-whole-cell divergence across bladder, colorectal, and SEC-purified AML panels, and reproduce **Figures 2 and 3**.
+**Next step:** Proceed to [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) to verify single-sample frozen-reference portability and quantify paired EV-versus-whole-cell divergence across bladder, colorectal, and SEC-purified AML cohorts (**Figure 2**).

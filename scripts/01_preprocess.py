@@ -148,6 +148,11 @@ def export_bovine_mask_and_filter_ledgers(
             ce_na += int((pos & na_only).sum())
         x_high.loc[non_high, c] = 0.0
 
+    # The workbook has protein-level total PSMs and run-level identification flags.
+    # A positive High entry is a detection, with no per-run spectral count.
+    impossible = et.psm_bound_rows(d_2p, x_high)
+    impossible.to_csv(prov_dir / "bladder_psm_bound.csv", index=False)
+
     cmeta = pd.DataFrame({
         "col": ab,
         "comp": ["EV" if ", EVs," in c else "cell" for c in ab],
@@ -187,7 +192,7 @@ def export_bovine_mask_and_filter_ledgers(
         {"cohort": "PXD071837_Lourenco_bladder", "step": 1, "stage": "Raw Proteome Discoverer master rows (1% protein FDR)", "unit": "protein_rows", "count": int(len(lou_raw)), "eligible_interactions_signal": np.nan, "notes": "Results.xlsx (36 abundance columns: 6 lines x 2 compartments x 3 replicates)"},
         {"cohort": "PXD071837_Lourenco_bladder", "step": 2, "stage": "Remove Contaminant == True", "unit": "protein_rows", "count": int(len(d_nc)), "eligible_interactions_signal": np.nan, "notes": "Drops 140 contaminant-flagged protein rows"},
         {"cohort": "PXD071837_Lourenco_bladder", "step": 3, "stage": "Require # Unique Peptides >= 2 (baseline sensitivity stop)", "unit": "protein_rows", "count": int(len(d_2p)), "eligible_interactions_signal": int(len(p_bl_unf)), "notes": "Collapses to 6,889 unique human gene symbols (6,444 after 642-symbol serum-homolog mask; P=474)"},
-        {"cohort": "PXD071837_Lourenco_bladder", "step": 4, "stage": "Zero positive MS1 entries with Found in Sample != High (<2 PSMs)", "unit": "positive_cell_entries_zeroed", "count": int(ev_pf + ev_na + ce_pf + ce_na), "eligible_interactions_signal": np.nan, "notes": (
+        {"cohort": "PXD071837_Lourenco_bladder", "step": 4, "stage": "Zero positive MS1 entries with Found in Sample != High", "unit": "positive_cell_entries_zeroed", "count": int(ev_pf + ev_na + ce_pf + ce_na), "eligible_interactions_signal": np.nan, "notes": (
             f"Reconciles denominators on 6,902 protein rows (80,245 positive EV entries; 113,507 positive cell entries): "
             f"'Peak Found' alone = {ev_pf}/{ev_tot} ({100*ev_pf/ev_tot:.2f}%) EV & {ce_pf}/{ce_tot} ({100*ce_pf/ce_tot:.2f}%) cell; "
             f"'n/a' on positive abundance = {ev_na}/{ev_tot} ({100*ev_na/ev_tot:.2f}%) EV & {ce_na}/{ce_tot} ({100*ce_na/ce_tot:.2f}%) cell; "
@@ -410,7 +415,7 @@ def main() -> int:
         ("CellChatDB membrane-anchored pairs", int(len(lr_memb))),
         ("Morales-Sanfrutos bovine symbols", int(len(bov))),
         ("Lourenco bladder genes (source rule, non-bovine)", int(qb_src.shape[0])),
-        ("Lourenco bladder low-evidence MS1 entries zeroed", int(log_b_src["positive_values_zeroed_psm"])),
+        ("Lourenco bladder low-evidence MS1 entries zeroed", int(log_b_src["positive_values_zeroed_non_high"])),
         ("Lourenco bladder unfiltered sensitivity genes", int(qb_unfilt.shape[0])),
         ("Heck colorectal genes (non-bovine)", int(qh.shape[0])),
         ("Blochl AML SEC genes (non-bovine)", int(q_aml.shape[0])),

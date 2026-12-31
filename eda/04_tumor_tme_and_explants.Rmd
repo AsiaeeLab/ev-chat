@@ -1,5 +1,5 @@
 ---
-title: "03. Tumor vs. Non-Tumor EVs, Aligned LUAD TME & Serum-Free Surgical Explants"
+title: "04. Tumor vs. Non-Tumor EVs, Aligned LUAD TME & Serum-Free Surgical Explants"
 subtitle: "Hoshino 56 Tumor vs 11 Non-Tumor Atlas, 7 NSCLC in 47 LUAD TME Categories, 14 Paired Explants (PXD018301), and Figures 4 & 5"
 author: "Amir Asiaee, James P. Long, and Heather H. Pua"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
@@ -86,7 +86,7 @@ show_tbl <- function(df, caption = NULL, digits = 3, full_width = FALSE) {
 }
 
 EDA_DIR     <- normalizePath(dirname(knitr::current_input(dir = TRUE)), mustWork = TRUE)
-PACKAGE_DIR <- normalizePath(file.path(EDA_DIR, ".."), mustWork = TRUE)
+PACKAGE_DIR <- normalizePath(Sys.getenv("EV_CODE_ROOT", file.path(EDA_DIR, "..")), mustWork = TRUE)
 DATA_DIR    <- Sys.getenv("EV_DATA_DIR", Sys.getenv("DATA_CACHE", file.path(PACKAGE_DIR, "data")))
 RESULTS_DIR <- Sys.getenv("EV_RESULTS_DIR", file.path(PACKAGE_DIR, "results"))
 FIGURES_DIR <- Sys.getenv("EV_FIGURES_DIR", file.path(PACKAGE_DIR, "figures"))
@@ -96,24 +96,18 @@ dir.create(DERIVED_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(EDA_FIG_DIR, recursive = TRUE, showWarnings = FALSE)
 ```
 
-> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | [01. Data Download & QC](01_data_download_and_qc.html) | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | **03. Tumor TME & Explants** | [04. Primary Human T-Cell EVs](04_primary_human_tcell_ev.html)
+> **EDA Walkthrough Navigation:** [00. Index](00_index.html) | [01. Data Download & QC](01_data_download_and_qc.html) | [02. EV vs. Parent Cell](02_ev_vs_parent_cell.html) | [03. Depth, Topology & Nulls](03_depth_topology_and_nulls.html) | **04. Tumor TME & Explants** | [05. Primary Human T-Cell EVs](05_primary_human_tcell_ev.html)
 
-# Connecting Confounder Controls (Figure 4) to Tumor-vs-Non-Tumor EV Modeling
+# Connecting Confounder Controls to Tumor-vs-Non-Tumor EV Modeling
 
-### Rationale
+### Rationale / Thought
 
-In Report `02`, we compared EVs against parent whole cells. That answers *"why vesicles are not miniature parent cells,"* but it does not distinguish **malignant EVs from normal/non-tumor EVs**. To ask what shifts specifically in cancer EVs, we switch the comparator to **tumor EVs vs. non-tumor EVs** in the Hoshino multi-tumor atlas (`PXD018301`).
+Reports `02` and `03` proved that isolated EVs diverge sharply from parent whole cells. That answers *"why vesicles are not miniature parent cells,"* but it does not distinguish **malignant EVs from normal/non-tumor EVs**. To ask what shifts specifically in cancer EVs, we switch the comparator to **tumor EVs vs. non-tumor EVs** in the Hoshino multi-tumor atlas (`PXD018301`), applying both confounder controls discovered in Report `01` (**Figure 4**):
 
-Crucially, as established in Report `01` (**Figure 4**):
-
-1. Cell-culture EVs contain bovine serum homolog carryover (`37/149` ligands near the `0.99` rank ceiling), whereas serum-free surgical lung explants do not (`32` endogenous orthologs, `0.387` tumor vs `0.494` adjacent normal). We therefore enforce the `642`-symbol bovine exclusion on all cell-line EVs (`800` eligible pairs) and validate directionality in serum-free explants.
-2. Across `108` Hoshino EV profiles, core-EV marker enrichment correlates with detection depth ($r = +0.473$, $p = 2.4 \times 10^{-7}$), and in Rodrigues `PXD015210` it drives `PC1 = 42.0%`. Therefore, our primary `56` tumor vs. `11` non-tumor model adjusts every recipient cell type for **core-EV marker rank** via OLS (`checked_ols_group_contrast`), and we verify robustness by collapsing repeated non-tumor donor prefixes (`N253_*`, `N274_*`) into `8` independent non-tumor sources.
-
-Let's load the chained Stage-01 confounder artifacts and inspect both the `56` vs. `11` healthy-atlas contrast and the `7` NSCLC vs. `11` non-tumor LUAD TME contrast.
+1. **Bovine serum exclusion (`642`-symbol mask):** Enforced on all serum-cultured cell-line EVs (`800` eligible LR pairs), with orthogonal validation in `14` paired **serum-free** human surgical lung explants (`PXD018301`).
+2. **Core-EV marker rank adjustment & donor collapsing:** Because core-EV marker enrichment tracks proteome `PC1` (`42.0%` in Rodrigues) and detection depth ($r = +0.473$ across `108` Hoshino EVs), our primary `56` tumor vs. `11` non-tumor model adjusts every recipient cell type for sample-level core-EV marker rank via OLS, and we verify robustness by collapsing repeated non-tumor donor prefixes (`N253_*`, `N274_*`) into `8` independent non-tumor sources.
 
 ```{python hoshino-tme-eda}
-import json
-import os
 import sys
 from pathlib import Path
 import numpy as np
@@ -130,26 +124,22 @@ sys.path.insert(0, str(CODE_ROOT))
 from src.paths import ProjectPaths
 from src import evtropism as et
 from src import figures_results as fr
-from src.report_utils import checked_ols_group_contrast, bh_preserve_family
 import matplotlib.pyplot as plt
 
 paths = ProjectPaths.from_env(data_dir=DATA_DIR, results_dir=RESULTS_DIR, figures_dir=EDA_FIG_DIR)
 HAS_FULL_RAW = paths.hoshino_area_matrix().exists() and paths.census_ref_matrix().exists()
 
-# Load Stage-01 confounder artifacts
+# Load chained Stage-01 and Stage-03 artifacts
 step01_pc1 = pd.read_csv(DERIVED_DIR / "step01_rodrigues_pc1.csv")
 step01_h108 = pd.read_csv(DERIVED_DIR / "step01_hoshino_depth.csv")
-ann_hosh = pd.read_csv(paths.hoshino_sender_annotation()).set_index("deposit_label")
+_ = pd.read_csv(DERIVED_DIR / "step03_sensitivity_controls.csv")
 
 d7 = pd.read_csv(RESULTS_DIR / "DataS7_hoshino_tumor_vs_nontumor.csv")
 d7b = pd.read_csv(RESULTS_DIR / "DataS7b_luad_tme_engagement.csv")
 ex_df = pd.read_csv(RESULTS_DIR / "DataS8_surgical_explant_tme.csv")
 
 if HAS_FULL_RAW:
-    # Live check against raw Hoshino matrix
     ev_hosh, _ = et.load_hoshino_cell_lines(paths)
-    ref_h, gm_h = et.reference(paths, healthy=True)
-    lr_all = et.load_pairs(paths, "all")
     bovine = et.bovine_set(paths)
     q_hosh_bov = ev_hosh.drop(index=[g for g in bovine if g in ev_hosh.index])
     assert q_hosh_bov.shape[1] == 108
@@ -182,12 +172,11 @@ ex_top = pd.concat([
     ex_df.sort_values("cohen_dz", ascending=True).head(6),
 ]).drop_duplicates("cell_type").sort_values("cohen_dz", ascending=False).reset_index(drop=True)
 
-# Save chained Stage-03 artifacts
-d7.to_csv(DERIVED_DIR / "step03_hoshino_56vs11.csv", index=False)
-d7b.to_csv(DERIVED_DIR / "step03_luad_tme.csv", index=False)
-ex_df.to_csv(DERIVED_DIR / "step03_explants_14.csv", index=False)
+# Save chained Stage-04 artifacts
+d7.to_csv(DERIVED_DIR / "step04_hoshino_56vs11.csv", index=False)
+d7b.to_csv(DERIVED_DIR / "step04_luad_tme.csv", index=False)
+ex_df.to_csv(DERIVED_DIR / "step04_explants_14.csv", index=False)
 
-# Reproduce Figures 4 and 5 directly via src/figures_results.py
 with plt.rc_context(fr.RC_STYLE):
     fr._make_fig4(RESULTS_DIR, EDA_FIG_DIR)
     fr._make_fig5(RESULTS_DIR, EDA_FIG_DIR)
@@ -198,28 +187,31 @@ print(f"LUAD TME unadj ({n_luad_unadj_bh}/47 BH) vs core-adj ({n_luad_adj_bh}/47
 
 ```{r show-hoshino-tables}
 show_tbl(py$d7_focus |> select(cell_type, tum56_raw_mean, nontum11_raw_mean, adj_diff_56vs11, p_56vs11, bonf_56vs11, adj_diff_56vs8_donors),
-         caption = "Table 3.1: Hoshino 56 tumor EV lines vs 11 non-tumor EV profiles (and 8 donor-collapsed sources) across focal immune/stromal categories (DataS7).")
+         caption = "Table 4.1: Hoshino 56 tumor EV lines vs. 11 non-tumor EV profiles (and 8 donor-collapsed sources) across focal immune/stromal categories (DataS7).")
 show_tbl(py$d7b_top |> select(cell_type, luad7_mean, nontum11_mean, diff, p_bh, adj_diff, p_adj_bh),
-         caption = "Table 3.2: Top gained and lost LUAD TME cell types (7 NSCLC vs 11 non-tumor EVs across 47 lung-tissue TME categories; DataS7b).")
+         caption = "Table 4.2: Top gained and lost LUAD TME cell types (7 NSCLC vs. 11 non-tumor EVs across 47 lung-tissue TME categories; DataS7b).")
 show_tbl(py$ex_top |> select(cell_type, mean_diff_S, cohen_dz, n_pos_of_14, p_raw, p_bh),
-         caption = "Table 3.3: Paired serum-free LUAD surgical explants (n = 14 patients; Cohen's d_z on specificity S; DataS8).")
+         caption = "Table 4.3: Paired serum-free LUAD surgical explants (n = 14 patients; Cohen's d_z on specificity S; DataS8).")
 ```
+
+**What do we see?**
+
+1. **Macrophage enrichment & endothelial reversal (`Table 4.1`):** Switching from parent cells to non-tumor EVs flips endothelial polarity (`endothelial cell of lymphatic vessel` $\Delta Z^{\mathrm{adj}} = -2.21$, $p = 3.0 \times 10^{-4}$; `endothelial cell` $-1.40$) and enriches tissue-resident macrophages (`central nervous system macrophage` $+3.07$, Bonferroni $p < 0.05$; `Kupffer cell` $+2.10$; `microglial cell` $+2.04$). Collapsing repeated `N253_*`/`N274_*` non-tumor donor profiles into `8` independent sources preserves the full 656-category profile at $\rho = +0.994$.
+2. **Primary LUAD TME engagement (`Table 4.2`):** Across `47` primary lung-adenocarcinoma TME cell types (`7` NSCLC vs. `11` non-tumor EVs), unadjusted (`26/47` BH 5%) and core-EV-adjusted (`2/47` BH 5% at $n = 18$) contrasts align tightly ($\rho = +0.953$, `95.7%` same sign), highlighting tumor-infiltrating T/NK cells and dendritic cells.
+3. **Serum-free surgical lung explants (`Table 4.3`):** Across `14` paired LUAD vs. adjacent-normal lung explants cultured without serum, exploratory paired shifts peak on `elicited macrophage` ($d_z = +0.642$, `12/14` patients, nominal $p = 0.032$, min BH $q = 0.332$).
+
+**Decision point:** Because difference bars ($\Delta Z$) alone cannot tell us whether tumor EVs are strongly positive ($Z > 0$) or merely less negative than non-tumor EVs, we next verify model alignment visually and pair `shift_bar` (for covariate-adjusted contrasts) with `bipartite_shift` (for two-group standalone $Z$ + flow comparisons) to reproduce **Figure 5**.
 
 ---
 
-# Why We Visualize With `shift_bar` and `bipartite_shift` (Reproducing Figures 4 & 5)
+# Exploratory Model-Alignment Check & Reproducing Figure 5 (`shift_bar` & `bipartite_shift`)
 
-### Rationale
+### Rationale / Thought
 
-Standard bar plots of $\Delta Z$ hide an essential question: **did group $A$ beat group $B$ because $A$ is strongly compatible ($Z_A > 0$) and $B$ is incompatible ($Z_B < 0$), or merely because $A$ is slightly less negative than $B$?**
+Standard bar plots of $\Delta Z$ hide whether group $A$ beat group $B$ because $A$ is genuinely compatible ($Z_A > 0$) and $B$ is incompatible ($Z_B < 0$), or merely because $A$ is slightly less negative than $B$.
 
-- **`draw_shift_bar` (`evchat.pl.shift_bar`, Figure 5A):** Used when a covariate-adjusted regression contrast ($\Delta Z^{\mathrm{adj}}$ from core-EV-adjusted OLS) does not map onto two unadjusted group means directly. It gives a crisp horizontal bar ranking focal lineages with Bonferroni/nominal significance markers.
-- **`draw_bipartite_shift` (`evchat.pl.bipartite_shift`, Figure 5B and Figure 6A):** Used for direct two-group comparisons (`NSCLC EVs` vs. `Non-tumor EVs`). It pairs three aligned tracks side-by-side:
-  1. **Left track (Bipartite Bezier flow):** Connects each recipient cell type to whichever sender group scored higher, with curve width proportional to $|\Delta Z|$.
-  2. **Middle track:** Shared recipient Cell Ontology labels, cleanly split by direction of shift.
-  3. **Right track (Standalone $Z$ dumbbell + $\Delta Z$ column):** Plots each sender group's standalone $Z$ relative to the zero reference line ($Z = 0$), showing both absolute compatibility and shift magnitude simultaneously!
-
-### Exploratory Model-Alignment Check & Reproducing Figures 4 & 5
+- **`draw_shift_bar` (Figure 5A):** Displays the core-EV-adjusted OLS regression contrasts ($\Delta Z^{\mathrm{adj}}$) cleanly across focal lineages with Bonferroni/nominal significance markers.
+- **`draw_bipartite_shift` (Figure 5B):** Pairs bipartite Bezier flow (width $\propto |\Delta Z|$) with standalone $Z$ dumbbells relative to $Z = 0$, exposing both direction and absolute compatibility simultaneously.
 
 ```{r eda-luad-alignment, fig.width=9.2, fig.height=4.2}
 luad_r <- py$d7b |>
@@ -253,17 +245,16 @@ p_ex <- ggplot(ex_r, aes(x = cell_type, y = cohen_dz, fill = cohen_dz > 0)) +
 (p_luad + p_ex) + plot_annotation(tag_levels = "A", tag_suffix = ".")
 ```
 
-```{r embed-fig4-and-fig5, out.width="92%", fig.cap="Publication Figures 4 and 5 reproduced directly via src/figures_results.py (Figure 4: confounder controls; Figure 5: shift_bar Panel A, bipartite_shift Panel B, and serum-free explant Panel C)."}
-fig4_png <- file.path(EDA_FIG_DIR, "png", "fig4_two_confounders.png")
+```{r embed-fig5, out.width="92%", fig.cap="Publication Figure 5 reproduced directly via src/figures_results.py: shift_bar Panel A (56 tumor vs 11 non-tumor EVs), bipartite_shift Panel B (7 NSCLC vs 11 non-tumor EVs in 47 LUAD TME categories), and serum-free surgical lung explants Panel C."}
 fig5_png <- file.path(EDA_FIG_DIR, "png", "fig5_tumor_myeloid_tme.png")
-stopifnot(file.exists(fig4_png), file.exists(fig5_png))
-knitr::include_graphics(c(fig4_png, fig5_png))
+stopifnot(file.exists(fig5_png))
+knitr::include_graphics(fig5_png)
 ```
 
 **What do we see?**
 
-1. **Macrophage enrichment & endothelial reversal in `56` tumor vs. `11` non-tumor EVs (`shift_bar`):** Adjusting for core-EV marker rank (`Figure 5A`, `Table 3.1`), tumor EVs reverse their apparent endothelial preference (`endothelial cell of lymphatic vessel` $\Delta Z^{\mathrm{adj}} = -2.21$, $p = 3.0 \times 10^{-4}$; `endothelial cell` $-1.40$) and selectively enrich tissue-resident macrophages (`central nervous system macrophage` $+3.07$, Bonferroni $p < 0.05$; `Kupffer cell` $+2.10$; `microglial cell` $+2.04$). Collapsing repeated `N253_*`/`N274_*` non-tumor donor profiles into `8` distinct sources preserves the global profile at $\rho = +0.994$.
-2. **`7` NSCLC lines in the `47`-category LUAD TME (`bipartite_shift`):** In `Figure 5B`, the bipartite flow and standalone $Z$ dumbbells show that NSCLC EVs achieve strong positive compatibility toward T cells, NK cells, and dendritic cells ($Z > 0$, teal circles) while non-tumor EVs remain negative ($Z < 0$, orange diamonds). Unadjusted (`26/47` BH 5%) and core-EV-adjusted (`2/47` BH 5% at $n = 18$) models strongly agree ($\rho = +0.953$, `95.7%` sign agreement).
-3. **Serum-free surgical lung explants (`n = 14`):** Without bovine serum (`Figure 5C`), exploratory paired shifts peak on `elicited macrophage` ($d_z = +0.642$, `12/14` patients, nominal $p = 0.032$, min BH $q = 0.332$ at $n = 14$).
+Panel A confirms that core-EV OLS adjustment shrinks $p$-values at $n = 18$ without distorting biological ordering ($\rho = +0.953$), Panel B highlights the exploratory peak on `elicited macrophage` ($d_z = +0.642$) in serum-free explants, and reproduced **Figure 5B** shows that NSCLC EVs achieve genuine positive compatibility ($Z > 0$, teal circles) with tumor-infiltrating T/NK cells and dendritic cells while non-tumor EVs remain negative ($Z < 0$, orange diamonds).
 
-**Next step:** Proceed to [04. Primary Human T-Cell EVs](04_primary_human_tcell_ev.html) to invert the lens from solid-tumor EVs to primary human lymphoid T-cell EVs (`PXD075986`), compare `receptor-docking` vs. `ligand-signaling` modes, and reproduce **Figure 6**.
+**Decision point:** Solid-tumor EVs consistently favor tissue macrophages over endothelium in healthy organs and engage immune checkpoints in the lung TME. To test whether EVChat generalizes beyond cancer to adaptive immunity—and to demonstrate the complementary `receptor-docking` channel—we turn to primary human T-cell EVs (`PXD075986`) in Report `05`.
+
+**Next step:** Proceed to [05. Primary Human T-Cell EVs](05_primary_human_tcell_ev.html) to audit `PXD075986` QC, compare `receptor-docking` vs. `ligand-signaling` convergence on dendritic cells, reproduce **Figure 6**, and execute the end-to-end verification ledger.

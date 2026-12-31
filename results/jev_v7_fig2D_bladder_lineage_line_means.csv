@@ -1,0 +1,145 @@
+unit_id,lineage,line_mean,cohort,comparison,unit,grand_mean
+253J,Endothelial cells,7.515057298376557,Bladder,zero,line,1.007047939352575
+253J,Epithelial cells,5.970767501172651,Bladder,zero,line,1.007047939352575
+253J,"Fibroblast, stromal and muscle",4.477377083010923,Bladder,zero,line,1.007047939352575
+253J,Neural and glial cells,0.2578951964312052,Bladder,zero,line,1.007047939352575
+253J,Myeloid cells,-2.0040833042763664,Bladder,zero,line,1.007047939352575
+253J,B and plasma cells,-5.767143384176115,Bladder,zero,line,1.007047939352575
+253J,T and NK cells,-8.54162766479932,Bladder,zero,line,1.007047939352575
+253J,Other,1.4552698596616476,Bladder,zero,line,1.007047939352575
+J82,Endothelial cells,1.3072870814958673,Bladder,zero,line,1.291194150643027
+J82,Epithelial cells,0.9658643606248113,Bladder,zero,line,1.291194150643027
+J82,"Fibroblast, stromal and muscle",3.504774859886415,Bladder,zero,line,1.291194150643027
+J82,Neural and glial cells,11.211848012568314,Bladder,zero,line,1.291194150643027
+J82,Myeloid cells,-3.413775805175853,Bladder,zero,line,1.291194150643027
+J82,B and plasma cells,-3.027433387171316,Bladder,zero,line,1.291194150643027
+J82,T and NK cells,-6.376843746512521,Bladder,zero,line,1.291194150643027
+J82,Other,1.6892108367072745,Bladder,zero,line,1.291194150643027
+RT112,Endothelial cells,6.051585336223334,Bladder,zero,line,1.409171626404564
+RT112,Epithelial cells,4.051973378555456,Bladder,zero,line,1.409171626404564
+RT112,"Fibroblast, stromal and muscle",3.6426656869526752,Bladder,zero,line,1.409171626404564
+RT112,Neural and glial cells,4.629706584096244,Bladder,zero,line,1.409171626404564
+RT112,Myeloid cells,-1.0839810910509728,Bladder,zero,line,1.409171626404564
+RT112,B and plasma cells,-4.288144064965223,Bladder,zero,line,1.409171626404564
+RT112,T and NK cells,-8.494104328307715,Bladder,zero,line,1.409171626404564
+RT112,Other,2.3240346423015863,Bladder,zero,line,1.409171626404564
+SW780,Endothelial cells,4.4274625493450745,Bladder,zero,line,1.4750554507859932
+SW780,Epithelial cells,5.640813981848682,Bladder,zero,line,1.4750554507859932
+SW780,"Fibroblast, stromal and muscle",4.336147592071484,Bladder,zero,line,1.4750554507859932
+SW780,Neural and glial cells,3.0023752718125607,Bladder,zero,line,1.4750554507859932
+SW780,Myeloid cells,-1.3813311286872747,Bladder,zero,line,1.4750554507859932
+SW780,B and plasma cells,-3.002187427160162,Bladder,zero,line,1.4750554507859932
+SW780,T and NK cells,-8.337814982661172,Bladder,zero,line,1.4750554507859932
+SW780,Other,2.0712751165920475,Bladder,zero,line,1.4750554507859932
+T24,Endothelial cells,7.968893781892359,Bladder,zero,line,1.4516576655581064
+T24,Epithelial cells,8.526143385781705,Bladder,zero,line,1.4516576655581064
+T24,"Fibroblast, stromal and muscle",3.3749907780479322,Bladder,zero,line,1.4516576655581064
+T24,Neural and glial cells,1.5102917298901302,Bladder,zero,line,1.4516576655581064
+T24,Myeloid cells,-3.171674843167187,Bladder,zero,line,1.4516576655581064
+T24,B and plasma cells,-5.880659879815383,Bladder,zero,line,1.4516576655581064
+T24,T and NK cells,-10.24107138638724,Bladder,zero,line,1.4516576655581064
+T24,Other,2.1262423866678106,Bladder,zero,line,1.4516576655581064
+UMUC3,Endothelial cells,8.06688933566704,Bladder,zero,line,1.196732582282125
+UMUC3,Epithelial cells,6.001883878678168,Bladder,zero,line,1.196732582282125
+UMUC3,"Fibroblast, stromal and muscle",5.563991832823253,Bladder,zero,line,1.196732582282125
+UMUC3,Neural and glial cells,1.6666749566211865,Bladder,zero,line,1.196732582282125
+UMUC3,Myeloid cells,-2.483104356649786,Bladder,zero,line,1.196732582282125
+UMUC3,B and plasma cells,-6.300667830766513,Bladder,zero,line,1.196732582282125
+UMUC3,T and NK cells,-10.065831983978303,Bladder,zero,line,1.196732582282125
+UMUC3,Other,1.8893322551184852,Bladder,zero,line,1.196732582282125
+253J,Endothelial cells,6.508009359023982,Bladder,centered,line,1.007047939352575
+253J,Epithelial cells,4.963719561820076,Bladder,centered,line,1.007047939352575
+253J,"Fibroblast, stromal and muscle",3.470329143658348,Bladder,centered,line,1.007047939352575
+253J,Neural and glial cells,-0.7491527429213699,Bladder,centered,line,1.007047939352575
+253J,Myeloid cells,-3.0111312436289417,Bladder,centered,line,1.007047939352575
+253J,B and plasma cells,-6.77419132352869,Bladder,centered,line,1.007047939352575
+253J,T and NK cells,-9.548675604151892,Bladder,centered,line,1.007047939352575
+253J,Other,0.4482219203090724,Bladder,centered,line,1.007047939352575
+J82,Endothelial cells,0.016092930852840324,Bladder,centered,line,1.291194150643027
+J82,Epithelial cells,-0.3253297900182156,Bladder,centered,line,1.291194150643027
+J82,"Fibroblast, stromal and muscle",2.2135807092433883,Bladder,centered,line,1.291194150643027
+J82,Neural and glial cells,9.920653861925286,Bladder,centered,line,1.291194150643027
+J82,Myeloid cells,-4.704969955818879,Bladder,centered,line,1.291194150643027
+J82,B and plasma cells,-4.3186275378143435,Bladder,centered,line,1.291194150643027
+J82,T and NK cells,-7.668037897155547,Bladder,centered,line,1.291194150643027
+J82,Other,0.3980166860642474,Bladder,centered,line,1.291194150643027
+RT112,Endothelial cells,4.64241370981877,Bladder,centered,line,1.409171626404564
+RT112,Epithelial cells,2.6428017521508917,Bladder,centered,line,1.409171626404564
+RT112,"Fibroblast, stromal and muscle",2.2334940605481113,Bladder,centered,line,1.409171626404564
+RT112,Neural and glial cells,3.2205349576916804,Bladder,centered,line,1.409171626404564
+RT112,Myeloid cells,-2.4931527174555366,Bladder,centered,line,1.409171626404564
+RT112,B and plasma cells,-5.697315691369787,Bladder,centered,line,1.409171626404564
+RT112,T and NK cells,-9.903275954712282,Bladder,centered,line,1.409171626404564
+RT112,Other,0.9148630158970226,Bladder,centered,line,1.409171626404564
+SW780,Endothelial cells,2.952407098559082,Bladder,centered,line,1.4750554507859932
+SW780,Epithelial cells,4.165758531062689,Bladder,centered,line,1.4750554507859932
+SW780,"Fibroblast, stromal and muscle",2.86109214128549,Bladder,centered,line,1.4750554507859932
+SW780,Neural and glial cells,1.5273198210265677,Bladder,centered,line,1.4750554507859932
+SW780,Myeloid cells,-2.8563865794732677,Bladder,centered,line,1.4750554507859932
+SW780,B and plasma cells,-4.477242877946155,Bladder,centered,line,1.4750554507859932
+SW780,T and NK cells,-9.812870433447166,Bladder,centered,line,1.4750554507859932
+SW780,Other,0.5962196658060547,Bladder,centered,line,1.4750554507859932
+T24,Endothelial cells,6.517236116334252,Bladder,centered,line,1.4516576655581064
+T24,Epithelial cells,7.074485720223598,Bladder,centered,line,1.4516576655581064
+T24,"Fibroblast, stromal and muscle",1.9233331124898256,Bladder,centered,line,1.4516576655581064
+T24,Neural and glial cells,0.058634064332023846,Bladder,centered,line,1.4516576655581064
+T24,Myeloid cells,-4.623332508725294,Bladder,centered,line,1.4516576655581064
+T24,B and plasma cells,-7.332317545373489,Bladder,centered,line,1.4516576655581064
+T24,T and NK cells,-11.692729051945344,Bladder,centered,line,1.4516576655581064
+T24,Other,0.6745847211097041,Bladder,centered,line,1.4516576655581064
+UMUC3,Endothelial cells,6.870156753384915,Bladder,centered,line,1.196732582282125
+UMUC3,Epithelial cells,4.805151296396042,Bladder,centered,line,1.196732582282125
+UMUC3,"Fibroblast, stromal and muscle",4.367259250541128,Bladder,centered,line,1.196732582282125
+UMUC3,Neural and glial cells,0.46994237433906116,Bladder,centered,line,1.196732582282125
+UMUC3,Myeloid cells,-3.679836938931911,Bladder,centered,line,1.196732582282125
+UMUC3,B and plasma cells,-7.497400413048639,Bladder,centered,line,1.196732582282125
+UMUC3,T and NK cells,-11.262564566260428,Bladder,centered,line,1.196732582282125
+UMUC3,Other,0.6925996728363599,Bladder,centered,line,1.196732582282125
+1,Endothelial cells,3.9156923130110544,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,Epithelial cells,-1.6960042472774373,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,"Fibroblast, stromal and muscle",1.2700607907365153,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,Neural and glial cells,11.65912201926196,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,Myeloid cells,-13.375692779006206,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,B and plasma cells,-18.65627851290299,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,T and NK cells,7.682990688452327,AML,zero,replicate pair (descriptive),-0.5094137499784889
+1,Other,-3.1417422387434537,AML,zero,replicate pair (descriptive),-0.5094137499784889
+2,Endothelial cells,5.296996239049682,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,Epithelial cells,-1.1130377525121058,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,"Fibroblast, stromal and muscle",2.2100228447672405,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,Neural and glial cells,12.893164869536424,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,Myeloid cells,-14.357240093049224,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,B and plasma cells,-20.811104721169517,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,T and NK cells,6.048885143117013,AML,zero,replicate pair (descriptive),-0.1939433533887375
+2,Other,-2.13491055140488,AML,zero,replicate pair (descriptive),-0.1939433533887375
+3,Endothelial cells,4.720685036085467,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,Epithelial cells,-2.2329070635371373,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,"Fibroblast, stromal and muscle",1.1777352060497488,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,Neural and glial cells,9.955078062617712,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,Myeloid cells,-12.588038378638034,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,B and plasma cells,-19.89760573533762,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,T and NK cells,8.02699477078096,AML,zero,replicate pair (descriptive),-0.7733590831109484
+3,Other,-3.2469864983346266,AML,zero,replicate pair (descriptive),-0.7733590831109484
+1,Endothelial cells,4.425106062989543,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,Epithelial cells,-1.1865904972989487,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,"Fibroblast, stromal and muscle",1.779474540715004,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,Neural and glial cells,12.168535769240446,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,Myeloid cells,-12.866279029027718,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,B and plasma cells,-18.146864762924498,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,T and NK cells,8.192404438430817,AML,centered,replicate pair (descriptive),-0.5094137499784889
+1,Other,-2.6323284887649647,AML,centered,replicate pair (descriptive),-0.5094137499784889
+2,Endothelial cells,5.49093959243842,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,Epithelial cells,-0.9190943991233685,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,"Fibroblast, stromal and muscle",2.403966198155978,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,Neural and glial cells,13.087108222925162,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,Myeloid cells,-14.16329673966049,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,B and plasma cells,-20.61716136778078,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,T and NK cells,6.24282849650575,AML,centered,replicate pair (descriptive),-0.1939433533887375
+2,Other,-1.9409671980161427,AML,centered,replicate pair (descriptive),-0.1939433533887375
+3,Endothelial cells,5.494044119196415,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,Epithelial cells,-1.4595479804261895,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,"Fibroblast, stromal and muscle",1.9510942891606973,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,Neural and glial cells,10.72843714572866,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,Myeloid cells,-11.814679295527085,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,B and plasma cells,-19.12424665222667,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,T and NK cells,8.800353853891908,AML,centered,replicate pair (descriptive),-0.7733590831109484
+3,Other,-2.4736274152236786,AML,centered,replicate pair (descriptive),-0.7733590831109484

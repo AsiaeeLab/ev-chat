@@ -1,0 +1,5 @@
+control,bladder_slots,colorectal_slots,n_recipients,rho,same_sign,bladder_BH,colorectal_BH
+full,455,266,656,0.7693069239591277,579,478,4
+shared,168,168,656,0.8295409390358673,624,557,6
+nonshared,287,98,656,-0.1587313145430942,304,223,0
+detection_only,439,239,656,0.7521802781553906,573,497,0

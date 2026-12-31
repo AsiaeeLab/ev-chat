@@ -1,0 +1,7 @@
+panel,cohort,slots,T_NK_labels,T_NK_median,recipients,BH_hits
+full,bladder,455,77,-8.406915865096169,656,478
+full,colorectal,266,77,-5.115064341981511,656,4
+full,AML,62,77,11.041425416682587,656,506
+three_cohort_intersection,bladder,27,77,-2.9563176583952226,656,244
+three_cohort_intersection,colorectal,27,77,5.58708211751971,656,5
+three_cohort_intersection,AML,27,77,14.834592864854248,656,539

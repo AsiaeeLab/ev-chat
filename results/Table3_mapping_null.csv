@@ -1,9 +1,17 @@
 analysis,null,metric,observed,null_median,null_q025,null_q975,upper_tail,n_draws,n_interactions
 bladder_own_interactions,within_class,n_significant_BH,478.0,309.0,0.0,469.55,0.016,499,455
+bladder_own_interactions,within_class_receptor_bundles,n_significant_BH,478.0,321.0,0.0,455.0,0.006,499,455
 bladder_own_interactions,within_class,median_abs_effect,4.829533230792897,3.464067752057631,2.3963847021185103,4.765000370975064,0.02,499,455
+bladder_own_interactions,within_class_receptor_bundles,median_abs_effect,4.829533230792897,4.001383528998822,3.090002344685293,5.221091047831996,0.072,499,455
 bladder_own_interactions,within_class,same_direction_all_lines,420.0,273.0,139.0,402.55,0.016,499,455
+bladder_own_interactions,within_class_receptor_bundles,same_direction_all_lines,420.0,289.0,162.9,407.1,0.014,499,455
 common_interactions,within_class,effect_rho,0.8295409390358673,0.6231619750580022,0.1482518986201051,0.8101010670359763,0.008,499,168
+common_interactions,within_class_receptor_bundles,effect_rho,0.8295409390358673,0.6990552595581379,0.3482223194238635,0.8332037391742735,0.034,499,168
 common_interactions,within_class,raw_change_rho,0.8655434776140086,0.6574741827623233,0.133787945834598,0.8487812125663869,0.014,499,168
+common_interactions,within_class_receptor_bundles,raw_change_rho,0.8655434776140086,0.725193347667033,0.3393073766693957,0.8672444673704293,0.03,499,168
 common_interactions,within_class,same_sign,0.951219512195122,0.7530487804878049,0.5137195121951219,0.8917682926829268,0.002,499,168
+common_interactions,within_class_receptor_bundles,same_sign,0.951219512195122,0.8033536585365854,0.5732469512195122,0.9222560975609756,0.002,499,168
 common_interactions,within_class,bladder_sig,557.0,421.0,212.9,521.1,0.002,499,168
+common_interactions,within_class_receptor_bundles,bladder_sig,557.0,473.0,344.9,554.55,0.022,499,168
 common_interactions,within_class,colorectal_sig,6.0,0.0,0.0,7.0,0.038,499,168
+common_interactions,within_class_receptor_bundles,colorectal_sig,6.0,0.0,0.0,19.650000000000038,0.09,499,168

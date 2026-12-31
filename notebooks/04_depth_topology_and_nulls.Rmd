@@ -233,7 +233,7 @@ p_n1 + p_n2
 
 ```{r show-table3}
 t3 <- read.csv(file.path(RESULTS_DIR, "Table3_mapping_null.csv"), check.names = FALSE)
-show_tbl(t3, caption = "Table 4.2: Within-class receptor-slot permutation null summary across 499 draws (matches Manuscript Table 3).")
+show_tbl(t3, caption = "Table 4.2: Individual-slot and receptor-bundle within-class permutation summaries across 499 draws each (Table 3).")
 ```
 
 ---
@@ -289,7 +289,7 @@ show_tbl(py$top10_ligs, caption = "Table 4.5: Top 10 ligands by maximum percenta
 
 # Manuscript Figure 3
 
-```{r embed-fig3, out.width="92%", fig.cap="Publication Figure 3: Depth disparity, thinning/mapping-null counts, membrane-annotated lineage shifts, and additive ligand shares."}
+```{r embed-fig3, out.width="92%", fig.cap="Publication Figure 3: Depth disparity, thinning/mapping-null counts, ECM-class deletion and membrane-restricted lineage shifts, and ligand-aggregated contribution shares."}
 f3 <- find_fig("fig3_depth_and_topology.png")
 if (!is.null(f3) && file.exists(f3)) knitr::include_graphics(f3)
 ```

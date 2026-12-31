@@ -175,7 +175,106 @@ def reference(paths: ProjectPaths, healthy: bool = True) -> tuple[pd.DataFrame, 
     return ref[gm.index], gm
 
 
+def partition_bovine_reference(paths: ProjectPaths, lr: pd.DataFrame) -> pd.DataFrame:
+    """Partition Data S3 by annotated TM/GPI topology or core-EV panel membership."""
+    catalog = pd.read_csv(paths.results_dir / "DataS3_bovine_reference_gene_list.csv")
+    genes = catalog.gene_symbol
+    if genes.isna().any() or not genes.is_unique:
+        raise ValueError("Data S3 requires one row per gene symbol")
+    subunits = pd.concat([lr.ligand_symbols, lr.receptor_symbols]).str.split(";").explode()
+    membrane = genes.isin(membrane_set(paths))
+    core = genes.isin(CORE_EV_MARKERS)
+    return pd.DataFrame({
+        "gene_symbol": genes,
+        "tier": np.where(membrane | core, "Tier2_membrane_coreEV", "Tier1_soluble"),
+        "has_tm_gpi": membrane, "is_core_ev_17": core, "in_cellchatdb": genes.isin(subunits),
+    })
+
+
+def donor_aware_bovine_mask(
+    donor_cell_type, recipient_gene_expr, bovine_partition_df, expr_threshold=0.1,
+    rescue_tiers=("Tier2_membrane_coreEV",),
+) -> tuple[set[str], pd.DataFrame]:
+    """Return excluded sender symbols and a per-catalog-symbol decision table.
+
+    Pass the gene-by-group matrix from reference() (log1p mean library fractions).
+    Healthy groups with an exact cell-type label take precedence over substring
+    matches. Plain cell-type columns are also accepted in the same units.
+    Each matched group has equal weight in mean log1p expression per 10,000.
+    Missing genes stay masked. With rescue_tiers=None every tier is eligible.
+    """
+    if not np.isfinite(expr_threshold) or expr_threshold < 0:
+        raise ValueError("expr_threshold must be finite and nonnegative")
+    query = donor_cell_type.strip().casefold().replace("-", " ")
+    if not query:
+        raise ValueError("donor_cell_type must be nonempty")
+    # Group IDs in the deposit are 'tissue | cell type | disease'. Never
+    # match against the tissue or disease portion of the identifier.
+    labels = {}
+    for group in recipient_gene_expr.columns.unique():
+        parts = [part.strip() for part in group.split("|")]
+        if len(parts) == 1:
+            label = parts[0]
+        elif len(parts) == 3 and parts[2] == "normal":
+            label = parts[1]
+        else:
+            continue
+        labels[group] = label.casefold().replace("-", " ")
+    matched = [group for group, label in labels.items() if label == query]
+    if not matched:
+        # The bladder atlas uses 'basal/intermediate/umbrella cell of urothelium'.
+        term = "urotheli" if query == "urothelial cell" else query
+        pattern = re.compile(r"\b" + re.escape(term))
+        matched = [group for group, label in labels.items() if pattern.search(label)]
+    if not matched:
+        raise ValueError(f"No healthy atlas group matched {donor_cell_type!r}")
+
+    audit = bovine_partition_df.set_index("gene_symbol", verify_integrity=True).copy()
+    expr = recipient_gene_expr.loc[:, matched].reindex(audit.index)
+    audit["donor_cell_type"] = donor_cell_type
+    audit["n_atlas_groups"] = expr.shape[1]
+    audit["mean_log1p_fraction"] = expr.mean(axis=1)
+    # Undo the deposited group log before changing units. No re-normalization
+    # over the restricted gene panel, and no change to recipient Z inputs.
+    mean_expr = np.log1p(10_000 * np.expm1(expr)).mean(axis=1)
+    audit["mean_log1p_per_10k"] = mean_expr
+    audit["expr_threshold"] = expr_threshold
+    rescued = mean_expr.gt(0) & mean_expr.ge(expr_threshold)
+    if rescue_tiers is not None:
+        tiers = set(rescue_tiers)
+        rescued &= [tier in tiers for tier in audit.tier]
+    audit["decision"] = np.where(rescued, "rescued", "masked")
+    return set(audit.index[~rescued]), audit.reset_index()
+
+
+def bovine_sender_pair_tiers(pairs: pd.DataFrame, partition: pd.DataFrame) -> np.ndarray:
+    """Assign each built pair by its EV-side subunits, in signaling or docking orientation."""
+    tier1 = set(partition.loc[partition.tier.eq("Tier1_soluble"), "gene_symbol"])
+    tier2 = set(partition.loc[partition.tier.eq("Tier2_membrane_coreEV"), "gene_symbol"])
+    codes = []
+    for sender in pairs.ev_side:
+        subunits = set(sender.split("+"))
+        if subunits & tier1:
+            codes.append(1)
+        elif subunits & tier2:
+            codes.append(2)
+        else:
+            codes.append(0)
+    return np.asarray(codes, dtype=int)
+
+
 # ------------------------------------------------------------------ cohort loaders
+def psm_bound_rows(proteins: pd.DataFrame, high_abundance: pd.DataFrame) -> pd.DataFrame:
+    """Protein rows with too few total PSMs for two per positive High run."""
+    bound = pd.DataFrame({
+        "accession": proteins["Accession"],
+        "gene": proteins["Gene Symbol"].str.split(";").str[0],
+        "total_psms": proteins["# PSMs"],
+        "positive_high_runs": (high_abundance > 0).sum(axis=1),
+    })
+    return bound[bound["total_psms"] < 2 * bound["positive_high_runs"]]
+
+
 def load_lourenco_bladder(
     paths: ProjectPaths,
     source_rule: bool = True,
@@ -203,7 +302,9 @@ def load_lourenco_bladder(
             mask = (d[fis[f]].astype(str) != "High").values
             zeroed += int(((x[c] > 0).values & mask).sum())
             x.loc[mask, c] = 0.0
-        log["positive_values_zeroed_psm"] = zeroed
+        log["positive_values_zeroed_psm"] = zeroed  # historical key
+        log["positive_values_zeroed_non_high"] = zeroed
+        log["psm_bound_genes"] = sorted(psm_bound_rows(d, x).gene.dropna().unique())
     x = x.fillna(0.0)
     g = d["Gene Symbol"].astype(str).str.split(";").str[0]
     x.index = g
@@ -608,6 +709,33 @@ def engagement_nonneg(L: np.ndarray, R: np.ndarray, normalize_recipient: bool = 
     la = np.log(np.maximum(absolute, 1e-12))
     spec = la - la.mean(axis=1, keepdims=True) - la.mean(axis=0, keepdims=True) + la.mean()
     return absolute, spec
+
+
+def tiered_pair_weights(pair_tier, gamma_t1: float, gamma_t2: float) -> np.ndarray:
+    """Weight each sender-side slot once. Codes 0, 1, 2 denote unflagged, Tier 1, Tier 2."""
+    tiers = np.asarray(pair_tier)
+    if tiers.ndim != 1 or not np.isin(tiers, [0, 1, 2]).all():
+        raise ValueError("pair_tier must be a vector of codes 0, 1, or 2")
+    if not (0 <= gamma_t1 <= 1 and 0 <= gamma_t2 <= 1):
+        raise ValueError("Both gammas must be in [0, 1]")
+    return np.choose(tiers.astype(int), [1.0, 1.0 - gamma_t1, 1.0 - gamma_t2])
+
+
+def compute_tiered_gamma_availability(L, R, pair_tier, gamma_t1, gamma_t2) -> np.ndarray:
+    """Weighted mean of sender × recipient availabilities on a common pair axis.
+
+    L contains within-sample sender ranks. R contains recipient availabilities
+    already max-scaled over the full atlas, before any recipient subsetting.
+    Complexes use subunit minima and any Tier 1 sender takes precedence.
+    """
+    left, right = np.asarray(L), np.asarray(R)
+    weights = tiered_pair_weights(pair_tier, gamma_t1, gamma_t2)
+    if left.ndim != 2 or right.ndim != 2 or left.shape[1] != right.shape[1] or left.shape[1] != weights.size:
+        raise ValueError("L, R and pair_tier must share the same pair axis")
+    total = weights.sum()
+    if total == 0:
+        raise ValueError("Availability is undefined when all pair weights are zero")
+    return ((left * weights) @ right.T) / total
 
 
 def score_groups(
